@@ -2,11 +2,11 @@
 {% set active_section = 'calendar' %}
 {% include 'parts/appnav.html' %}
 
- <div class="block calendar_list panel panel-default shared_calendars calendar-sidebar-section" id="shared_calendar_list">
-  <div class="panel-heading">
-    <h3 class="panel-title">{% trans %}labels.shared_calendars{% endtrans %}</h3>
-  </div>
-  <div class="panel-body">
+ {# [C-3] Card recipe replaces the BS3 panel vocabulary; the wrapper
+    id/classes are app.js contracts (rows append into its ul). #}
+ <div class="block calendar_list shared_calendars calendar-sidebar-section" id="shared_calendar_list">
+  <h3 class="shared-calendars-title">{% trans %}labels.shared_calendars{% endtrans %}</h3>
+  <div class="shared-calendars-body">
     <ul class="fa-ul">
      <li class="calendar-list-loading"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading shared calendars...</li>
     </ul>
@@ -19,5 +19,5 @@
       aria-label="{% trans %}labels.toggleallcalendars{% endtrans %}"
     ><i class="fa fa-eye-slash fa-lg" aria-hidden="true"></i></button>
    </div>
-  </div><!-- panel-body -->
- </div><!-- panel -->
+  </div><!-- shared-calendars-body -->
+ </div><!-- shared_calendar_list -->

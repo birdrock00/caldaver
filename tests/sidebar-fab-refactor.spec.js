@@ -45,11 +45,9 @@ function calendarPageHtml() {
           <a href="/cards"><i class="fa fa-book"></i><span>Contacts</span></a>
           <a href="/mail"><i class="fa fa-envelope"></i><span>Mail</span></a>
         </nav>
-        <div class="block calendar_list panel panel-default shared_calendars calendar-sidebar-section" id="shared_calendar_list">
-          <div class="panel-heading">
-            <h3 class="panel-title">Shared calendars</h3>
-          </div>
-          <div class="panel-body">
+        <div class="block calendar_list shared_calendars calendar-sidebar-section" id="shared_calendar_list">
+          <h3 class="shared-calendars-title">Shared calendars</h3>
+          <div class="shared-calendars-body">
             <ul class="fa-ul">
               <li class="calendar-list-loading"><i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading shared calendars...</li>
             </ul>

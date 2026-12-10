@@ -155,7 +155,8 @@ div#logo {
 }
 
 
-div.panel-body .buttons {
+// [C-3] The shared-calendars footer no longer lives in a div.panel-body.
+.shared-calendars-body .buttons {
   text-align: right;
 }
 
@@ -1341,27 +1342,25 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   display: none !important;
 }
 
-.calendar-sidebar-section.panel {
+// [C-3] Shared-calendars card recipe (full-ui design-language §3.3): the BS3
+// panel vocabulary is gone; selector renamed per DECISION D2-10 with the
+// declarations kept (hex-free per the C-3 contract test).
+.calendar-sidebar-section {
   margin: var(--caldaver-space-3) 0 0;
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
   border-radius: var(--caldaver-radius-card);
   box-shadow: none;
 
-  .panel-heading {
-    padding: var(--caldaver-space-3) var(--caldaver-space-3) 6px;
-    background: transparent;
-    border: 0;
-  }
-
-  .panel-title {
-    color: var(--caldaver-color-text);
-    font-size: 14px;
+  .shared-calendars-title {
+    margin: var(--caldaver-space-3) var(--caldaver-space-3) 6px;
+    color: var(--caldaver-color-text-muted);
+    font-size: 13px;
     font-weight: 500;
   }
 
-  .panel-body {
-    padding: 0 0 0 var(--caldaver-space-2);
+  .shared-calendars-body {
+    padding: 0 var(--caldaver-space-3) var(--caldaver-space-3);
   }
 
   ul {
@@ -1373,7 +1372,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     margin: 2px 0;
     padding: 7px 40px 7px 6px;
     border-radius: 20px;
-    color: #3c4043;
+    color: var(--caldaver-color-text);
     cursor: pointer;
 
     &:hover {

@@ -4155,7 +4155,7 @@ fn sidebrand() -> &'static str {
 
 fn calendar_sidebar() -> String {
     format!(
-        r#"{sidebrand}{appnav}<div class="block calendar_list panel panel-default shared_calendars calendar-sidebar-section" id="shared_calendar_list"><div class="panel-heading"><h3 class="panel-title">Shared calendars</h3></div><div class="panel-body"><ul class="fa-ul"><li class="calendar-list-loading">Loading shared calendars...</li></ul><div class="buttons"><button type="button" id="shared_calendar_add" class="pseudobutton" title="Create" aria-label="Create"><i class="fa fa-plus" aria-hidden="true"></i></button><button type="button" id="toggle_all_shared_calendars" class="pseudobutton hide_all" title="Show/hide all" aria-label="Show/hide all"><i class="fa fa-eye-slash fa-lg" aria-hidden="true"></i></button></div></div></div>"#,
+        r#"{sidebrand}{appnav}<div class="block calendar_list shared_calendars calendar-sidebar-section" id="shared_calendar_list"><h3 class="shared-calendars-title">Shared calendars</h3><div class="shared-calendars-body"><ul class="fa-ul"><li class="calendar-list-loading">Loading shared calendars...</li></ul><div class="buttons"><button type="button" id="shared_calendar_add" class="pseudobutton" title="Create" aria-label="Create"><i class="fa fa-plus" aria-hidden="true"></i></button><button type="button" id="toggle_all_shared_calendars" class="pseudobutton hide_all" title="Show/hide all" aria-label="Show/hide all"><i class="fa fa-eye-slash fa-lg" aria-hidden="true"></i></button></div></div></div>"#,
         sidebrand = sidebrand(),
         appnav = appnav("calendar")
     )

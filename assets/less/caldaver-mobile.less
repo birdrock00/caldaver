@@ -7,6 +7,14 @@
 
 @mobile-max: 900px;
 
+// [C-3] No hover-only affordances: the shared-calendar cog (.cfg) is revealed
+// on hover/focus on pointer devices; on touch devices it is always visible.
+@media (hover: none) {
+  .available_calendar .cfg {
+    opacity: 1;
+  }
+}
+
 @media (max-width: @mobile-max) {
 
   // [A1] Guarantee 44x44px finger-friendly touch targets across all interactive
