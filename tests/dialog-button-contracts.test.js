@@ -66,3 +66,20 @@ test('T-4: calendar delete dialog is an alert-style confirm', () => {
   assert.match(delBlock, /cd-enter-target/);
   assert.doesNotMatch(delBlock, /t\('labels', 'yes'\)/); // specific verb, not "Yes"
 });
+
+// ---------------------------------------------------------------------------
+// T-5: recurrent-event delete chooser — Cancel button + danger split
+// (architect-spec §3 T-5): destructive-first order, "Delete all" danger,
+// explicit Cancel as the safe Enter target, alert-recipe chip in the dust.
+// ---------------------------------------------------------------------------
+test('T-5: recurrent delete chooser has Cancel and a danger split', () => {
+  const appJs = read('assets/js/app/app.js');
+  const recBlock = sourceBetween(appJs,
+    /var event_delete_recurrent_dialog = function event_delete_recurrent_dialog/,
+    /var modify_event_handler/);
+  assert.match(recBlock, /'text': t\('labels', 'cancel'\)/);        // third button
+  assert.match(recBlock, /cd-btn-danger/);                          // all-repetitions danger
+  assert.ok(recBlock.indexOf("'cancel'") > recBlock.indexOf('delete_all_repetitions')); // Cancel trails
+  const rec = read('assets/templates/event_delete_recurrent_dialog.dust');
+  assert.match(rec, /confirm-icon-chip/);
+});
