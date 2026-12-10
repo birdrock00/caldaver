@@ -7,11 +7,36 @@
   <div id="content" class="container">
 
     <div class="preferences-container" data-pull-refresh>
+
+    {# [T-1] Sticky save bar: page title + live "Unsaved changes" indicator +
+       actions. Save sits outside <form> and targets it via form="prefs_form". #}
+    <div class="prefs-savebar">
+      <h1 class="prefs-page-title">{% trans %}labels.preferences{% endtrans %}</h1>
+      <span id="prefs_unsaved_indicator" class="prefs-unsaved-indicator" role="status" aria-live="polite" hidden>
+        <span class="prefs-unsaved-dot" aria-hidden="true"></span>{% trans %}labels.unsaved_changes{% endtrans %}
+      </span>
+      <div id="prefs_buttons">
+        <a href="{{ app.url_generator.generate('calendar') }}" id="return_button" class="cd-btn cd-btn-ghost prefs-return"><i class="fa fa-calendar" aria-hidden="true"></i> {% trans %}labels.return{% endtrans %}</a>
+        <button type="button" id="prefs_discard" class="cd-btn cd-btn-secondary" hidden>{% trans %}labels.discard{% endtrans %}</button>
+        <button type="submit" form="prefs_form" class="cd-btn cd-btn-primary"><i class="fa fa-check" aria-hidden="true"></i> {% trans %}labels.save{% endtrans %}</button>
+      </div>
+    </div>
+
+    {# [T-1] Section rail — anchors into the fieldset ids below. #}
+    <nav class="prefs-rail" aria-label="Sections">
+      <a href="#prefs-section-general">{% trans %}labels.generaloptions{% endtrans %}</a>
+      <a href="#prefs-section-calendars">{% trans %}labels.calendars{% endtrans %}</a>
+      <a href="#prefs-section-accounts">{% trans %}labels.accounts{% endtrans %}</a>
+      <a href="#prefs-section-accessibility">{% trans %}labels.accessibility{% endtrans %}</a>
+      <a href="#prefs-section-storage">{% trans %}labels.storage{% endtrans %}</a>
+      <a href="#prefs-section-advanced">{% trans %}labels.advanced{% endtrans %}</a>
+    </nav>
+
     <form method="post" id="prefs_form">
     <input type="hidden" name="_token" value="{{ csrf_token.getValue() }}">
 
-    <fieldset class="prefs-section">
-    <legend>{% trans %}labels.generaloptions{% endtrans %}</legend>
+    <fieldset class="prefs-section" id="prefs-section-general">
+    <h2 class="prefs-section-title">{% trans %}labels.generaloptions{% endtrans %}</h2>
 
     <div class="form-group">
         <label for="language">{% trans %}labels.language{% endtrans %}</label>
@@ -72,8 +97,8 @@
 
     </fieldset>
 
-    <fieldset class="prefs-section">
-    <legend>{% trans %}labels.calendars{% endtrans %}</legend>
+    <fieldset class="prefs-section" id="prefs-section-calendars">
+    <h2 class="prefs-section-title">{% trans %}labels.calendars{% endtrans %}</h2>
 
     <div class="form-group">
         <label for="default_calendar">{% trans %}labels.defaultcalendar{% endtrans %}</label>
@@ -122,18 +147,6 @@
         </label>
 	    </div>
 
-    <!-- [C8] radiogroup described by its help text so the warning is announced -->
-    <div class="form-group prefs-radio-group" role="radiogroup" aria-labelledby="disable_javascript_label" aria-describedby="disable_javascript_help">
-        <div class="prefs-control-label" id="disable_javascript_label">{% trans %}labels.disable_javascript{% endtrans %}</div>
-        <label class="radio-inline" for="disable_javascript_yes">
-          <input id="disable_javascript_yes" type="radio" name="disable_javascript" {% if disable_javascript == true %} checked="checked" {% endif %} value="true"> {% trans %}labels.yes{% endtrans %}
-        </label>
-        <label class="radio-inline" for="disable_javascript_no">
-          <input id="disable_javascript_no" type="radio" name="disable_javascript" {% if disable_javascript == false %} checked="checked" {% endif %} value="false"> {% trans %}labels.no{% endtrans %}
-        </label>
-        <span class="help-block" id="disable_javascript_help">{% trans %}messages.help_disable_javascript{% endtrans %}</span>
-    </div>
-
 
     <div class="form-group">
         <label for="list_days">{% trans %}labels.list_days{% endtrans %}</label>
@@ -150,8 +163,8 @@
 
     </fieldset>
 
-    <fieldset class="prefs-section prefs-accounts-section">
-    <legend>{% trans %}labels.accounts{% endtrans %}</legend>
+    <fieldset class="prefs-section prefs-accounts-section" id="prefs-section-accounts">
+    <h2 class="prefs-section-title">{% trans %}labels.accounts{% endtrans %}</h2>
 
     <!-- [C6] Intro text marked up as paragraph with id so the Add button can reference it for context on small screens -->
     <div class="prefs-accounts-header">
@@ -166,32 +179,40 @@
 
     </fieldset>
 
-    <!-- [C9] Primary Save is a large, full-width, descriptive button so it's an easy thumb target; back-to-calendar link is reachable below it -->
-    <div id="prefs_buttons">
-      <button type="submit" class="btn btn-success btn-lg btn-block" style="width:100%;">
-        <i class="fa fa-check" aria-hidden="true"></i> {% trans %}labels.save{% endtrans %}
-      </button>
-
-        <a href="{{ app.url_generator.generate('calendar') }}" id="return_button" class="btn btn-default btn-block" style="width:100%;"><i class="fa fa-calendar" aria-hidden="true"></i> {% trans %}labels.return{% endtrans %}</a>
-    </div>
-
     {# [M-132] Reduce-motion toggle (client-side only, localStorage). #}
-    <fieldset class="prefs-section">
-      <legend>{% trans %}labels.accessibility{% endtrans %}</legend>
+    <fieldset class="prefs-section" id="prefs-section-accessibility">
+      <h2 class="prefs-section-title">{% trans %}labels.accessibility{% endtrans %}</h2>
       <div class="form-group">
         <label class="all-day-switch" for="pref_reduce_motion">
           <input id="pref_reduce_motion" type="checkbox" name="reduce_motion">
           <span>{% trans %}labels.reduce_motion{% endtrans %}</span>
         </label>
+        <span class="prefs-instant-badge">{% trans %}labels.instant{% endtrans %}</span>
         <span class="help-block">{% trans %}messages.help_reduce_motion{% endtrans %}</span>
       </div>
     </fieldset>
 
     {# [M-270] Storage used indicator. JS fills the value via navigator.storage.estimate(). #}
-    <fieldset class="prefs-section">
-      <legend>{% trans %}labels.storage{% endtrans %}</legend>
+    <fieldset class="prefs-section" id="prefs-section-storage">
+      <h2 class="prefs-section-title">{% trans %}labels.storage{% endtrans %}</h2>
       <div class="form-group">
         <span id="pref_storage_used" class="help-block">{% trans %}messages.storage_checking{% endtrans %}</span>
+      </div>
+    </fieldset>
+
+    {# [T-1] Advanced: danger zone. disable_javascript moved here from Calendars. #}
+    <fieldset class="prefs-section prefs-section-danger" id="prefs-section-advanced">
+      <h2 class="prefs-section-title"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> {% trans %}labels.advanced{% endtrans %}</h2>
+      <!-- [C8] radiogroup described by its help text so the warning is announced -->
+      <div class="form-group prefs-radio-group" role="radiogroup" aria-labelledby="disable_javascript_label" aria-describedby="disable_javascript_help">
+        <div class="prefs-control-label" id="disable_javascript_label">{% trans %}labels.disable_javascript{% endtrans %}</div>
+        <label class="radio-inline" for="disable_javascript_yes">
+          <input id="disable_javascript_yes" type="radio" name="disable_javascript" {% if disable_javascript == true %} checked="checked" {% endif %} value="true"> {% trans %}labels.yes{% endtrans %}
+        </label>
+        <label class="radio-inline" for="disable_javascript_no">
+          <input id="disable_javascript_no" type="radio" name="disable_javascript" {% if disable_javascript == false %} checked="checked" {% endif %} value="false"> {% trans %}labels.no{% endtrans %}
+        </label>
+        <span class="help-block" id="disable_javascript_help">{% trans %}messages.help_disable_javascript{% endtrans %}</span>
       </div>
     </fieldset>
 

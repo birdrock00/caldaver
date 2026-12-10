@@ -364,6 +364,109 @@ i.calendar_color {
   margin-bottom: 10px;
 }
 
+// [T-1] Sticky savebar: page title + live "Unsaved changes" indicator +
+// actions, pinned to the top of the viewport while scrolling the prefs form.
+.prefs-savebar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+  padding: 12px 0;
+  background: var(--caldaver-color-bg-elevated);
+  border-bottom: 1px solid var(--caldaver-color-border);
+
+  #prefs_buttons {
+    margin: 0 0 0 auto;
+  }
+}
+
+.prefs-page-title {
+  margin: 0;
+  font-size: var(--caldaver-font-size-xl);
+  font-weight: var(--caldaver-font-weight-semibold);
+  line-height: var(--caldaver-line-height-heading);
+}
+
+.prefs-unsaved-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-sm);
+}
+
+.prefs-unsaved-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--caldaver-color-warning);
+}
+
+// [T-1] Section rail: horizontally scrollable anchor links to the fieldsets.
+.prefs-rail {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  a {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border: 1px solid var(--caldaver-color-border);
+    border-radius: var(--caldaver-radius-pill);
+    color: var(--caldaver-color-text-muted);
+    font-size: var(--caldaver-font-size-sm);
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--caldaver-color-primary);
+      border-color: var(--caldaver-color-primary);
+    }
+  }
+}
+
+// [T-1] Fieldset titles replaced the <legend> elements (savebar/rail redesign).
+.prefs-section-title {
+  margin: 0 0 12px;
+  color: var(--caldaver-color-text);
+  border: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+
+  .fa {
+    color: var(--caldaver-color-danger);
+  }
+}
+
+// [T-1] "Instant" badge: setting applies immediately, no save required.
+.prefs-instant-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: var(--caldaver-radius-pill);
+  background: var(--caldaver-color-primary-soft);
+  color: var(--caldaver-color-primary);
+  font-size: var(--caldaver-font-size-xs);
+  font-weight: var(--caldaver-font-weight-medium);
+  vertical-align: middle;
+}
+
+// [T-1] Danger zone (Advanced): red top border + danger-coloured title.
+.prefs-section-danger {
+  border-top: 2px solid var(--caldaver-color-danger);
+
+  > .prefs-section-title {
+    color: var(--caldaver-color-danger);
+  }
+}
+
 
 .caldaver-menu .ui-tooltip-content {
   padding: 4px 8px;

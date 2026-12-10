@@ -3596,7 +3596,9 @@ var handle_expired_session = function handle_expired_session() {
 /*
  * [E50] Preferences dirty-state guard. Snapshots the prefs form on load and
  * warns the user via a beforeunload prompt if they navigate away with
- * unsaved changes. Self-contained and no-op when the form isn't on the page
+ * unsaved changes. [T-1] Also drives the sticky savebar: a live "Unsaved
+ * changes" indicator and a Discard button that restores the snapshot.
+ * Self-contained and no-op when the form isn't on the page
  * (i.e. every page other than /preferences).
  */
 (function preferencesDirtyGuard() {
@@ -3607,10 +3609,67 @@ var handle_expired_session = function handle_expired_session() {
     }
 
     var snapshot = $form.serialize();
+    var $indicator = $('#prefs_unsaved_indicator');
+    var $discard = $('#prefs_discard');
 
     var isDirty = function isDirty() {
       return $form.serialize() !== snapshot;
     };
+
+    // [T-1] Show the indicator and Discard only while the form is dirty.
+    var syncIndicator = function syncIndicator() {
+      var dirty = isDirty();
+      if ($indicator.length) {
+        $indicator.prop('hidden', !dirty);
+      }
+      if ($discard.length) {
+        $discard.prop('hidden', !dirty);
+      }
+    };
+
+    // [T-1] Restore every control from the snapshot string and re-snapshot
+    // so the indicator returns to the clean state.
+    var restoreSnapshot = function restoreSnapshot() {
+      if (typeof URLSearchParams === 'undefined') {
+        window.location.reload();
+        return;
+      }
+      var params = new URLSearchParams(snapshot);
+      $form.find('input, select, textarea').each(function() {
+        var el = this;
+        var name = el.name;
+        if (!name) {
+          return;
+        }
+        var tag = el.tagName.toLowerCase();
+        var type = (el.type || '').toLowerCase();
+        if (tag === 'select') {
+          el.selectedIndex = -1;
+          var options = el.options;
+          var wanted = params.get(name);
+          for (var i = 0; i < options.length; i++) {
+            if (wanted !== null && options[i].value === wanted) {
+              el.selectedIndex = i;
+              break;
+            }
+          }
+        } else if (type === 'checkbox' || type === 'radio') {
+          el.checked = params.get(name) === el.value;
+        } else {
+          var current = params.get(name);
+          el.value = current === null ? '' : current;
+        }
+      });
+      snapshot = $form.serialize();
+      syncIndicator();
+    };
+
+    $form.on('change input', syncIndicator);
+    syncIndicator();
+
+    $discard.on('click', function() {
+      restoreSnapshot();
+    });
 
     var submitted = false;
     $form.on('submit', function() {

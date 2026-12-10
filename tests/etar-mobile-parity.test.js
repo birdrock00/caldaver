@@ -25,13 +25,17 @@ function between(source, start, end) {
 // These fingerprints were captured from ce467340, immediately before the Etar
 // mobile Calendar work. They intentionally protect only the user-named surfaces,
 // not the Calendar page area being redesigned.
+// [T-1] preferences.html was deliberately redesigned by the UI-redesign
+// settings-options task (savebar/rail/section ids); its fingerprint is
+// re-baselined here so this guard keeps protecting the other surfaces.
 const protectedTemplates = {
   'web/templates/cards.html': '8a206fc5b578642fee9b79e048feff6611ed9c2b4de2dc65e64e2498aecfb9d0',
   'web/templates/mail.html': '7ad459eb7ca3cef351430d92a34d6d3976f7049048a87222c6e81ecd01a7b3e3',
   'web/templates/mail_message.html': '72fabefe880ae7b518fdcd598818b782d1461c8fae12d944b1a311a23c644356',
   'web/templates/parts/mailjs.html': 'a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17',
   'web/templates/parts/mailmessagejs.html': 'e8357758f1fdbad90b9325979abb3dc0b17201e380cddaf8f4a7a01e18170749',
-  'web/templates/preferences.html': 'f4df3b124b9f3aacd6c8e03a081d7cdbc8efb1147fb1eacca377c5a4d6302a6d',
+  // [T-1] re-baseline: was f4df3b124b9f3aacd6c8e03a081d7cdbc8efb1147fb1eacca377c5a4d6302a6d (pre-redesign)
+  'web/templates/preferences.html': '06e3048d154e9314e475e74cb1837e3d022f148b27e096f67cbefad7173a0183',
   'web/templates/parts/bottom_bar.html': '6c05c2d8a199772002b043cecf5def9d1a8d770df7ac27a7c4d7ace892e0d954'
 };
 

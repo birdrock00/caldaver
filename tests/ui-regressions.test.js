@@ -308,7 +308,8 @@ test('preferences account section exposes calendar contacts and email account ma
   const preferences = read('web/templates/preferences.html');
   const server = read('rust/crates/caldaver-server/src/lib.rs');
 
-  assert.match(preferences, /<legend>\{% trans %\}labels\.accounts\{% endtrans %\}<\/legend>/);
+  // [T-1] Accounts section legend became an h2 section title (savebar/rail redesign).
+  assert.match(preferences, /<h2 class="prefs-section-title">\{% trans %\}labels\.accounts\{% endtrans %\}<\/h2>/);
   assert.match(preferences, /id="prefs_accounts_intro">\{%\s*trans\s*%\}labels\.accounts_intro/);
   assert.match(preferences, /id="connected_accounts" class="prefs-account-list" aria-live="polite"/);
   assert.match(preferences, /id="connected_accounts_empty"[\s\S]*\{% trans %\}labels\.no_accounts_configured/);
