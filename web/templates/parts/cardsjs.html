@@ -323,6 +323,9 @@
     view = nextView;
     document.querySelectorAll('.contacts-view-switch button').forEach(function(button) {
       button.classList.toggle('active', button.dataset.view === view);
+      // [C-9] Keep the toggle semantics in sync (the mirror already shipped
+      // aria-pressed on these buttons; the live partial did not).
+      button.setAttribute('aria-pressed', button.dataset.view === view ? 'true' : 'false');
     });
     render();
   }

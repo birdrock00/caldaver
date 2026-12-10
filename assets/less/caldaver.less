@@ -2069,16 +2069,6 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
       color: inherit;
     }
   }
-
-  &.muted {
-    color: var(--caldaver-color-text-muted);
-    cursor: not-allowed;
-    opacity: .78;
-
-    i {
-      color: #80868b;
-    }
-  }
 }
 
 .contacts-nav-count {
@@ -2129,27 +2119,33 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   }
 }
 
+// [C-9] Segmented view switch: bordered radius-input container, 32px pill
+// options (full-ui design-language §5.2).
 .contacts-view-switch {
   display: inline-flex;
   margin-left: auto;
-  overflow: hidden;
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 20px;
+  border-radius: var(--caldaver-radius-input);
 
   button {
-    height: 36px;
+    min-height: 32px;
     padding: 0 14px;
     color: #3c4043;
-    background: var(--caldaver-color-bg-elevated);
+    background: transparent;
     border: 0;
-    font-size: 14px;
-
-    &.active {
-      color: #174ea6;
-      background: var(--caldaver-color-primary-soft);
-      box-shadow: inset 0 0 0 1px var(--caldaver-color-accent-soft);
-    }
+    border-radius: var(--caldaver-radius-pill);
+    font-size: 13px;
+    font-weight: 500;
   }
+}
+
+// [C-9 / D2-13] Separate rule (not part of the C-1 unified block, which keeps
+// exactly its six selectors).
+.contacts-view-switch button.active {
+  background: var(--caldaver-color-primary-soft);
+  color: var(--caldaver-color-primary-strong);
 }
 
 .contacts-panel {

@@ -29,7 +29,8 @@ function between(source, start, end) {
 // settings-options task (savebar/rail/section ids); its fingerprint is
 // re-baselined here so this guard keeps protecting the other surfaces.
 const protectedTemplates = {
-  'web/templates/cards.html': '8a206fc5b578642fee9b79e048feff6611ed9c2b4de2dc65e64e2498aecfb9d0',
+  // [C-9] re-baseline: was 8a206fc5b578642fee9b79e048feff6611ed9c2b4de2dc65e64e2498aecfb9d0 (pre-C-9: dead muted nav items removed, empty-state family converged)
+  'web/templates/cards.html': '4b83d3ce98f4d46437e46ebbba2b6325e503a9abbd51b0b7eb77c1bac095819a',
   'web/templates/mail.html': '7ad459eb7ca3cef351430d92a34d6d3976f7049048a87222c6e81ecd01a7b3e3',
   'web/templates/mail_message.html': '72fabefe880ae7b518fdcd598818b782d1461c8fae12d944b1a311a23c644356',
   // [C-8] re-baseline: was a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17 (pre-C-8: aria-busy toggle + #mail_compose_empty wiring)
