@@ -264,29 +264,9 @@ div.shared_calendars {
   display: none;
 }
 
-/* 
- * Dialog buttons
- * --------------
- */
-.btn-icon-cancel {
-  background-image: url(../../img/button-icons/cancel.png) !important;
-}
-
-.btn-icon-ok {
-  background-image: url(../../img/button-icons/ok.png) !important;
-}
-
-.btn-icon-event-delete, .btn-icon-calendar-delete {
-  background-image: url(../../img/button-icons/calendar_delete.png) !important;
-}
-
-.btn-icon-calendar-add {
-  background-image: url(../../img/button-icons/calendar_add.png) !important;
-}
-
-.btn-icon-event-edit, .btn-icon-calendar-edit {
-  background-image: url(../../img/button-icons/calendar_edit.png) !important;
-}
+/* [T-7] The legacy .btn-icon-* PNG sprite rules were deleted here: every
+ * dialog button now uses the .cd-btn-* system (T-3..T-7). The
+ * add_button_icons() helper in app.js is kept as a harmless no-op. */
 
 div.selecthelper {
   filter: ~"alpha(opacity=50)";
@@ -5791,6 +5771,17 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 
 .delete_confirm_body {
   text-align: center;
+}
+
+// [T-7] Generic confirm dialog body (confirm_dialog.dust) and the explicit
+// danger chip variant used by its template.
+.confirm_body {
+  text-align: center;
+}
+
+.confirm-icon-chip.confirm-icon-chip-danger {
+  background: var(--caldaver-color-danger-soft);
+  color: var(--caldaver-color-danger);
 }
 
 .confirm-message {

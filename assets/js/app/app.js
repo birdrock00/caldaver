@@ -1203,6 +1203,36 @@ var destroy_dialog = function destroy_dialog(name) {
   $(name).remove();
 };
 
+/*
+ * [T-7] Styled replacement for window.confirm(): a jQuery-UI modal built
+ * from confirm_dialog.dust with the alert recipe (icon chip + message) and
+ * the .cd-btn button system. The confirm verb button carries .cd-enter-target
+ * (Enter = confirm); Cancel trails as the safe default. No focus trap here —
+ * the jQuery-UI modal provides it, same as every other dialog.
+ */
+var show_confirm = function show_confirm(params) {
+  destroy_dialog('#confirm_dialog');
+  render_template('confirm_dialog', {
+    message: params.message,
+    danger: params.danger === true
+  }, function(out) {
+    $('body').append(out);
+    $('#confirm_dialog').dialog({
+      autoOpen: true,
+      modal: true,
+      width: mobile_safe_dialog_width(400),
+      title: params.title || '',
+      buttons: [
+        { 'text': params.confirm_text, 'class': (params.danger ? 'cd-btn cd-btn-danger' : 'cd-btn cd-btn-primary') + ' cd-enter-target',
+          'click': function() { destroy_dialog('#confirm_dialog'); params.on_confirm(); } },
+        { 'text': params.cancel_text || t('labels', 'cancel'), 'class': 'cd-btn cd-btn-secondary',
+          'click': function() { destroy_dialog('#confirm_dialog'); } }
+      ],
+      close: function() { $(this).remove(); }
+    });
+  });
+};
+
 /**
  * Sets datepicker options
  */
@@ -2950,9 +2980,14 @@ var event_delete = function event_delete(event_id) {
 };
 
 var event_delete_confirm = function event_delete_confirm(data) {
-  if (window.confirm(t('labels', 'deleteevent') + '?')) {
-    event_delete_proceed(data);
-  }
+  // [T-7] Styled confirm dialog replaces the native window.confirm().
+  show_confirm({
+    title: t('labels', 'deleteevent'),
+    message: t('labels', 'deleteevent') + '?',
+    confirm_text: t('labels', 'delete'),
+    danger: true,
+    on_confirm: function() { event_delete_proceed(data); }
+  });
 };
 
 

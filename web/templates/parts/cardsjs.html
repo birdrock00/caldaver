@@ -357,52 +357,112 @@
       });
   }
 
+  // [T-7] Styled replacement for window.confirm() for contact deletion:
+  // a .contact-dialog-classed overlay (already styled by caldaver.less) with
+  // the alert-recipe icon chip and Cancel/Delete buttons. Self-contained —
+  // this partial is served raw and cannot call mangled globals from
+  // caldaver.min.js. The Capacitor Dialog.confirm DIAL path above is a
+  // separate concern and stays untouched.
+  function confirmDeleteDialog(message) {
+    return new Promise(function(resolve) {
+      var overlay = document.createElement('div');
+      overlay.className = 'contact-dialog contact-delete-confirm';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.innerHTML =
+        '<div class="contact-dialog-panel">' +
+        '<div class="confirm_body">' +
+        '<div class="confirm-icon-chip" aria-hidden="true"><i class="fa fa-exclamation-triangle"></i></div>' +
+        '<p class="confirm-message"></p>' +
+        '</div>' +
+        '<div class="contact-dialog-footer">' +
+        '<button type="button" class="btn btn-default" data-confirm-cancel>Cancel</button>' +
+        '<button type="button" class="btn btn-danger" data-confirm-ok>Delete</button>' +
+        '</div>' +
+        '</div>';
+      overlay.querySelector('.confirm-message').textContent = message;
+      document.body.appendChild(overlay);
+
+      function close(result) {
+        document.removeEventListener('keydown', onKey, true);
+        overlay.remove();
+        resolve(result);
+      }
+
+      function onKey(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          close(false);
+        } else if (event.key === 'Enter') {
+          event.preventDefault();
+          close(true);
+        }
+      }
+
+      overlay.querySelector('[data-confirm-cancel]').addEventListener('click', function() {
+        close(false);
+      });
+      overlay.querySelector('[data-confirm-ok]').addEventListener('click', function() {
+        close(true);
+      });
+      overlay.addEventListener('click', function(event) {
+        if (event.target === overlay) {
+          close(false);
+        }
+      });
+      document.addEventListener('keydown', onKey, true);
+      overlay.querySelector('[data-confirm-ok]').focus();
+    });
+  }
+
   function deleteContact(contact, button) {
     if (button && button.disabled) {
       return;
     }
 
-    if (!window.confirm('Delete ' + (contact.full_name || 'this contact') + '?')) {
-      return;
-    }
+    confirmDeleteDialog('Delete ' + (contact.full_name || 'this contact') + '?').then(function(confirmed) {
+      if (!confirmed) {
+        return;
+      }
 
-    if (button) {
-      button.disabled = true;
-    }
+      if (button) {
+        button.disabled = true;
+      }
 
-    var formData = new FormData();
-    formData.append('_token', $('#contact_form input[name="_token"]').value);
-    formData.append('url', contact.url);
-    formData.append('etag', contact.etag || '');
+      var formData = new FormData();
+      formData.append('_token', $('#contact_form input[name="_token"]').value);
+      formData.append('url', contact.url);
+      formData.append('etag', contact.etag || '');
 
-    fetch('{{ app.url_generator.generate('cards.delete') }}', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-      },
-      body: formBody(formData)
-    })
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error('Unable to delete contact');
-        }
-        return response.json();
+      fetch('{{ app.url_generator.generate('cards.delete') }}', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+        },
+        body: formBody(formData)
       })
-      .then(function() {
-        contacts = contacts.filter(function(item) {
-          return item.url !== contact.url;
+        .then(function(response) {
+          if (!response.ok) {
+            throw new Error('Unable to delete contact');
+          }
+          return response.json();
+        })
+        .then(function() {
+          contacts = contacts.filter(function(item) {
+            return item.url !== contact.url;
+          });
+          render();
+        })
+        .catch(function(error) {
+          $('#contacts_rows').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
+          $('#contacts_cards').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
+          if (button) {
+            button.disabled = false;
+          }
         });
-        render();
-      })
-      .catch(function(error) {
-        $('#contacts_rows').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
-        $('#contacts_cards').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
-        if (button) {
-          button.disabled = false;
-        }
-      });
+    });
   }
 
   function openDialog(contact) {

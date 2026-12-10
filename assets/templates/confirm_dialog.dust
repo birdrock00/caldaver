@@ -1,0 +1,7 @@
+<div id="confirm_dialog">
+  <div class="confirm_body">
+    <div class="confirm-icon-chip{?danger} confirm-icon-chip-danger{:else} confirm-icon-chip-neutral{/danger}" aria-hidden="true">
+      <i class="fa{?danger} fa-exclamation-triangle{:else} fa-question{/danger}"></i></div>
+    <p class="confirm-message">{message}</p>
+  </div>
+</div>
