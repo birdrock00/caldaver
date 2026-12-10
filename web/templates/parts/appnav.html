@@ -1,13 +1,13 @@
 <nav class="app-nav" aria-label="Application sections">
-  <a class="app-nav-item{% if active_section == 'calendar' %} active{% endif %}" href="{{ app.url_generator.generate('calendar') }}">
+  <a class="app-nav-item{% if active_section == 'calendar' %} active{% endif %}"{% if active_section == 'calendar' %} aria-current="page"{% endif %} href="{{ app.url_generator.generate('calendar') }}">
     <i class="fa fa-calendar"></i>
     <span>{% trans %}labels.calendar{% endtrans %}</span>
   </a>
-  <a class="app-nav-item{% if active_section == 'cards' %} active{% endif %}" href="{{ app.url_generator.generate('cards') }}">
+  <a class="app-nav-item{% if active_section == 'cards' %} active{% endif %}"{% if active_section == 'cards' %} aria-current="page"{% endif %} href="{{ app.url_generator.generate('cards') }}">
     <i class="fa fa-book"></i>
     <span>{% trans %}labels.contacts{% endtrans %}</span>
   </a>
-  <a id="mail_nav_item" class="app-nav-item{% if active_section == 'mail' %} active{% endif %}" href="{{ app.url_generator.generate('mail') }}">
+  <a id="mail_nav_item" class="app-nav-item{% if active_section == 'mail' %} active{% endif %}"{% if active_section == 'mail' %} aria-current="page"{% endif %} href="{{ app.url_generator.generate('mail') }}">
     <i class="fa fa-envelope"></i>
     <span>{% trans %}labels.mail{% endtrans %}</span>
     <i class="fa fa-refresh fa-spin mail-nav-spinner" aria-hidden="true"></i>

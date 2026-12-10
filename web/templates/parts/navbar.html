@@ -38,7 +38,7 @@
          </span>
        </span>
    </div>
-    <p class="navbar-text navbar-right" id="loading">
+    <p class="navbar-text navbar-right" id="loading" role="status" aria-live="polite">
     <span class="navbar-spinner" aria-hidden="true"></span>
     </p>
    <ul class="nav navbar-nav navbar-right topbar-actions" id="usermenu">
@@ -227,5 +227,60 @@
       });
     });
   });
+
+  // [C-1] Dismiss the user-menu and mobile section-menu on outside click or
+  // Escape, and keep aria-expanded on their summaries in sync.
+  function wireUserMenuDismiss() {
+    var menus = document.querySelectorAll('.user-menu-dropdown, .mobile-section-menu');
+
+    function closeMenu(menu) {
+      menu.open = false;
+    }
+
+    function summaryOf(menu) {
+      return menu.querySelector('summary');
+    }
+
+    Array.prototype.forEach.call(menus, function(menu) {
+      menu.addEventListener('toggle', function() {
+        var summary = summaryOf(menu);
+        if (summary) {
+          summary.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
+        }
+      });
+    });
+
+    document.addEventListener('click', function(event) {
+      Array.prototype.forEach.call(menus, function(menu) {
+        if (!menu.open) {
+          return;
+        }
+
+        if (!(event.target.closest && event.target.closest('.user-menu-dropdown, .mobile-section-menu'))) {
+          closeMenu(menu);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Escape') {
+        return;
+      }
+
+      Array.prototype.forEach.call(menus, function(menu) {
+        if (!menu.open) {
+          return;
+        }
+
+        closeMenu(menu);
+        var summary = summaryOf(menu);
+        if (summary) {
+          summary.focus();
+        }
+      });
+    });
+  }
+
+  wireUserMenuDismiss();
 })();
 </script>

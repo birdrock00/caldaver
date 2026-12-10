@@ -1204,7 +1204,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
 
   &:hover,
   &:focus {
-    color: #001d35;
+    color: var(--caldaver-color-primary-strong);
     background: var(--caldaver-color-primary-soft);
     outline: 0;
     text-decoration: none;
@@ -1215,11 +1215,8 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   }
 
   &.active {
-    color: #001d35;
-    background: #c2e7ff;
-
     i {
-      color: #001d35;
+      color: inherit;
     }
   }
 }
@@ -2019,11 +2016,8 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   }
 
   &.active {
-    color: #001d35;
-    background: #c2e7ff;
-
     i {
-      color: #001d35;
+      color: inherit;
     }
   }
 
@@ -2754,17 +2748,28 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   }
 
   &.active {
-    color: #001d35;
-    background: #d3e3fd;
-
     i {
-      color: #001d35;
+      color: inherit;
     }
   }
 
   &.needs-reset {
     grid-template-columns: 28px minmax(0, 1fr) 24px;
   }
+}
+
+// [C-1] Unified active-state recipe (full-ui design-language §2.2). Placed
+// after the individual component rules so the shared color/weight win while
+// pill geometry stays per-component.
+.app-nav-item.active,
+.contacts-nav-item.active,
+.mail-account-tab.active,
+.mobile-section-menu-list > a.active,
+.mobile-section-menu > summary.active,
+.caldaver-bottom-tab.active {
+  color: var(--caldaver-color-primary-strong);
+  background: var(--caldaver-color-primary-soft);
+  font-weight: var(--caldaver-font-weight-medium);
 }
 
 .mail-content {

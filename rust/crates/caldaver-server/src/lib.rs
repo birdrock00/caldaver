@@ -3921,7 +3921,7 @@ fn layout(state: &AppState, body_class: &str, content: &str, bottom: &str) -> St
 
 fn navbar(state: &AppState, session: &Session, active: &str) -> String {
     format!(
-        r#"<div class="navbar navbar-default caldaver-topbar" role="navigation"><div class="container-fluid"><details class="mobile-section-menu"><summary aria-label="Sections"><i class="fa fa-bars"></i></summary><nav class="mobile-section-menu-list" aria-label="Application sections">{mobile_links}</nav></details><div class="navbar-header"><button class="topbar-menu" type="button" aria-label="Menu"><i class="fa fa-bars"></i></button><span class="navbar-brand"><span class="mobile-calendar-toolbar-title" aria-hidden="true"><span id="mobile_calendar_toolbar_date"></span><span id="mobile_calendar_toolbar_day"></span></span></span></div><p class="navbar-text navbar-right" id="loading"><span class="navbar-spinner" aria-hidden="true"></span></p><ul class="nav navbar-nav navbar-right topbar-actions" id="usermenu"><li class="mobile-calendar-toolbar-action"><button type="button" id="mobile_calendar_date_action" title="Choose date" aria-label="Choose date"><i class="fa fa-calendar"></i></button></li><li class="mobile-calendar-toolbar-action"><button type="button" id="mobile_calendar_more_action" title="More" aria-label="More"><i class="fa fa-ellipsis-v"></i></button></li><li><a class="prefs" href="/preferences"><i title="Preferences" class="fa fa-lg fa-wrench"></i></a></li><li class="user-menu"><details class="user-menu-dropdown"><summary class="user-pill" aria-label="User menu"><span class="user-pill-label">{displayname}</span><i class="fa fa-caret-down" aria-hidden="true"></i></summary><nav class="user-menu-list" aria-label="User menu"><a class="user-menu-item user-menu-logout" href="/logout"><i class="fa fa-power-off" aria-hidden="true"></i><span>Log out</span></a></nav></details></li></ul></div></div>{mobile_calendar_script}"#,
+        r#"<div class="navbar navbar-default caldaver-topbar" role="navigation"><div class="container-fluid"><details class="mobile-section-menu"><summary aria-label="Sections"><i class="fa fa-bars"></i></summary><nav class="mobile-section-menu-list" aria-label="Application sections">{mobile_links}</nav></details><div class="navbar-header"><button class="topbar-menu" type="button" aria-label="Menu"><i class="fa fa-bars"></i></button><span class="navbar-brand"><span class="mobile-calendar-toolbar-title" aria-hidden="true"><span id="mobile_calendar_toolbar_date"></span><span id="mobile_calendar_toolbar_day"></span></span></span></div><p class="navbar-text navbar-right" id="loading" role="status" aria-live="polite"><span class="navbar-spinner" aria-hidden="true"></span></p><ul class="nav navbar-nav navbar-right topbar-actions" id="usermenu"><li class="mobile-calendar-toolbar-action"><button type="button" id="mobile_calendar_date_action" title="Choose date" aria-label="Choose date"><i class="fa fa-calendar"></i></button></li><li class="mobile-calendar-toolbar-action"><button type="button" id="mobile_calendar_more_action" title="More" aria-label="More"><i class="fa fa-ellipsis-v"></i></button></li><li><a class="prefs" href="/preferences"><i title="Preferences" class="fa fa-lg fa-wrench"></i></a></li><li class="user-menu"><details class="user-menu-dropdown"><summary class="user-pill" aria-label="User menu"><span class="user-pill-label">{displayname}</span><i class="fa fa-caret-down" aria-hidden="true"></i></summary><nav class="user-menu-list" aria-label="User menu"><a class="user-menu-item user-menu-logout" href="/logout"><i class="fa fa-power-off" aria-hidden="true"></i><span>Log out</span></a></nav></details></li></ul></div></div>{mobile_calendar_script}"#,
         displayname = escape(&session.displayname),
         mobile_links = mobile_links(active),
         mobile_calendar_script = mobile_calendar_menu_script()
@@ -3930,8 +3930,9 @@ fn navbar(state: &AppState, session: &Session, active: &str) -> String {
 
 fn mobile_links(active: &str) -> String {
     let calendar = format!(
-        r#"<details class="mobile-calendar-menu" data-calendar-href="/"><summary class="{active}"><i class="fa fa-calendar"></i><span>Calendar</span><i class="fa fa-caret-right mobile-calendar-menu-caret" aria-hidden="true"></i></summary><div class="mobile-calendar-menu-calendars" aria-label="Calendars" data-calendars-url="/calendars"><span class="mobile-calendar-menu-empty">Loading calendars...</span></div></details>"#,
-        active = if active == "calendar" { "active" } else { "" }
+        r#"<details class="mobile-calendar-menu" data-calendar-href="/"><summary class="{active}"{current}><i class="fa fa-calendar"></i><span>Calendar</span><i class="fa fa-caret-right mobile-calendar-menu-caret" aria-hidden="true"></i></summary><div class="mobile-calendar-menu-calendars" aria-label="Calendars" data-calendars-url="/calendars"><span class="mobile-calendar-menu-empty">Loading calendars...</span></div></details>"#,
+        active = if active == "calendar" { "active" } else { "" },
+        current = if active == "calendar" { " aria-current=\"page\"" } else { "" }
     );
     let section_links = [
         ("cards", "/cards", "fa-book", "Contacts"),
@@ -3940,8 +3941,9 @@ fn mobile_links(active: &str) -> String {
     .into_iter()
     .map(|(name, href, icon, label)| {
         format!(
-            r#"<a class="{active}" href="{href}"><i class="fa {icon}"></i><span>{label}</span></a>"#,
-            active = if active == name { "active" } else { "" }
+            r#"<a class="{active}" href="{href}"{current}><i class="fa {icon}"></i><span>{label}</span></a>"#,
+            active = if active == name { "active" } else { "" },
+            current = if active == name { " aria-current=\"page\"" } else { "" }
         )
     })
     .collect::<String>();
@@ -4068,6 +4070,61 @@ fn mobile_calendar_menu_script() -> &'static str {
       });
     }
   });
+
+  // [C-1] Dismiss the user-menu and mobile section-menu on outside click or
+  // Escape, and keep aria-expanded on their summaries in sync.
+  function wireUserMenuDismiss() {
+    var menus = document.querySelectorAll('.user-menu-dropdown, .mobile-section-menu');
+
+    function closeMenu(menu) {
+      menu.open = false;
+    }
+
+    function summaryOf(menu) {
+      return menu.querySelector('summary');
+    }
+
+    Array.prototype.forEach.call(menus, function(menu) {
+      menu.addEventListener('toggle', function() {
+        var summary = summaryOf(menu);
+        if (summary) {
+          summary.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
+        }
+      });
+    });
+
+    document.addEventListener('click', function(event) {
+      Array.prototype.forEach.call(menus, function(menu) {
+        if (!menu.open) {
+          return;
+        }
+
+        if (!(event.target.closest && event.target.closest('.user-menu-dropdown, .mobile-section-menu'))) {
+          closeMenu(menu);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Escape') {
+        return;
+      }
+
+      Array.prototype.forEach.call(menus, function(menu) {
+        if (!menu.open) {
+          return;
+        }
+
+        closeMenu(menu);
+        var summary = summaryOf(menu);
+        if (summary) {
+          summary.focus();
+        }
+      });
+    });
+  }
+
+  wireUserMenuDismiss();
 })();
 </script>"#
 }
@@ -4081,9 +4138,10 @@ fn appnav(active: &str) -> String {
     .into_iter()
     .map(|(name, href, icon, label, extra)| {
         format!(
-            r#"<a id="{id}" class="app-nav-item{active}" href="{href}"><i class="fa {icon}"></i><span>{label}</span>{extra}</a>"#,
+            r#"<a id="{id}" class="app-nav-item{active}" href="{href}"{current}><i class="fa {icon}"></i><span>{label}</span>{extra}</a>"#,
             id = if name == "mail" { "mail_nav_item" } else { "" },
-            active = if active == name { " active" } else { "" }
+            active = if active == name { " active" } else { "" },
+            current = if active == name { " aria-current=\"page\"" } else { "" }
         )
     })
     .collect::<Vec<_>>()
