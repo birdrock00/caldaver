@@ -84,7 +84,7 @@ td.fc-event-container, div.fc-event-container,
   right: 0;
   height: 100%;
   min-width: 44px;
-  padding: 0 12px;
+  padding: 0 var(--caldaver-space-3);
   background: none;
   border: 0;
   color: var(--caldaver-color-text-muted);
@@ -144,7 +144,7 @@ div#logo {
 
 .caldaver-sidebrand {
   color: var(--caldaver-color-text);
-  font-size: 20px;
+  font-size: var(--caldaver-font-size-xl);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 32px;
@@ -297,7 +297,7 @@ span.shared {
 div.share_info {
   // [T-3/T-8] Neutral info banner: no fixed width, no background PNG.
   background: var(--caldaver-color-surface-sunken);
-  padding: 10px 12px;
+  padding: 10px var(--caldaver-space-3);
   border: 1px solid var(--caldaver-color-border);
   border-radius: var(--caldaver-radius-input);
   font-size: var(--caldaver-font-size-sm);
@@ -320,7 +320,7 @@ div.selecthelper {
 
 .fc-button {
   cursor: default !important;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 }
 
 .fc-event {
@@ -349,7 +349,7 @@ span.fc-event-icons {
   height: 18px;
   border: 2px solid rgba(60, 64, 67, .25);
   border-top-color: var(--caldaver-color-text-muted);
-  border-radius: 999px;
+  border-radius: var(--caldaver-radius-pill);
   animation: navbar-spin .8s linear infinite;
 }
 
@@ -361,9 +361,9 @@ span.fc-event-icons {
 
 .calendar-list-loading {
   display: block;
-  padding: 8px 12px;
+  padding: var(--caldaver-space-2) var(--caldaver-space-3);
   color: var(--caldaver-color-text-muted);
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
   list-style: none;
 }
 
@@ -378,11 +378,11 @@ i.calendar_color {
   background: transparent;
   color: var(--caldaver-color-text-muted);
   display: inline-block;
-  padding: 8px;
+  padding: var(--caldaver-space-2);
   min-width: 36px;
   min-height: 36px;
-  border-radius: 4px;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  border-radius: var(--caldaver-radius-sm);
+  transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
   &:hover {
     color: #000;
     cursor: pointer;
@@ -417,9 +417,9 @@ i.calendar_color {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  margin: 0 0 16px;
-  padding: 12px 0;
+  gap: var(--caldaver-space-2) var(--caldaver-space-4);
+  margin: 0 0 var(--caldaver-space-4);
+  padding: var(--caldaver-space-3) 0;
   background: var(--caldaver-color-bg-elevated);
   border-bottom: 1px solid var(--caldaver-color-border);
 
@@ -453,14 +453,14 @@ i.calendar_color {
 // [T-1] Section rail: horizontally scrollable anchor links to the fieldsets.
 .prefs-rail {
   display: flex;
-  gap: 8px;
-  margin: 0 0 16px;
+  gap: var(--caldaver-space-2);
+  margin: 0 0 var(--caldaver-space-4);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 
   a {
     flex: 0 0 auto;
-    padding: 6px 12px;
+    padding: 6px var(--caldaver-space-3);
     border: 1px solid var(--caldaver-color-border);
     border-radius: var(--caldaver-radius-pill);
     color: var(--caldaver-color-text-muted);
@@ -477,7 +477,7 @@ i.calendar_color {
 
 // [T-1] Fieldset titles replaced the <legend> elements (savebar/rail redesign).
 .prefs-section-title {
-  margin: 0 0 12px;
+  margin: 0 0 var(--caldaver-space-3);
   color: var(--caldaver-color-text);
   border: 0;
   font-size: 18px;
@@ -492,8 +492,8 @@ i.calendar_color {
 // [T-1] "Instant" badge: setting applies immediately, no save required.
 .prefs-instant-badge {
   display: inline-block;
-  margin-left: 8px;
-  padding: 2px 8px;
+  margin-left: var(--caldaver-space-2);
+  padding: 2px var(--caldaver-space-2);
   border-radius: var(--caldaver-radius-pill);
   background: var(--caldaver-color-primary-soft);
   color: var(--caldaver-color-primary);
@@ -513,12 +513,12 @@ i.calendar_color {
 
 
 .caldaver-menu .ui-tooltip-content {
-  padding: 4px 8px;
+  padding: var(--caldaver-space-1) var(--caldaver-space-2);
 }
 
 
 i.tab-icon {
-  margin-right: 4px;
+  margin-right: var(--caldaver-space-1);
 }
 
 span.table_title {
@@ -531,7 +531,7 @@ span.table_title {
 
 div.preferences-container {
   max-width: 760px;
-  padding: 0 0 24px;
+  padding: 0 0 var(--caldaver-space-5);
 }
 
 #prefs_form {
@@ -539,8 +539,8 @@ div.preferences-container {
 }
 
 .prefs-section {
-  margin: 0 0 24px;
-  padding: 18px 0 8px;
+  margin: 0 0 var(--caldaver-space-5);
+  padding: 18px 0 var(--caldaver-space-2);
   background: var(--caldaver-color-bg-elevated);
   border: 0;
   border-top: 1px solid var(--caldaver-color-border);
@@ -550,7 +550,7 @@ div.preferences-container {
 .prefs-section legend {
   float: none;
   width: auto;
-  margin: 0 0 12px;
+  margin: 0 0 var(--caldaver-space-3);
   padding: 0;
   color: var(--caldaver-color-text);
   border: 0;
@@ -569,7 +569,7 @@ div.preferences-container {
 
 .prefs-radio-group .radio-inline {
   min-height: 36px;
-  padding: 6px 12px 6px 0;
+  padding: 6px var(--caldaver-space-3) 6px 0;
 
   input[type="radio"] {
     width: 20px;
@@ -583,8 +583,8 @@ div.preferences-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: var(--caldaver-space-4);
+  margin-bottom: var(--caldaver-space-4);
 
   p {
     margin: 0;
@@ -602,13 +602,13 @@ div.preferences-container {
 .prefs-account-row {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--caldaver-space-3);
   align-items: start;
   min-height: 80px;
   padding: 14px;
   background: var(--caldaver-color-bg);
   border: 1px solid #e1e5ea;
-  border-radius: 8px;
+  border-radius: var(--caldaver-radius-input);
 }
 
 .prefs-account-icon {
@@ -626,19 +626,19 @@ div.preferences-container {
 .prefs-account-title {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
   align-items: baseline;
 
   strong {
     min-width: 0;
     color: var(--caldaver-color-text);
-    font-size: 15px;
+    font-size: var(--caldaver-font-size-base);
     overflow-wrap: anywhere;
   }
 
   span {
     color: var(--caldaver-color-text-muted);
-    font-size: 12px;
+    font-size: var(--caldaver-font-size-xs);
     font-weight: 600;
     text-transform: uppercase;
   }
@@ -649,7 +649,7 @@ div.preferences-container {
   min-width: 0;
   margin-top: 3px;
   color: var(--caldaver-color-text-muted);
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
   overflow-wrap: anywhere;
 }
 
@@ -660,16 +660,16 @@ div.preferences-container {
 .prefs-account-actions {
   align-self: start;
   display: grid;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
   justify-items: end;
 }
 
 .prefs-account-source {
-  padding: 4px 8px;
+  padding: var(--caldaver-space-1) var(--caldaver-space-2);
   color: #137333;
   background: var(--caldaver-color-success-soft);
-  border-radius: 999px;
-  font-size: 12px;
+  border-radius: var(--caldaver-radius-pill);
+  font-size: var(--caldaver-font-size-xs);
   font-weight: 600;
 }
 
@@ -678,19 +678,19 @@ div.preferences-container {
   gap: 6px;
   align-items: center;
   min-height: 40px;
-  padding: 8px 14px;
+  padding: var(--caldaver-space-2) 14px;
   border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 }
 
 .prefs-account-warning {
   display: inline-flex;
-  margin-top: 8px;
-  padding: 3px 8px;
+  margin-top: var(--caldaver-space-2);
+  padding: 3px var(--caldaver-space-2);
   color: #a50e0e;
   background: var(--caldaver-color-danger-soft);
-  border-radius: 999px;
-  font-size: 12px;
+  border-radius: var(--caldaver-radius-pill);
+  font-size: var(--caldaver-font-size-xs);
   font-weight: 600;
 }
 
@@ -699,7 +699,7 @@ div.preferences-container {
   color: var(--caldaver-color-text-muted);
   background: var(--caldaver-color-bg);
   border: 1px dashed var(--caldaver-color-border);
-  border-radius: 8px;
+  border-radius: var(--caldaver-radius-input);
   text-align: center;
 }
 
@@ -757,8 +757,8 @@ body.caldaver-preferences-page {
 
   > .container {
     max-width: 820px;
-    padding-top: 24px;
-    padding-bottom: 32px;
+    padding-top: var(--caldaver-space-5);
+    padding-bottom: var(--caldaver-space-6);
   }
 
   h1 {
@@ -783,8 +783,8 @@ body.caldaver-preferences-page {
     min-height: 64px;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 8px;
-    padding: 0 16px 0 24px;
+    gap: var(--caldaver-space-2);
+    padding: 0 var(--caldaver-space-4) 0 var(--caldaver-space-5);
     overflow: visible;
   }
 
@@ -820,7 +820,7 @@ body.caldaver-preferences-page {
     align-items: center;
     min-width: 0;
     float: none;
-    gap: 4px;
+    gap: var(--caldaver-space-1);
     margin: 0 0 0 auto;
     padding-left: 0;
     list-style: none;
@@ -836,7 +836,7 @@ body.caldaver-preferences-page {
       align-items: center;
       justify-content: center;
       color: var(--caldaver-color-text-muted);
-      padding: 10px 12px;
+      padding: 10px var(--caldaver-space-3);
       border-radius: 50%;
       text-shadow: none;
     }
@@ -852,7 +852,7 @@ body.caldaver-preferences-page {
 .topbar-menu {
   width: 40px;
   height: 40px;
-  margin-right: 8px;
+  margin-right: var(--caldaver-space-2);
   padding: 0;
   color: var(--caldaver-color-text-muted);
   background: transparent;
@@ -929,10 +929,10 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   left: 0;
   z-index: 1200;
   min-width: 220px;
-  padding: 8px;
+  padding: var(--caldaver-space-2);
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
   box-shadow: 0 4px 16px rgba(60, 64, 67, .2);
 
   a,
@@ -942,7 +942,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
     height: auto;
     min-height: 40px;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 var(--caldaver-space-3);
     color: #3c4043;
     border-radius: 20px;
     font-size: 14px;
@@ -951,7 +951,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
 
     i {
       width: 20px;
-      margin-right: 12px;
+      margin-right: var(--caldaver-space-3);
       color: var(--caldaver-color-text-muted);
       text-align: center;
     }
@@ -994,7 +994,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
 .mobile-calendar-menu-calendars {
   display: grid;
   gap: 2px;
-  margin: 4px 0 6px 22px;
+  margin: var(--caldaver-space-1) 0 6px 22px;
   padding-left: 10px;
   border-left: 1px solid var(--caldaver-color-divider);
 }
@@ -1010,7 +1010,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   background: transparent;
   border: 0;
   border-radius: 19px;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
   font-weight: 500;
   text-align: left;
 
@@ -1048,14 +1048,14 @@ body.caldaver-sidebar-collapsed .topbar-menu {
 
 .mobile-calendar-account-shared {
   color: var(--caldaver-color-text-muted);
-  font-size: 12px;
+  font-size: var(--caldaver-font-size-xs);
 }
 
 .mobile-calendar-menu-empty {
   display: block;
-  padding: 8px 10px;
+  padding: var(--caldaver-space-2) 10px;
   color: #70757a;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
 }
 
 .user-menu {
@@ -1074,12 +1074,12 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  margin-left: 8px;
-  padding: 0 12px;
+  margin-left: var(--caldaver-space-2);
+  padding: 0 var(--caldaver-space-3);
   color: #3c4043;
   background: var(--caldaver-color-surface-sunken);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 999px;
+  border-radius: var(--caldaver-radius-pill);
   cursor: pointer;
   font-weight: 500;
   line-height: 40px;
@@ -1111,10 +1111,10 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   right: 0;
   z-index: 1200;
   min-width: 160px;
-  padding: 8px;
+  padding: var(--caldaver-space-2);
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
   box-shadow: 0 4px 16px rgba(60, 64, 67, .2);
 }
 
@@ -1122,7 +1122,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   display: flex;
   min-height: 40px;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 var(--caldaver-space-3);
   color: #3c4043;
   border-radius: 20px;
   font-size: 14px;
@@ -1132,7 +1132,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
 
   i {
     width: 20px;
-    margin-right: 12px;
+    margin-right: var(--caldaver-space-3);
     color: var(--caldaver-color-text-muted);
     text-align: center;
   }
@@ -1161,7 +1161,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   display: inline-flex;
   min-height: 40px;
   align-items: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
 }
 
 .app-nav {
@@ -1195,7 +1195,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
     width: auto;
     margin-right: 0;
     margin-left: 0;
-    font-size: 13px;
+    font-size: var(--caldaver-font-size-sm);
   }
 
   &.syncing .mail-nav-spinner {
@@ -1243,7 +1243,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   min-width: 216px;
   max-width: 256px;
   height: 100%;
-  padding: 10px 16px 16px 12px;
+  padding: 10px var(--caldaver-space-4) var(--caldaver-space-4) var(--caldaver-space-3);
   overflow-y: auto;
   background: var(--caldaver-color-bg);
 }
@@ -1252,7 +1252,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   flex: 1 1 auto;
   min-width: 0;
   height: 100%;
-  padding: 0 24px 16px 0;
+  padding: 0 var(--caldaver-space-5) var(--caldaver-space-4) 0;
 }
 
 #calendar_view {
@@ -1260,7 +1260,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   overflow: hidden;
   background: var(--caldaver-color-bg-elevated);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
 }
 
 .create-event-button {
@@ -1270,7 +1270,7 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   height: 56px;
   align-items: center;
   justify-content: center;
-  padding: 0 24px;
+  padding: 0 var(--caldaver-space-5);
   color: #3c4043;
   background: var(--caldaver-color-bg-elevated);
   border: 0;
@@ -1345,14 +1345,14 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 .calendar-sidebar-section.panel {
-  margin: 12px 0 0;
+  margin: var(--caldaver-space-3) 0 0;
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
   box-shadow: none;
 
   .panel-heading {
-    padding: 12px 12px 6px;
+    padding: var(--caldaver-space-3) var(--caldaver-space-3) 6px;
     background: transparent;
     border: 0;
   }
@@ -1364,7 +1364,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   }
 
   .panel-body {
-    padding: 0 0 0 8px;
+    padding: 0 0 0 var(--caldaver-space-2);
   }
 
   ul {
@@ -1391,12 +1391,12 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 #footer {
-  margin-top: 24px;
+  margin-top: var(--caldaver-space-5);
   text-align: left;
 
   p {
     color: #70757a;
-    font-size: 12px;
+    font-size: var(--caldaver-font-size-xs);
   }
 }
 
@@ -1407,7 +1407,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   justify-content: center;
   position: relative;
   margin: 0;
-  padding: 8px 20px;
+  padding: var(--caldaver-space-2) 20px;
   color: #3c4043;
 }
 
@@ -1424,7 +1424,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 #calendar_view .fc-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
 }
 
 #calendar_view .fc-left {
@@ -1465,7 +1465,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   background: var(--caldaver-color-bg-elevated);
   background-image: none;
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 999px;
+  border-radius: var(--caldaver-radius-pill);
   box-shadow: none;
   font-size: 14px;
   font-weight: 500;
@@ -1500,7 +1500,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 #calendar_view .fc-left .fc-button-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--caldaver-space-1);
 }
 
 #calendar_view .fc-left .fc-button-group .fc-prev-button,
@@ -1510,11 +1510,11 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 #calendar_view .fc-button-group .fc-button:first-child {
-  border-radius: 999px 0 0 999px;
+  border-radius: var(--caldaver-radius-pill) 0 0 var(--caldaver-radius-pill);
 }
 
 #calendar_view .fc-button-group .fc-button:last-child {
-  border-radius: 0 999px 999px 0;
+  border-radius: 0 var(--caldaver-radius-pill) var(--caldaver-radius-pill) 0;
 }
 
 #calendar_view .fc-state-active,
@@ -1592,8 +1592,8 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 #calendar_view .fc-today-button {
-  margin-right: 4px;
-  border-radius: 999px !important;
+  margin-right: var(--caldaver-space-1);
+  border-radius: var(--caldaver-radius-pill) !important;
 }
 
 #button-refresh {
@@ -1658,9 +1658,9 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 #calendar_view .fc-day-header {
-  padding: 12px 4px 10px;
+  padding: var(--caldaver-space-3) var(--caldaver-space-1) 10px;
   color: var(--caldaver-color-text-muted);
-  font-size: 12px;
+  font-size: var(--caldaver-font-size-xs);
   font-weight: 600;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -1668,7 +1668,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
 #calendar_view .fc-axis {
   color: var(--caldaver-color-text-muted);
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
   font-weight: 400;
 }
 
@@ -1706,12 +1706,12 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
 #calendar_view .fc-time-grid-event,
 #calendar_view .fc-day-grid-event {
-  padding: 4px 6px;
+  padding: var(--caldaver-space-1) 6px;
   background: #a7d8f0;
   border: 0;
   border-radius: 6px;
   color: #1a3a4a;
-  font-size: 13px !important;
+  font-size: var(--caldaver-font-size-sm) !important;
   line-height: 1.25 !important;
   box-shadow: none;
   text-shadow: 0 0 2px rgba(255, 255, 255, .55), 0 1px 2px rgba(0, 0, 0, .18);
@@ -1738,7 +1738,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 #calendar_view .fc-day-number {
-  padding: 8px 10px;
+  padding: var(--caldaver-space-2) 10px;
   color: var(--caldaver-color-text);
   font-size: 14px;
   font-weight: 500;
@@ -1783,7 +1783,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   .form-horizontal .form-group {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
-    column-gap: 12px;
+    column-gap: var(--caldaver-space-3);
     align-items: center;
     margin-right: 0;
     margin-left: 0;
@@ -1887,7 +1887,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   margin-bottom: 20px;
   background-color: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 8px;
+  border-radius: var(--caldaver-radius-input);
 }
 
 .panel-heading {
@@ -1965,7 +1965,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   width: 256px;
   min-width: 256px;
   height: 100%;
-  padding: 12px 16px;
+  padding: var(--caldaver-space-3) var(--caldaver-space-4);
   overflow-y: auto;
   background: var(--caldaver-color-bg);
 }
@@ -2004,7 +2004,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   display: flex;
   min-height: 44px;
   align-items: center;
-  padding: 0 12px 0 18px;
+  padding: 0 var(--caldaver-space-3) 0 18px;
   color: #3c4043;
   border-radius: 22px;
   font-size: 14px;
@@ -2013,7 +2013,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
   i {
     width: 20px;
-    margin-right: 16px;
+    margin-right: var(--caldaver-space-4);
     color: var(--caldaver-color-text-muted);
     text-align: center;
   }
@@ -2041,21 +2041,21 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 .contacts-nav-count {
   margin-left: auto;
   color: #001d35;
-  font-size: 12px;
+  font-size: var(--caldaver-font-size-xs);
 }
 
 .cards-content {
   flex: 1 1 auto;
   min-width: 0;
   height: 100%;
-  padding: 0 16px 16px 0;
+  padding: 0 var(--caldaver-space-4) var(--caldaver-space-4) 0;
 }
 
 .contacts-search-row {
   display: flex;
   min-height: 72px;
   align-items: center;
-  gap: 16px;
+  gap: var(--caldaver-space-4);
 }
 
 .contacts-search {
@@ -2070,7 +2070,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   border-radius: 24px;
 
   i {
-    margin-right: 16px;
+    margin-right: var(--caldaver-space-4);
     font-size: 18px;
   }
 
@@ -2120,12 +2120,12 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   display: flex;
   min-height: 76px;
   align-items: center;
-  padding: 0 24px;
+  padding: 0 var(--caldaver-space-5);
 
   h1 {
     margin: 0;
     color: #3c4043;
-    font-size: 24px;
+    font-size: var(--caldaver-font-size-2xl);
     font-weight: 400;
 
     span {
@@ -2147,7 +2147,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     background: transparent;
     border: 0;
     border-radius: 50%;
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 
     &:hover,
     &:focus {
@@ -2166,12 +2166,12 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   display: grid;
   grid-template-columns: minmax(190px, 1.35fr) minmax(150px, 1fr) minmax(120px, .75fr) minmax(160px, 1fr) minmax(96px, .55fr) 48px;
   align-items: center;
-  column-gap: 16px;
+  column-gap: var(--caldaver-space-4);
 }
 
 .contacts-table-header {
   min-height: 44px;
-  padding: 0 24px 0 58px;
+  padding: 0 var(--caldaver-space-5) 0 58px;
   color: #3c4043;
   border-bottom: 1px solid var(--caldaver-color-border);
   font-size: 14px;
@@ -2180,7 +2180,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
 .contact-row {
   min-height: 56px;
-  padding: 0 24px;
+  padding: 0 var(--caldaver-space-5);
   color: var(--caldaver-color-text);
   font-size: 14px;
   cursor: pointer;
@@ -2228,7 +2228,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   background: transparent;
   border: 0;
   border-radius: 50%;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 
   &:hover,
   &:focus {
@@ -2245,8 +2245,8 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 .contacts-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  padding: 0 24px 24px;
+  gap: var(--caldaver-space-4);
+  padding: 0 var(--caldaver-space-5) var(--caldaver-space-5);
 }
 
 .contact-card {
@@ -2254,8 +2254,8 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   min-height: 196px;
   padding: 20px;
   border: 1px solid #e0e7ef;
-  border-radius: 8px;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  border-radius: var(--caldaver-radius-input);
+  transition: box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), transform var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 
   &:hover {
     box-shadow: 0 1px 6px rgba(32,33,36,.12);
@@ -2266,7 +2266,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     width: 48px;
     height: 48px;
     margin: 0 0 18px;
-    font-size: 20px;
+    font-size: var(--caldaver-font-size-xl);
   }
 
   h2 {
@@ -2278,17 +2278,17 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
   p {
     min-height: 20px;
-    margin: 0 0 12px;
+    margin: 0 0 var(--caldaver-space-3);
     color: var(--caldaver-color-text-muted);
   }
 
   dl {
     display: grid;
     grid-template-columns: 64px 1fr;
-    gap: 4px 12px;
+    gap: var(--caldaver-space-1) var(--caldaver-space-3);
     margin: 0;
     color: #3c4043;
-    font-size: 13px;
+    font-size: var(--caldaver-font-size-sm);
   }
 
   dt {
@@ -2320,7 +2320,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
 .contacts-empty,
 .contacts-error {
-  padding: 32px 24px;
+  padding: var(--caldaver-space-6) var(--caldaver-space-5);
   color: var(--caldaver-color-text-muted);
 }
 
@@ -2343,7 +2343,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   width: 256px;
   min-width: 256px;
   height: 100%;
-  padding: 12px 8px;
+  padding: var(--caldaver-space-3) var(--caldaver-space-2);
   overflow-y: auto;
   background: #f6f8fc;
 }
@@ -2354,7 +2354,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   align-items: center;
   justify-content: center;
   margin: 6px 0 14px;
-  padding: 0 24px;
+  padding: 0 var(--caldaver-space-5);
   color: #001d35;
   background: #c2e7ff;
   border: 0;
@@ -2376,7 +2376,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   min-height: 56px;
   align-items: center;
   justify-content: center;
-  margin: 6px 8px 14px 0;
+  margin: 6px var(--caldaver-space-2) 14px 0;
   padding: 0 20px;
   color: #001d35;
   background: #c2e7ff;
@@ -2387,7 +2387,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   font-weight: 500;
 
   i {
-    margin-right: 12px;
+    margin-right: var(--caldaver-space-3);
     color: #001d35;
     font-size: 18px;
   }
@@ -2415,7 +2415,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   color: var(--caldaver-color-text);
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 8px;
+  border-radius: var(--caldaver-radius-input);
   box-shadow: 0 4px 18px rgba(60, 64, 67, .18);
 
   &[hidden] {
@@ -2428,7 +2428,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   min-height: 56px;
   flex: 0 0 auto;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 var(--caldaver-space-3);
   border-bottom: 1px solid var(--caldaver-color-divider);
 
   h1 {
@@ -2523,12 +2523,12 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 .mail-compose-ccbcc {
   min-height: 40px;
   margin-left: 10px;
-  padding: 0 12px;
+  padding: 0 var(--caldaver-space-3);
   color: #0b57d0;
   background: transparent;
   border: 0;
-  border-radius: 4px;
-  font-size: 13px;
+  border-radius: var(--caldaver-radius-sm);
+  font-size: var(--caldaver-font-size-sm);
   font-weight: 600;
 
   &:hover,
@@ -2560,7 +2560,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     color: var(--caldaver-color-text);
     background: transparent;
     border: 0;
-    font-size: 15px;
+    font-size: var(--caldaver-font-size-base);
     line-height: 1.5;
     resize: vertical;
 
@@ -2575,8 +2575,8 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   min-height: 48px;
   flex: 0 0 auto;
   align-items: center;
-  gap: 4px;
-  padding: 4px 12px;
+  gap: var(--caldaver-space-1);
+  padding: var(--caldaver-space-1) var(--caldaver-space-3);
   border-top: 1px solid var(--caldaver-color-divider);
 
   button {
@@ -2589,10 +2589,10 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     background: transparent;
     border: 0;
     border-radius: 50%;
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 
     i {
-      font-size: 15px;
+      font-size: var(--caldaver-font-size-base);
     }
 
     &:hover,
@@ -2625,21 +2625,21 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 .mail-compose-status {
   min-height: 28px;
   flex: 0 0 auto;
-  padding: 4px 18px 0;
+  padding: var(--caldaver-space-1) 18px 0;
   color: #137333;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
 }
 
 .mail-compose-error.mail-error {
   flex: 0 0 auto;
-  padding: 4px 18px 14px;
-  font-size: 13px;
+  padding: var(--caldaver-space-1) 18px 14px;
+  font-size: var(--caldaver-font-size-sm);
 }
 
 .mail-actions-menu {
   position: relative;
   display: inline-block;
-  margin: 6px 0 14px 8px;
+  margin: 6px 0 14px var(--caldaver-space-2);
 
   summary {
     display: inline-flex;
@@ -2674,10 +2674,10 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   left: 0;
   z-index: 1200;
   min-width: 180px;
-  padding: 8px;
+  padding: var(--caldaver-space-2);
   background: var(--caldaver-color-bg-elevated);
   border: 1px solid var(--caldaver-color-border);
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
   box-shadow: 0 4px 16px rgba(60, 64, 67, .2);
 
   button {
@@ -2685,7 +2685,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
     width: 100%;
     min-height: 40px;
     align-items: center;
-    padding: 0 12px;
+    padding: 0 var(--caldaver-space-3);
     color: #3c4043;
     background: transparent;
     border: 0;
@@ -2696,7 +2696,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
     i {
       width: 20px;
-      margin-right: 12px;
+      margin-right: var(--caldaver-space-3);
       color: var(--caldaver-color-text-muted);
       text-align: center;
     }
@@ -2724,7 +2724,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   grid-template-columns: 28px minmax(0, 1fr);
   min-height: 44px;
   align-items: center;
-  padding: 4px 12px 4px 20px;
+  padding: var(--caldaver-space-1) var(--caldaver-space-3) var(--caldaver-space-1) 20px;
   color: #3c4043;
   background: transparent;
   border: 0;
@@ -2750,7 +2750,7 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 
   small {
     color: var(--caldaver-color-text-muted);
-    font-size: 12px;
+    font-size: var(--caldaver-font-size-xs);
   }
 
   &.active {
@@ -2771,14 +2771,14 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   flex: 1 1 auto;
   min-width: 0;
   height: 100%;
-  padding: 0 16px 16px 0;
+  padding: 0 var(--caldaver-space-4) var(--caldaver-space-4) 0;
 }
 
 body.mail-compose-open .mail-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(360px, 420px);
   grid-template-rows: 72px minmax(0, 1fr);
-  column-gap: 16px;
+  column-gap: var(--caldaver-space-4);
 }
 
 .mail-search-row {
@@ -2804,7 +2804,7 @@ body.mail-compose-open .mail-search-row {
   border-radius: 24px;
 
   i {
-    margin-right: 16px;
+    margin-right: var(--caldaver-space-4);
     font-size: 18px;
   }
 
@@ -2825,7 +2825,7 @@ body.mail-compose-open .mail-search-row {
   height: ~"calc(100% - 72px)";
   overflow: auto;
   background: var(--caldaver-color-bg-elevated);
-  border-radius: 12px;
+  border-radius: var(--caldaver-radius-card);
 }
 
 body.mail-compose-open .mail-panel {
@@ -2839,7 +2839,7 @@ body.mail-compose-open .mail-compose-screen {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: stretch;
-  margin-top: 12px;
+  margin-top: var(--caldaver-space-3);
   max-height: ~"calc(100% - 12px)";
 }
 
@@ -2847,7 +2847,7 @@ body.mail-compose-open .mail-compose-screen {
   display: flex;
   min-height: 56px;
   align-items: center;
-  padding: 0 16px;
+  padding: 0 var(--caldaver-space-4);
   border-bottom: 1px solid #e0e0e0;
 
   h1 {
@@ -2879,7 +2879,7 @@ body.mail-compose-open .mail-compose-screen {
   grid-template-columns: minmax(160px, .7fr) minmax(240px, 2fr) minmax(170px, .55fr);
   min-height: 44px;
   align-items: center;
-  padding: 8px 16px;
+  padding: var(--caldaver-space-2) var(--caldaver-space-4);
   color: var(--caldaver-color-text);
   border-bottom: 1px solid var(--caldaver-color-divider);
   column-gap: 18px;
@@ -2955,7 +2955,7 @@ body.mail-compose-open .mail-compose-screen {
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
-  margin-top: 4px;
+  margin-top: var(--caldaver-space-1);
 }
 
 .mail-attachment {
@@ -2969,7 +2969,7 @@ body.mail-compose-open .mail-compose-screen {
   background: var(--caldaver-color-surface-sunken);
   border: 1px solid var(--caldaver-color-border);
   border-radius: 14px;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
   font-weight: 500;
   text-decoration: none;
   text-overflow: ellipsis;
@@ -2986,12 +2986,12 @@ body.mail-compose-open .mail-compose-screen {
 .mail-date {
   justify-self: end;
   color: #3c4043;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
 }
 
 .mail-empty,
 .mail-error {
-  padding: 32px 24px;
+  padding: var(--caldaver-space-6) var(--caldaver-space-5);
   color: var(--caldaver-color-text-muted);
   font-size: 16px;
 }
@@ -3002,7 +3002,7 @@ body.mail-compose-open .mail-compose-screen {
 
 .mail-error-action {
   display: inline-block;
-  margin-left: 12px;
+  margin-left: var(--caldaver-space-3);
   color: #0b57d0;
   font-weight: 600;
 }
@@ -3027,7 +3027,7 @@ body.mail-compose-open .mail-compose-screen {
   width: 100%;
   min-width: 0;
   min-height: ~"calc(100% - 24px)";
-  margin-top: 12px;
+  margin-top: var(--caldaver-space-3);
   overflow: auto;
   touch-action: pan-y;
   background: var(--caldaver-color-bg-elevated);
@@ -3038,8 +3038,8 @@ body.mail-compose-open .mail-compose-screen {
   display: flex;
   min-height: 56px;
   align-items: center;
-  gap: 8px;
-  padding: 0 16px;
+  gap: var(--caldaver-space-2);
+  padding: 0 var(--caldaver-space-4);
   border-bottom: 1px solid #e0e0e0;
 
   a,
@@ -3054,7 +3054,7 @@ body.mail-compose-open .mail-compose-screen {
     border: 0;
     border-radius: 50%;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard), color var(--caldaver-duration-fast) var(--caldaver-ease-standard), box-shadow var(--caldaver-duration-fast) var(--caldaver-ease-standard), opacity var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 
     i {
       font-size: 16px;
@@ -3091,11 +3091,11 @@ body.mail-compose-open .mail-compose-screen {
   .mail-reader-action-with-label {
     width: auto;
     height: 36px;
-    padding: 0 14px 0 12px;
+    padding: 0 14px 0 var(--caldaver-space-3);
     border-radius: 18px;
     background: var(--caldaver-color-primary-soft);
     color: #174ea6;
-    font-size: 13px;
+    font-size: var(--caldaver-font-size-sm);
     font-weight: 500;
     gap: 6px;
 
@@ -3116,7 +3116,7 @@ body.mail-compose-open .mail-compose-screen {
 
 .mail-reader-toolbar-nav {
   display: flex;
-  gap: 4px;
+  gap: var(--caldaver-space-1);
   margin-left: auto;
 }
 
@@ -3131,7 +3131,7 @@ body.mail-compose-open .mail-compose-screen {
   h1 {
     margin: 0 0 22px;
     color: var(--caldaver-color-text);
-    font-size: 24px;
+    font-size: var(--caldaver-font-size-2xl);
     font-weight: 400;
   }
 }
@@ -3155,8 +3155,8 @@ body.mail-compose-open .mail-compose-screen {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: var(--caldaver-space-4);
+  margin-bottom: var(--caldaver-space-5);
 }
 
 .mail-reader-meta {
@@ -3176,7 +3176,7 @@ body.mail-compose-open .mail-compose-screen {
   span {
     margin-top: 3px;
     color: var(--caldaver-color-text-muted);
-    font-size: 12px;
+    font-size: var(--caldaver-font-size-xs);
   }
 }
 
@@ -3187,7 +3187,7 @@ body.mail-compose-open .mail-compose-screen {
   flex: 0 0 40px;
   align-items: center;
   justify-content: center;
-  margin-right: 16px;
+  margin-right: var(--caldaver-space-4);
   color: var(--caldaver-color-text-muted);
   background: var(--caldaver-color-surface-sunken);
   border-radius: 50%;
@@ -3202,7 +3202,7 @@ body.mail-compose-open .mail-compose-screen {
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
   padding: 0 14px;
   color: #0b57d0;
   background: transparent;
@@ -3226,7 +3226,7 @@ body.mail-compose-open .mail-compose-screen {
   width: 100%;
   box-sizing: border-box;
   min-height: 340px;
-  margin: 0 0 24px;
+  margin: 0 0 var(--caldaver-space-5);
   color: var(--caldaver-color-text);
   font-family: inherit;
   font-size: 14px;
@@ -3240,7 +3240,7 @@ body.mail-compose-open .mail-compose-screen {
   width: 100%;
   box-sizing: border-box;
   min-height: 340px;
-  margin: 0 0 24px;
+  margin: 0 0 var(--caldaver-space-5);
   touch-action: pan-y;
   background: var(--caldaver-color-bg-elevated);
   border: 0;
@@ -3251,8 +3251,8 @@ body.mail-compose-open .mail-compose-screen {
 }
 
 .mail-reply-composer {
-  margin-top: 32px;
-  padding-top: 24px;
+  margin-top: var(--caldaver-space-6);
+  padding-top: var(--caldaver-space-5);
   border-top: 1px solid var(--caldaver-color-divider);
 }
 
@@ -3261,8 +3261,8 @@ body.mail-compose-open .mail-compose-screen {
   min-height: 40px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: var(--caldaver-space-4);
+  margin-bottom: var(--caldaver-space-2);
 
   h2 {
     margin: 0;
@@ -3307,7 +3307,7 @@ body.mail-compose-open .mail-compose-screen {
     margin: 0;
     border-bottom: 1px solid var(--caldaver-color-divider);
     color: var(--caldaver-color-text-muted);
-    font-size: 13px;
+    font-size: var(--caldaver-font-size-sm);
     font-weight: 400;
   }
 
@@ -3337,11 +3337,11 @@ body.mail-compose-open .mail-compose-screen {
 
 .mail-reply-body-label {
   display: block !important;
-  padding-top: 12px;
+  padding-top: var(--caldaver-space-3);
 
   span {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--caldaver-space-2);
   }
 
   textarea {
@@ -3354,8 +3354,8 @@ body.mail-compose-open .mail-compose-screen {
 .mail-reply-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 0;
+  gap: var(--caldaver-space-2);
+  padding: var(--caldaver-space-3) 0;
 }
 
 .mail-reply-send,
@@ -3364,7 +3364,7 @@ body.mail-compose-open .mail-compose-screen {
   min-height: 40px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
   padding: 0 14px;
   border-radius: 20px;
   font-weight: 500;
@@ -3405,7 +3405,7 @@ body.mail-compose-open .mail-compose-screen {
 .mail-reply-error.mail-error {
   min-height: 22px;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--caldaver-font-size-sm);
 }
 
 .mail-reply-status {
@@ -3432,7 +3432,7 @@ body.mail-compose-open .mail-compose-screen {
   max-height: 88vh;
   max-height: 88dvh;
   overflow: auto;
-  padding: 20px 24px 18px;
+  padding: 20px var(--caldaver-space-5) 18px;
   background: var(--caldaver-color-bg-elevated);
   border-radius: var(--caldaver-radius-input);
   box-shadow: var(--caldaver-shadow-elev-3);
@@ -3445,7 +3445,7 @@ body.mail-compose-open .mail-compose-screen {
       display: block;
       margin-bottom: 6px;
       color: var(--caldaver-color-text-muted);
-      font-size: 13px;
+      font-size: var(--caldaver-font-size-sm);
       font-weight: 500;
     }
 
@@ -3453,7 +3453,7 @@ body.mail-compose-open .mail-compose-screen {
     select {
       width: 100%;
       height: 40px;
-      padding: 0 12px;
+      padding: 0 var(--caldaver-space-3);
       background: var(--caldaver-color-bg-elevated);
       border: 1px solid var(--caldaver-color-border);
       border-radius: var(--caldaver-radius-input);
@@ -3472,7 +3472,7 @@ body.mail-compose-open .mail-compose-screen {
     bottom: 0;
     margin-right: -24px;
     margin-left: -24px;
-    padding: 14px 24px 18px;
+    padding: 14px var(--caldaver-space-5) 18px;
     background: var(--caldaver-color-bg-elevated);
     border-top: 1px solid var(--caldaver-color-divider);
   }
@@ -3480,7 +3480,7 @@ body.mail-compose-open .mail-compose-screen {
   // [T-2] Error banner restyle: sits above the fields under the type chooser.
   #mail_account_error.mail-error {
     margin: var(--caldaver-space-3) 0;
-    padding: 10px 12px;
+    padding: 10px var(--caldaver-space-3);
     background: var(--caldaver-color-danger-soft);
     border-radius: var(--caldaver-radius-input);
     color: var(--caldaver-color-danger-text);
@@ -3488,7 +3488,7 @@ body.mail-compose-open .mail-compose-screen {
 
     &::before {
       content: "\f06a";
-      margin-right: 8px;
+      margin-right: var(--caldaver-space-2);
       font-family: FontAwesome;
     }
   }
@@ -3520,8 +3520,8 @@ body.mail-compose-open .mail-compose-screen {
 .account-type-chooser {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 16px 0 10px;
+  gap: var(--caldaver-space-2);
+  margin: var(--caldaver-space-4) 0 10px;
   padding: 0;
   border: 0;
 
@@ -3530,9 +3530,9 @@ body.mail-compose-open .mail-compose-screen {
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--caldaver-space-2);
     margin: 0;
-    padding: 8px;
+    padding: var(--caldaver-space-2);
     color: var(--caldaver-color-text);
     background: var(--caldaver-color-bg-elevated);
     border: 1px solid var(--caldaver-color-border);
@@ -3562,7 +3562,7 @@ body.mail-compose-open .mail-compose-screen {
   display: block;
   margin-top: 6px;
   color: var(--caldaver-color-text-muted);
-  font-size: 12px;
+  font-size: var(--caldaver-font-size-xs);
   line-height: 1.35;
 }
 
@@ -3576,7 +3576,7 @@ body.mail-compose-open .mail-compose-screen {
   h2 {
     margin: 0;
     color: var(--caldaver-color-text);
-    font-size: 20px;
+    font-size: var(--caldaver-font-size-xl);
     font-weight: 400;
   }
 
@@ -3646,12 +3646,12 @@ summary:focus-visible,
 
 @media (min-width: 901px) and (max-width: 1120px) {
   .caldaver-topbar.navbar .container-fluid {
-    padding-left: 16px;
+    padding-left: var(--caldaver-space-4);
   }
 
   .caldaver-topbar.navbar .navbar-brand {
     max-width: 180px;
-    font-size: 20px;
+    font-size: var(--caldaver-font-size-xl);
   }
 
   #sidebar,
@@ -3664,17 +3664,17 @@ summary:focus-visible,
   }
 
   #content {
-    padding-right: 12px;
+    padding-right: var(--caldaver-space-3);
   }
 
   #calendar_view .fc-toolbar {
-    padding-right: 12px;
-    padding-left: 12px;
-    gap: 8px;
+    padding-right: var(--caldaver-space-3);
+    padding-left: var(--caldaver-space-3);
+    gap: var(--caldaver-space-2);
   }
 
   #calendar_view .fc-toolbar h2 {
-    font-size: 20px;
+    font-size: var(--caldaver-font-size-xl);
   }
 
   #calendar_view .fc-right {
@@ -3737,13 +3737,13 @@ summary:focus-visible,
     .mobile-calendar-toolbar-title {
       display: grid;
       min-width: 0;
-      gap: 4px;
+      gap: var(--caldaver-space-1);
       color: var(--caldaver-color-text-inverse);
     }
 
     #mobile_calendar_toolbar_date {
       overflow: hidden;
-      font-size: 24px;
+      font-size: var(--caldaver-font-size-2xl);
       font-weight: 500;
       line-height: 1.1;
       text-overflow: ellipsis;
@@ -3752,7 +3752,7 @@ summary:focus-visible,
 
     #mobile_calendar_toolbar_day {
       color: rgba(0, 0, 0, .62);
-      font-size: 17px;
+      font-size: var(--caldaver-font-size-lg);
       font-weight: 400;
       line-height: 1.1;
     }
@@ -3809,7 +3809,7 @@ summary:focus-visible,
       > li > a {
         min-width: 44px;
         height: 44px;
-        padding: 8px;
+        padding: var(--caldaver-space-2);
       }
     }
   }
@@ -3850,7 +3850,7 @@ summary:focus-visible,
 
   .mobile-section-menu {
     display: block;
-    margin-right: 4px;
+    margin-right: var(--caldaver-space-1);
 
     summary {
       width: 44px;
@@ -3903,7 +3903,7 @@ summary:focus-visible,
     min-width: 0;
     max-width: none;
     height: auto;
-    padding: 12px 12px 0;
+    padding: var(--caldaver-space-3) var(--caldaver-space-3) 0;
     overflow: visible;
   }
 
@@ -3960,7 +3960,7 @@ summary:focus-visible,
   #content {
     height: auto;
     min-height: 720px;
-    padding: 0 12px 12px;
+    padding: 0 var(--caldaver-space-3) var(--caldaver-space-3);
     overflow-x: auto;
   }
 
@@ -3972,7 +3972,7 @@ summary:focus-visible,
   }
 
   #calendar_view {
-    border-radius: 12px;
+    border-radius: var(--caldaver-radius-card);
     min-width: 760px;
     min-height: 720px;
     overflow: visible;
@@ -3996,19 +3996,19 @@ summary:focus-visible,
     width: 100%;
     min-width: 0;
     height: auto;
-    padding: 12px;
+    padding: var(--caldaver-space-3);
     overflow: visible;
   }
 
   .cards-content {
     height: auto;
-    padding: 0 12px 12px;
+    padding: 0 var(--caldaver-space-3) var(--caldaver-space-3);
   }
 
   .contacts-search-row {
     display: block;
     min-height: auto;
-    padding: 12px 0;
+    padding: var(--caldaver-space-3) 0;
   }
 
   .contacts-search {
@@ -4016,7 +4016,7 @@ summary:focus-visible,
   }
 
   .contacts-view-switch {
-    margin: 12px 0 0;
+    margin: var(--caldaver-space-3) 0 0;
 
     button {
       min-width: 72px;
@@ -4036,8 +4036,8 @@ summary:focus-visible,
 
   .contact-row {
     grid-template-columns: 1fr;
-    row-gap: 4px;
-    padding: 12px 20px;
+    row-gap: var(--caldaver-space-1);
+    padding: var(--caldaver-space-3) 20px;
 
     > div {
       min-width: 0;
@@ -4059,7 +4059,7 @@ summary:focus-visible,
 
   .contacts-card-grid {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0 16px 20px;
+    padding: 0 var(--caldaver-space-4) 20px;
   }
 
   .contact-card {
@@ -4083,15 +4083,15 @@ summary:focus-visible,
     width: 100%;
     min-width: 0;
     height: auto;
-    padding: 12px;
+    padding: var(--caldaver-space-3);
     overflow: visible;
   }
 
   .mail-accounts {
     display: flex;
-    gap: 8px;
+    gap: var(--caldaver-space-2);
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: var(--caldaver-space-1);
     -webkit-overflow-scrolling: touch;
   }
 
@@ -4104,7 +4104,7 @@ summary:focus-visible,
 
   .mail-content {
     height: auto;
-    padding: 0 12px 12px;
+    padding: 0 var(--caldaver-space-3) var(--caldaver-space-3);
   }
 
   body.mail-compose-open .mail-content {
@@ -4191,7 +4191,7 @@ summary:focus-visible,
     display: flex;
     min-height: 64px;
     align-items: center;
-    padding: env(safe-area-inset-top) 12px 0;
+    padding: env(safe-area-inset-top) var(--caldaver-space-3) 0;
     color: var(--caldaver-color-text);
     background: var(--caldaver-color-bg-elevated);
     border-bottom: 1px solid var(--caldaver-color-divider);
@@ -4243,7 +4243,7 @@ summary:focus-visible,
       margin: 0;
       border-bottom: 1px solid var(--caldaver-color-border);
       color: var(--caldaver-color-text-muted);
-      font-size: 17px;
+      font-size: var(--caldaver-font-size-lg);
       font-weight: 400;
 
       input {
@@ -4253,7 +4253,7 @@ summary:focus-visible,
         color: var(--caldaver-color-text);
         background: transparent;
         border: 0;
-        font-size: 17px;
+        font-size: var(--caldaver-font-size-lg);
 
         &:focus {
           outline: 0;
@@ -4278,7 +4278,7 @@ summary:focus-visible,
   }
 
   .mail-compose-footer {
-    padding: 4px 18px;
+    padding: var(--caldaver-space-1) 18px;
   }
 
   .mail-compose-status,
@@ -4291,7 +4291,7 @@ summary:focus-visible,
     grid-template-columns: 1fr;
     row-gap: 3px;
     min-height: 72px;
-    padding: 8px 16px;
+    padding: var(--caldaver-space-2) var(--caldaver-space-4);
   }
 
   .mail-toolbar button,
@@ -4321,13 +4321,13 @@ summary:focus-visible,
 
   .prefs-radio-group .radio-inline {
     min-height: 44px;
-    padding: 10px 12px 10px 0;
+    padding: 10px var(--caldaver-space-3) 10px 0;
   }
 
   .prefs-radio-group .radio-inline input[type="radio"] {
     width: 20px;
     height: 20px;
-    margin-right: 8px;
+    margin-right: var(--caldaver-space-2);
     vertical-align: middle;
   }
 
@@ -4348,18 +4348,18 @@ summary:focus-visible,
   }
 
   .mail-reader-message {
-    padding: 18px 12px 56px;
+    padding: 18px var(--caldaver-space-3) 56px;
   }
 
   .mail-reader-message-header {
     align-items: flex-start;
-    gap: 8px;
+    gap: var(--caldaver-space-2);
   }
 
   .mail-reader-reply-button {
     min-width: 44px;
     min-height: 44px;
-    padding: 0 12px;
+    padding: 0 var(--caldaver-space-3);
   }
 
   .mail-reader-html {
@@ -4368,7 +4368,7 @@ summary:focus-visible,
   }
 
   .mail-reply-composer {
-    margin-top: 24px;
+    margin-top: var(--caldaver-space-5);
     padding-top: 18px;
   }
 
@@ -4420,7 +4420,7 @@ summary:focus-visible,
   }
 
   body.caldaver-calendar-page #calendar_view .fc-list-heading td {
-    padding: 16px 24px 8px;
+    padding: var(--caldaver-space-4) var(--caldaver-space-5) var(--caldaver-space-2);
     background: var(--caldaver-color-bg-elevated);
     border-top: 1px solid #ddd;
     border-bottom: 0;
@@ -4430,7 +4430,7 @@ summary:focus-visible,
     display: block;
     float: none;
     color: var(--caldaver-color-text-muted);
-    font-size: clamp(14px, 4vw, 17px);
+    font-size: clamp(14px, 4vw, var(--caldaver-font-size-lg));
     font-weight: 400;
     line-height: 1.05;
     text-transform: uppercase;
@@ -4440,7 +4440,7 @@ summary:focus-visible,
     display: block;
     float: none;
     color: var(--caldaver-color-text-muted);
-    font-size: clamp(24px, 7vw, 30px);
+    font-size: clamp(var(--caldaver-font-size-2xl), 7vw, 30px);
     font-weight: 300;
     line-height: 1.05;
   }
@@ -4469,7 +4469,7 @@ summary:focus-visible,
     grid-column: 1;
     grid-row: 1 / span 2;
     width: auto;
-    padding-left: 24px;
+    padding-left: var(--caldaver-space-5);
     vertical-align: top;
 
     .fc-event-dot {
@@ -4484,9 +4484,9 @@ summary:focus-visible,
     grid-column: 2;
     grid-row: 2;
     width: auto;
-    padding: 3px 24px 0 0;
+    padding: 3px var(--caldaver-space-5) 0 0;
     color: var(--caldaver-color-text-muted);
-    font-size: clamp(15px, 4.6vw, 19px);
+    font-size: clamp(var(--caldaver-font-size-base), 4.6vw, 19px);
     line-height: 1.25;
     white-space: normal;
   }
@@ -4494,7 +4494,7 @@ summary:focus-visible,
   body.caldaver-calendar-page #calendar_view .fc-list-item-title {
     grid-column: 2;
     grid-row: 1;
-    padding: 0 24px 0 0;
+    padding: 0 var(--caldaver-space-5) 0 0;
     color: #212121;
     font-size: clamp(18px, 5.6vw, 23px);
     font-weight: 700;
@@ -4507,7 +4507,7 @@ summary:focus-visible,
   }
 
   body.caldaver-calendar-page #calendar_view .fc-list-empty {
-    padding: 48px 24px;
+    padding: var(--caldaver-space-7) var(--caldaver-space-5);
     color: var(--caldaver-color-text-muted);
     background: var(--caldaver-color-bg-elevated);
     font-size: 18px;
@@ -4557,13 +4557,13 @@ summary:focus-visible,
     grid-row: 1 / span 2;
     width: 31px;
     height: 31px;
-    margin: 2px 0 0 24px;
+    margin: 2px 0 0 var(--caldaver-space-5);
   }
 
   body.caldaver-calendar-page #calendar_view .mobile-calendar-previous-events-title {
     grid-column: 2;
     grid-row: 1;
-    padding-right: 24px;
+    padding-right: var(--caldaver-space-5);
     color: #212121;
     font-size: clamp(18px, 5.6vw, 23px);
     font-weight: 700;
@@ -4573,9 +4573,9 @@ summary:focus-visible,
   body.caldaver-calendar-page #calendar_view .mobile-calendar-previous-events-subtitle {
     grid-column: 2;
     grid-row: 2;
-    padding: 3px 24px 0 0;
+    padding: 3px var(--caldaver-space-5) 0 0;
     color: var(--caldaver-color-text-muted);
-    font-size: clamp(15px, 4.6vw, 19px);
+    font-size: clamp(var(--caldaver-font-size-base), 4.6vw, 19px);
     line-height: 1.25;
   }
 
@@ -4593,7 +4593,7 @@ summary:focus-visible,
     // [C13] Tightened from 96px to 56px; the previous value left a large
     // empty band above the calendar grid below the title.
     min-height: 56px;
-    padding: 12px 24px;
+    padding: var(--caldaver-space-3) var(--caldaver-space-5);
     color: var(--caldaver-color-text-inverse);
     background: #7e7aa7;
     border: 0;
@@ -4603,7 +4603,7 @@ summary:focus-visible,
   body.caldaver-calendar-page .ui-datepicker-title {
     margin: 0;
     // [C13] Padding tightened from 26px to 12px to match the new header.
-    padding-top: 12px;
+    padding-top: var(--caldaver-space-3);
     color: var(--caldaver-color-text-inverse);
     font-size: 32px;
     font-weight: 400;
@@ -4632,7 +4632,7 @@ summary:focus-visible,
 
   body.caldaver-calendar-page .ui-datepicker-calendar {
     width: ~"calc(100% - 48px)";
-    margin: 72px 24px 16px;
+    margin: 72px var(--caldaver-space-5) var(--caldaver-space-4);
     font-size: 16px;
   }
 
@@ -4682,7 +4682,7 @@ summary:focus-visible,
     display: flex;
     min-height: 72px;
     align-items: center;
-    padding: env(safe-area-inset-top) 12px 0;
+    padding: env(safe-area-inset-top) var(--caldaver-space-3) 0;
     color: var(--caldaver-color-text-inverse);
     background: #2876f9;
   }
@@ -4711,7 +4711,7 @@ summary:focus-visible,
     color: var(--caldaver-color-text-inverse);
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 var(--caldaver-space-3);
       color: var(--caldaver-color-text-inverse);
       font-size: 34px;
       font-weight: 700;
@@ -4734,11 +4734,11 @@ summary:focus-visible,
     background: #faf9ff;
 
     h2 {
-      margin: 28px 0 8px;
-      padding-bottom: 8px;
+      margin: 28px 0 var(--caldaver-space-2);
+      padding-bottom: var(--caldaver-space-2);
       color: #777;
       border-bottom: 3px solid #d8d8dd;
-      font-size: 20px;
+      font-size: var(--caldaver-font-size-xl);
       font-weight: 700;
       letter-spacing: 0;
     }
@@ -4834,13 +4834,13 @@ summary:focus-visible,
 
   .prefs-radio-group .radio-inline {
     min-height: 44px;
-    padding: 10px 12px 10px 0;
+    padding: 10px var(--caldaver-space-3) 10px 0;
   }
 
   input[type="radio"] {
     width: 24px;
     height: 24px;
-    margin-right: 8px;
+    margin-right: var(--caldaver-space-2);
     vertical-align: middle;
   }
 
@@ -4853,13 +4853,13 @@ summary:focus-visible,
 @media (max-width: 600px) {
   .loginform {
     width: ~"calc(100vw - 24px)";
-    margin: 24px auto;
-    padding: 16px;
+    margin: var(--caldaver-space-5) auto;
+    padding: var(--caldaver-space-4);
   }
 
   .loginerrors {
     width: ~"calc(100vw - 24px)";
-    margin-top: 16px;
+    margin-top: var(--caldaver-space-4);
   }
 
   .loginform .form-horizontal .form-group {
@@ -4882,7 +4882,7 @@ summary:focus-visible,
   }
 
   .prefs-section {
-    padding: 16px 14px 6px;
+    padding: var(--caldaver-space-4) 14px 6px;
   }
 
   .prefs-section .form-control {
@@ -4893,7 +4893,7 @@ summary:focus-visible,
     display: block;
 
     p {
-      margin-bottom: 12px;
+      margin-bottom: var(--caldaver-space-3);
     }
 
     .prefs-mail-account-create {
@@ -4905,7 +4905,7 @@ summary:focus-visible,
   .prefs-account-row {
     grid-template-columns: 36px minmax(0, 1fr);
     min-height: 0;
-    padding: 12px;
+    padding: var(--caldaver-space-3);
   }
 
   .prefs-account-icon {
@@ -4936,7 +4936,7 @@ summary:focus-visible,
       height: 100dvh;
       max-height: none;
       flex-direction: column;
-      padding: 16px 18px 0;
+      padding: var(--caldaver-space-4) 18px 0;
       border-radius: 0;
     }
 
@@ -4944,8 +4944,8 @@ summary:focus-visible,
       position: sticky;
       top: 0;
       z-index: 1;
-      margin: -16px -18px 12px;
-      padding: 16px 18px 12px;
+      margin: -16px -18px var(--caldaver-space-3);
+      padding: var(--caldaver-space-4) 18px var(--caldaver-space-3);
       background: var(--caldaver-color-bg-elevated);
       border-bottom: 1px solid var(--caldaver-color-divider);
     }
@@ -4962,7 +4962,7 @@ summary:focus-visible,
     min-height: 44px;
     align-items: center;
     margin-right: 0;
-    padding: 8px 0;
+    padding: var(--caldaver-space-2) 0;
   }
 
   #prefs_buttons {
@@ -4982,14 +4982,14 @@ summary:focus-visible,
   top: -100%;
   left: 16px;
   z-index: 9999;
-  padding: 12px 20px;
+  padding: var(--caldaver-space-3) 20px;
   color: var(--caldaver-color-on-primary);
   background: var(--caldaver-color-primary);
-  border-radius: 4px;
+  border-radius: var(--caldaver-radius-sm);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: top 0.2s ease;
+  transition: top var(--caldaver-duration-base) var(--caldaver-ease-standard);
 
   &:focus {
     top: 8px;
@@ -5000,15 +5000,15 @@ summary:focus-visible,
 
 .login-error {
   display: flex;
-  gap: 12px;
+  gap: var(--caldaver-space-3);
   align-items: center;
   width: 400px;
   max-width: ~"calc(100vw - 32px)";
-  margin: 16px auto 0;
+  margin: var(--caldaver-space-4) auto 0;
   padding: 14px 18px;
   background: var(--caldaver-color-danger-soft);
   border-left: 4px solid var(--caldaver-color-danger);
-  border-radius: 8px;
+  border-radius: var(--caldaver-radius-input);
   color: #b3261e;
   font-size: 14px;
   font-weight: 500;
@@ -5017,7 +5017,7 @@ summary:focus-visible,
 
   i {
     flex: 0 0 auto;
-    font-size: 20px;
+    font-size: var(--caldaver-font-size-xl);
   }
 }
 
@@ -5027,7 +5027,7 @@ summary:focus-visible,
   justify-content: center;
   gap: 10px;
   color: var(--caldaver-color-text-muted);
-  font-size: 15px;
+  font-size: var(--caldaver-font-size-base);
 
   i {
     font-size: 18px;
@@ -5038,7 +5038,7 @@ summary:focus-visible,
 .mail-empty-state {
   text-align: center;
   color: var(--caldaver-color-text-muted);
-  padding: 48px 24px;
+  padding: var(--caldaver-space-7) var(--caldaver-space-5);
 }
 
 .mail-compose-screen #mail_compose_send[disabled] {
@@ -5060,15 +5060,15 @@ summary:focus-visible,
 }
 
 .calendar-list-loading i {
-  margin-right: 8px;
+  margin-right: var(--caldaver-space-2);
   color: var(--caldaver-color-primary);
 }
 
 .contact-dialog:not([hidden]) {
-  animation: caldaver-fade-in 0.2s ease-out;
+  animation: caldaver-fade-in var(--caldaver-duration-base) ease-out;
 
   .contact-dialog-panel {
-    animation: caldaver-scale-in 0.2s ease-out;
+    animation: caldaver-scale-in var(--caldaver-duration-base) ease-out;
   }
 }
 
@@ -5177,7 +5177,7 @@ body {
 :focus-visible {
   outline: 3px solid var(--caldaver-color-focus);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--caldaver-radius-sm);
 }
 
 // [M-156] Honour data-reduce-motion (M-132) at the document level. The
@@ -5665,7 +5665,7 @@ body .ui-dialog {
 }
 
 body .ui-dialog .ui-dialog-titlebar {
-  padding: 20px 24px;
+  padding: 20px var(--caldaver-space-5);
   background: var(--caldaver-color-bg-elevated);
   border-bottom: 1px solid var(--caldaver-color-divider);
   border-radius: var(--caldaver-radius-card) var(--caldaver-radius-card) 0 0;
@@ -5695,7 +5695,7 @@ body .ui-dialog .ui-dialog-content {
 }
 
 body .ui-dialog .ui-dialog-buttonpane {
-  padding: 14px 24px 18px;
+  padding: 14px var(--caldaver-space-5) 18px;
   margin: 0;
   background: var(--caldaver-color-bg-elevated);
   border-top: 1px solid var(--caldaver-color-divider);
@@ -5704,7 +5704,7 @@ body .ui-dialog .ui-dialog-buttonpane {
 body .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: var(--caldaver-space-3);
 }
 
 // Scrim: replace the vendored translucent grey tint with the token overlay.
@@ -5724,7 +5724,7 @@ body .ui-widget-overlay {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
   min-height: 40px;
   padding: 0 20px;
   margin: 0;
@@ -5825,14 +5825,14 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 .ui-dialog button.cd-btn-primary::before {
   content: "\f00c";
   font-family: FontAwesome;
-  margin-right: 8px;
+  margin-right: var(--caldaver-space-2);
 }
 
 .ui-dialog button.cd-btn-danger::before,
 .ui-dialog button.cd-btn-danger-ghost::before {
   content: "\f014";
   font-family: FontAwesome;
-  margin-right: 8px;
+  margin-right: var(--caldaver-space-2);
 }
 
 // Disabled state: jQuery-UI adds .ui-state-disabled; co-style it.
@@ -5908,7 +5908,7 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 // [T-6] Date + time pair rendered as two adjacent equal inputs.
 .datetime-split {
   display: flex;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
 
   .datetime-split-date,
   .datetime-split-time {
@@ -5934,7 +5934,7 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 6px var(--caldaver-space-3);
   border-radius: var(--caldaver-radius-pill);
   font-size: var(--caldaver-font-size-sm);
   font-weight: 500;
@@ -5951,7 +5951,7 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 .color-field {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--caldaver-space-2);
 
   .color-swatch {
     flex: 0 0 auto;
@@ -5979,10 +5979,10 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 
 .badge-readonly {
   display: inline-block;
-  padding: 1px 8px;
+  padding: 1px var(--caldaver-space-2);
   border: 1px solid var(--caldaver-color-border);
   border-radius: var(--caldaver-radius-sm);
-  font-size: 12px;
+  font-size: var(--caldaver-font-size-xs);
   color: var(--caldaver-color-text-muted);
 }
 
@@ -6001,7 +6001,7 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
   border-radius: 50%;
   background: var(--caldaver-color-danger-soft);
   color: var(--caldaver-color-danger);
-  font-size: 20px;
+  font-size: var(--caldaver-font-size-xl);
 }
 
 // [T-5] Neutral variant for non-destructive choosers (edit-this-vs-series).
@@ -6095,7 +6095,7 @@ body:has(.modal.in) .caldaver-bottom-tabs {
 // destructive action.
 .delete_shared_calendar {
   color: @brand-danger;
-  margin-left: 4px;
+  margin-left: var(--caldaver-space-1);
 }
 .delete_shared_calendar:hover {
   color: darken(@brand-danger, 10%);
