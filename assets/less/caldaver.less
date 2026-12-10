@@ -1328,6 +1328,15 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   }
 }
 
+// [C-5] Pressed elevation state for the desktop FAB (full-ui design §3.5).
+// The pinned base block above is deliberately untouched; the Etar mobile
+// exception block in caldaver-mobile.less keeps its own teal recipe.
+#shortcut_add_event.create-event-button:active {
+  transform: scale(.96);
+  background: var(--caldaver-color-primary-hover);
+  box-shadow: var(--caldaver-shadow-elev-3);
+}
+
 // [B8] Hide the universal FAB under modals on every viewport (not only mobile)
 // so it never covers the event editor's Cancel button. Mirrors the mobile-only
 // rule in caldaver-mobile.less.
