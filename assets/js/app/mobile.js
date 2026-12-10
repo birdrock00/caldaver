@@ -829,10 +829,21 @@
         if (view) {
           applyView(view);
         }
-        $chips.removeClass('active').attr('aria-selected', 'false');
-        $chip.addClass('active').attr('aria-selected', 'true');
+        $chips.removeClass('active').attr('aria-pressed', 'false');
+        $chip.addClass('active').attr('aria-pressed', 'true');
       });
     });
+    // [C-6] Any view/date change from another source (Etar popup, prev/next,
+    // bottom bar) clears the pressed state so the toggle never lies. FC3
+    // fires viewRender synchronously during gotoDate/changeView, and the
+    // click handler above sets the pressed chip AFTER those calls, so
+    // chip-initiated presses survive.
+    var $cal = calendar();
+    if ($cal.length > 0) {
+      $cal.on('viewRender.cdchips', function() {
+        $chips.removeClass('active').attr('aria-pressed', 'false');
+      });
+    }
   }
 
   // ---------------------------------------------------------------------------

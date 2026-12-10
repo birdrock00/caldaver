@@ -13,13 +13,16 @@
     </aside>
 
     <main id="content" role="main">
-      {# [M-020] Quick filter chips above the calendar list. #}
-      <div class="calendar-quick-chips" role="tablist" aria-label="Jump to">
-        <button type="button" class="calendar-quick-chip" data-quick="today" role="tab" aria-selected="false">Today</button>
-        <button type="button" class="calendar-quick-chip" data-quick="tomorrow" role="tab" aria-selected="false">Tomorrow</button>
-        <button type="button" class="calendar-quick-chip" data-quick="week" role="tab" aria-selected="false">This week</button>
-        <button type="button" class="calendar-quick-chip" data-quick="next-week" role="tab" aria-selected="false">Next week</button>
-        <button type="button" class="calendar-quick-chip" data-quick="month" role="tab" aria-selected="false">This month</button>
+      {# [M-020 / C-6] Quick filter chips above the calendar. First-class
+         mobile toggle group (aria-pressed); desktop hides the row via the
+         base .calendar-quick-chips rule. The old tablist/tab roles were a
+         misuse — no tabpanels exist. #}
+      <div class="calendar-quick-chips" role="group" aria-label="Jump to date">
+        <button type="button" class="calendar-quick-chip" data-quick="today" aria-pressed="false">Today</button>
+        <button type="button" class="calendar-quick-chip" data-quick="tomorrow" aria-pressed="false">Tomorrow</button>
+        <button type="button" class="calendar-quick-chip" data-quick="week" aria-pressed="false">This week</button>
+        <button type="button" class="calendar-quick-chip" data-quick="next-week" aria-pressed="false">Next week</button>
+        <button type="button" class="calendar-quick-chip" data-quick="month" aria-pressed="false">This month</button>
       </div>
       <div id="calendar_view"></div>
     </main>

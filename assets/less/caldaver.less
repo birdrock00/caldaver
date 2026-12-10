@@ -1261,6 +1261,13 @@ body.caldaver-sidebar-collapsed .topbar-menu {
   border-radius: var(--caldaver-radius-card);
 }
 
+// [C-6/D-05] Quick-chips are mobile-only: desktop keeps the sidebar for
+// navigation, so the row is hidden above the 900px breakpoint and the
+// caldaver-mobile.less rule flips it on.
+.calendar-quick-chips {
+  display: none;
+}
+
 .create-event-button {
   display: inline-flex;
   width: auto;

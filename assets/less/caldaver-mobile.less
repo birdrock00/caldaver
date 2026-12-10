@@ -719,9 +719,11 @@ body.calendar-empty #calendar_view::after {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  // [C-6] Pressed recipe: primary-soft wash + primary-strong text (AA) +
+  // primary border — replaces the solid-primary fill for toggle semantics.
   .calendar-quick-chip.active {
-    background: var(--caldaver-color-primary);
-    color: var(--caldaver-color-on-primary);
+    background: var(--caldaver-color-primary-soft);
+    color: var(--caldaver-color-primary-strong);
     border-color: var(--caldaver-color-primary);
   }
   .calendar-quick-chip:focus-visible {
@@ -1482,11 +1484,12 @@ body.calendar-empty #calendar_view::after {
       min-height: ~"calc(100dvh - 56px - env(safe-area-inset-top))";
     }
 
-    // Etar has one app toolbar and a FAB; Caldaver's shared application tabs,
-    // quick chips and experimental calendar action bar are not part of Etar.
+    // Etar has one app toolbar and a FAB; Caldaver's shared application tabs
+    // and experimental calendar action bar are not part of Etar. The quick
+    // chips were removed from this list in [C-6] — mobile chips are now a
+    // first-class feature on the Etar surface.
     #mobile_bottom_bar,
     .caldaver-bottom-tabs,
-    .calendar-quick-chips,
     #mobile_fab_add,
     .mobile-drawer-toggle {
       display: none !important;
