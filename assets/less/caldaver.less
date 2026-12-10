@@ -1653,13 +1653,14 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   border: 1px solid var(--caldaver-color-border);
 }
 
+// [C-4] Column headers: 13px/500 muted, sentence case (full-ui design
+// language §3.1). Padding keeps the header ≥40px without a fixed height —
+// FC3 measures the th.
 #calendar_view .fc-day-header {
   padding: var(--caldaver-space-3) var(--caldaver-space-1) 10px;
   color: var(--caldaver-color-text-muted);
-  font-size: var(--caldaver-font-size-xs);
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-size: var(--caldaver-font-size-sm);
+  font-weight: 500;
 }
 
 #calendar_view .fc-axis {
@@ -1717,6 +1718,21 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   cursor: pointer;
 }
 
+// [C-4] Agenda list view rows: shared row recipe (full-ui design language
+// §3.2) — ≥48px rows, divider-token bottom border. Event chips keep their
+// per-calendar colors; the existing 6px event radius stays.
+#calendar_view .fc-list-item td {
+  min-height: 48px;
+  padding: var(--caldaver-space-2) var(--caldaver-space-4);
+  border-bottom: 1px solid var(--caldaver-color-divider);
+}
+
+#calendar_view .fc-list-heading td {
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-xs);
+  font-weight: 500;
+}
+
 #calendar_view .fc-event:hover {
   overflow: visible;
   z-index: 10;
@@ -1728,9 +1744,26 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
   font-weight: 500;
 }
 
+// [C-4] Today cell wash tokenized (JS date-compare untouched); the
+// .ui-state-highlight sibling keeps covering the jQuery-UI class shape.
 #calendar_view .fc-today,
 #calendar_view .ui-state-highlight {
-  background: #f8fbff;
+  background: var(--caldaver-color-primary-soft);
+}
+
+// [C-4] Now indicator: the sanctioned non-primary accent — 2px danger
+// line + matching arrow (FC3 emits .fc-now-indicator-line / -arrow).
+#calendar_view .fc-now-indicator {
+  border-color: var(--caldaver-color-danger);
+}
+
+#calendar_view .fc-now-indicator-line {
+  border-top-width: 2px;
+  border-top-color: var(--caldaver-color-danger);
+}
+
+#calendar_view .fc-now-indicator-arrow {
+  border-top-color: var(--caldaver-color-danger);
 }
 
 #calendar_view .fc-day-number {
