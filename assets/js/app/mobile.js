@@ -1009,9 +1009,9 @@
       panel.setAttribute('aria-labelledby', 'caldaver-about-title');
       panel.innerHTML = [
         '<div class="mail-reply-sheet-panel" role="document">',
-        '  <h2 id="caldaver-about-title" style="margin:0 0 4px;font-size:17px;">Caldaver</h2>',
-        '  <p style="margin:0;font-size:13px;color:var(--caldaver-color-text-muted);">Version ' + escapeHtml(version) + '</p>',
-        '  <p style="margin:0;font-size:13px;color:var(--caldaver-color-text-muted);">Commit ' + escapeHtml(commit) + (buildDate ? ' &middot; built ' + escapeHtml(buildDate) : '') + '</p>',
+        '  <h2 id="caldaver-about-title" class="caldaver-about-title">Caldaver</h2>',
+        '  <p class="caldaver-about-meta">Version ' + escapeHtml(version) + '</p>',
+        '  <p class="caldaver-about-meta">Commit ' + escapeHtml(commit) + (buildDate ? ' &middot; built ' + escapeHtml(buildDate) : '') + '</p>',
         '  <a href="https://github.com/caldaver-app/caldaver" target="_blank" rel="noopener">github.com/caldaver-app/caldaver</a>',
         '  <button type="button" class="cancel" id="caldaver-about-close">Close</button>',
         '</div>'

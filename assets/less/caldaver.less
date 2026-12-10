@@ -59,6 +59,50 @@ td.fc-event-container, div.fc-event-container,
   box-sizing: border-box;
 }
 
+// [polish] Logo sizing moved out of the <img style="..."> attribute
+// (design-language §3.2: inline styles bypass the token layer).
+.login-logo {
+  max-width: 220px;
+  height: auto;
+  margin-bottom: var(--caldaver-space-4);
+}
+
+// [polish] Password row + show/hide toggle: positions moved out of inline
+// style attributes; both the mirror (#login_pw_toggle) and the Rust-rendered
+// page (#toggle_password) share the .login-pw-toggle class.
+.login-password-wrap {
+  position: relative;
+
+  .form-control {
+    padding-right: 46px;
+  }
+}
+
+.login-pw-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  min-width: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  color: var(--caldaver-color-text-muted);
+  cursor: pointer;
+}
+
+// [polish] About modal (mobile.js wireAboutTrigger) title/meta rows.
+.caldaver-about-title {
+  margin: 0 0 var(--caldaver-space-1);
+  font-size: var(--caldaver-font-size-lg);
+}
+
+.caldaver-about-meta {
+  margin: 0;
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-sm);
+}
+
 .loginerrors {
   width: 400px;
   max-width: ~"calc(100vw - 32px)";

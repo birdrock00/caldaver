@@ -12,7 +12,7 @@
 {% endif %}
 
 <div class="loginform ui-corner-all">
-  <img src="{{ asset('caldaver_logo.svg', 'img') }}" alt="Caldaver" class="login-logo" style="max-width: 220px; margin-bottom: 16px; height: auto;">
+  <img src="{{ asset('caldaver_logo.svg', 'img') }}" alt="Caldaver" class="login-logo">
   <!-- [C5] autocomplete="on" on the form so mobile credential managers / passkeys offer to fill -->
   <form method="post" action="{{ path('login') }}" class="form-horizontal" autocomplete="on">
     <div class="form-group">
@@ -28,15 +28,14 @@
       <label class="col-sm-3 control-label" for="password">{% trans %}labels.password{% endtrans %}</label>
       <!-- [C2] Password field with current-password autofill + accessible inline show/hide toggle -->
       <div class="col-sm-9">
-        <div class="login-password-wrap" style="position:relative;">
+        <div class="login-password-wrap">
           <input id="password" name="password" class="form-control" type="password"
             autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"
             enterkeyhint="go"
             aria-label="{% trans %}labels.password{% endtrans %}" required>
           <!-- [C2] Plain ES5, self-contained show/hide button; no dependency on the JS bundle -->
           <button type="button" id="login_pw_toggle" class="login-pw-toggle"
-            aria-controls="password" aria-pressed="false" aria-label="Show password"
-            style="position:absolute;top:0;right:0;height:100%;padding:0 12px;background:none;border:0;cursor:pointer;">
+            aria-controls="password" aria-pressed="false" aria-label="Show password">
             <i class="fa fa-eye" aria-hidden="true"></i>
           </button>
         </div>
@@ -46,7 +45,7 @@
     <!-- [C3] Primary submit is a full-width, large, type=submit button -->
     <input name="login" value="{% trans %}labels.login{% endtrans %}" type="submit"
       aria-label="{% trans %}labels.login{% endtrans %}"
-      class="btn btn-primary btn-lg btn-block" style="width:100%;">
+      class="btn btn-primary btn-lg btn-block">
   </form>
 
   {# [M-116] "Change server" link in the login footer. Android-only by default
