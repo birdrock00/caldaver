@@ -30,12 +30,17 @@ function between(source, start, end) {
 // re-baselined here so this guard keeps protecting the other surfaces.
 const protectedTemplates = {
   // [C-9] re-baseline: was 8a206fc5b578642fee9b79e048feff6611ed9c2b4de2dc65e64e2498aecfb9d0 (pre-C-9: dead muted nav items removed, empty-state family converged)
-  'web/templates/cards.html': '4b83d3ce98f4d46437e46ebbba2b6325e503a9abbd51b0b7eb77c1bac095819a',
-  'web/templates/mail.html': '7ad459eb7ca3cef351430d92a34d6d3976f7049048a87222c6e81ecd01a7b3e3',
-  'web/templates/mail_message.html': '72fabefe880ae7b518fdcd598818b782d1461c8fae12d944b1a311a23c644356',
+  // [C-10] re-baseline: was 4b83d3ce98f4d46437e46ebbba2b6325e503a9abbd51b0b7eb77c1bac095819a (pre-C-10: #popup freeow toast mount added)
+  'web/templates/cards.html': '6400189d1307c0c9a347fc9e7ac275e6ed4efb135325f649334c1e9a46a868c8',
+  // [C-10] re-baseline: was 7ad459eb7ca3cef351430d92a34d6d3976f7049048a87222c6e81ecd01a7b3e3 (pre-C-10: #popup freeow toast mount added)
+  'web/templates/mail.html': '8ad73a264218183d6e6bd91a4408b381defce60e0664bef040050de000033bfb',
+  // [C-10] re-baseline: was 72fabefe880ae7b518fdcd598818b782d1461c8fae12d944b1a311a23c644356 (pre-C-10: #popup freeow toast mount added)
+  'web/templates/mail_message.html': '2bd3519b5b84c3485330989e9e41288977cbf62233a17fb4ffc130ca8fff7dbf',
   // [C-8] re-baseline: was a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17 (pre-C-8: aria-busy toggle + #mail_compose_empty wiring)
-  'web/templates/parts/mailjs.html': '35038e823d029a51217971d93e32a13edd77eef23cc90d134ae4884614c3b417',
-  'web/templates/parts/mailmessagejs.html': 'e8357758f1fdbad90b9325979abb3dc0b17201e380cddaf8f4a7a01e18170749',
+  // [C-10] re-baseline: was 35038e823d029a51217971d93e32a13edd77eef23cc90d134ae4884614c3b417 (pre-C-10: showPopup helper + swipe toasts)
+  'web/templates/parts/mailjs.html': '7b3e585b9870bba02e06596616cb67e46d41ad0f0b54fe1bc890988f3f1a3aa0',
+  // [C-10] re-baseline: was e8357758f1fdbad90b9325979abb3dc0b17201e380cddaf8f4a7a01e18170749 (pre-C-10: showPopup helper + reader toast)
+  'web/templates/parts/mailmessagejs.html': '36cd05414575f52b2ae03b2797b6fb217456109dad65caf624e5a41efa7b997d',
   // [T-1/T-2] re-baseline: was f4df3b124b9f3aacd6c8e03a081d7cdbc8efb1147fb1eacca377c5a4d6302a6d (pre-redesign)
   'web/templates/preferences.html': 'cdc9b769f84a19cf29ff3801f461c690d862aef3b482bc82ee54a48f02912ec8',
   'web/templates/parts/bottom_bar.html': '6c05c2d8a199772002b043cecf5def9d1a8d770df7ac27a7c4d7ace892e0d954'

@@ -360,6 +360,47 @@
       });
   }
 
+  // [C-10] Unified toast on the shared #popup freeow mount (design-language
+  // §7.2). Mirrors the app.js freeow `template` DOM: fa glyph instead of the
+  // PNG .icon span, role="status", 3s success / 6s error auto-hide (D2-05),
+  // hover/focus pause, click-to-dismiss, removal instant under reduced
+  // motion. Duplicated verbatim in mailjs/mailmessagejs (each partial is
+  // served standalone via include_str! and cannot share code).
+  function showPopup(kind, title, message) {
+    var popup = document.getElementById('popup');
+    if (!popup) {
+      return;
+    }
+    var isError = kind === 'error';
+    var toast = document.createElement('div');
+    toast.className = isError ? 'popup_error' : 'popup_success';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML =
+      '<div class="background">' +
+      '<span class="toast-glyph" aria-hidden="true"><i class="fa ' +
+      (isError ? 'fa-exclamation-circle' : 'fa-check-circle') + '"></i></span>' +
+      '<div class="content"><h2></h2><p></p></div></div>' +
+      '<span class="close" aria-hidden="true"></span>';
+    toast.querySelector('h2').textContent = title;
+    toast.querySelector('p').textContent = message || '';
+    popup.prepend(toast);
+    var timer = window.setTimeout(function() {
+      toast.remove();
+    }, isError ? 6000 : 3000);
+    var pause = function() {
+      window.clearTimeout(timer);
+    };
+    toast.addEventListener('mouseenter', pause);
+    toast.addEventListener('focusin', pause);
+    toast.addEventListener('click', function() {
+      pause();
+      toast.remove();
+    });
+    if (document.documentElement.hasAttribute('data-reduce-motion')) {
+      toast.style.transition = 'none';
+    }
+  }
+
   // [T-7] Styled replacement for window.confirm() for contact deletion:
   // a .contact-dialog-classed overlay (already styled by caldaver.less) with
   // the alert-recipe icon chip and Cancel/Delete buttons. Self-contained —
@@ -461,6 +502,9 @@
         .catch(function(error) {
           $('#contacts_rows').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
           $('#contacts_cards').innerHTML = '<div class="contacts-error">' + error.message + '</div>';
+          // [C-10] Inline errors stay (pinned); the toast adds a transient
+          // copy on the shared mount.
+          showPopup('error', 'Contact not deleted', error.message);
           if (button) {
             button.disabled = false;
           }
@@ -561,6 +605,10 @@
           });
           closeDialog();
           render();
+        })
+        // [C-10] Save failures get a transient toast on the shared mount.
+        .catch(function(error) {
+          showPopup('error', 'Contact not saved', error && error.message ? error.message : 'Unable to save contact');
         });
     });
 

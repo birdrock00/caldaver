@@ -860,6 +860,13 @@ var show_error = function show_error(title, message) {
     {
       classes: ['popup_error'],
       autoHide: true,
+      // [C-10] Unified toast DOM (design-language §7.2): fa glyph instead of
+      // the PNG .icon span; classes/autoHide/delays/styles stay byte-kept
+      // (D2-05), and title/message interpolation stays raw for parity with
+      // the vendored default template (D2-14).
+      template: function(toast_title, toast_message) {
+        return '<div class="popup_error" role="status"><div class="background"><span class="toast-glyph" aria-hidden="true"><i class="fa fa-exclamation-circle"></i></span><div class="content"><h2>' + toast_title + '</h2><p>' + toast_message + '</p></div></div><span class="close" aria-hidden="true"></span></div>';
+      },
       showStyle: {
         opacity: 1,
         left: 0
@@ -882,6 +889,10 @@ var show_success = function show_success(title, message) {
       classes: ['popup_success'],
       autoHide: true,
       autoHideDelay: 2000,
+      // [C-10] Unified toast DOM (design-language §7.2); see show_error.
+      template: function(toast_title, toast_message) {
+        return '<div class="popup_success" role="status"><div class="background"><span class="toast-glyph" aria-hidden="true"><i class="fa fa-check-circle"></i></span><div class="content"><h2>' + toast_title + '</h2><p>' + toast_message + '</p></div></div><span class="close" aria-hidden="true"></span></div>';
+      },
       showStyle: {
         opacity: 1,
         left: 0

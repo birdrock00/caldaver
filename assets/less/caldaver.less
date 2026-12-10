@@ -6148,6 +6148,50 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
   opacity: 1;
 }
 
+// [C-10] Toast internals (design-language §4.7): fa glyph chip replaces the
+// PNG .icon span, content clears the glyph gutter, h2/p get the toast
+// typography. The vendored freeow.css default template emits `.icon`; our
+// C-10 templates (app.js + the three partials) do not, but the rule retires
+// the leftover span style for any straggler path.
+.freeow .toast-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  font-size: 16px;
+}
+
+.freeow .content {
+  margin: 10px 12px 10px 42px;
+}
+
+.freeow h2 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.freeow p {
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.freeow .icon {
+  display: none;
+}
+
+// [C-10] Mobile placement: below the 64px navbar + safe area, full-width
+// with a 480px cap (full-ui wireframe §8).
+@media (max-width: 900px) {
+  .freeow.freeow-top-right {
+    top: ~"calc(64px + env(safe-area-inset-top))";
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: 480px;
+    margin-left: auto;
+  }
+}
+
 // Mobile-first enhancements (touch targets, responsive layouts, safe areas).
 // Loaded last so its rules override the desktop defaults above.
 @import "caldaver-mobile.less";
