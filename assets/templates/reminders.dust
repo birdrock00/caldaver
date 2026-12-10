@@ -18,4 +18,4 @@
 
 
 <hr>
-<p><small class="alert">{@i18n type="messages" name="info_reminders_caldaver_support"/}</small></p>
+<p class="dialog-help">{@i18n type="messages" name="info_reminders_caldaver_support"/}</p>

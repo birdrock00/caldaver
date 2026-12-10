@@ -42,14 +42,14 @@
 <div class="generate-iso8601" data-only-date-if-checked="input.allday">
 <input class="generated" type="hidden" name="start" id="start" />
 {>form_element_start for="start_date" label="startdate" /}
-<div class="row">
- <div class="col-sm-4">
+<div class="datetime-split">
+ <div class="datetime-split-date">
   <input required name="start_date" type="text" size="15" maxlength="10" value="{start_date}"
    class="start_date date form-control" />
  </div>
- <div class="col-sm-3">
-    <input required name="start_time" type="text" size="15" maxlength="10" value="{start_time}" 
-    class="start_time time form-control" />
+ <div class="datetime-split-time">
+  <input required name="start_time" type="text" size="15" maxlength="10" value="{start_time}"
+   class="start_time time form-control" />
  </div>
 </div>
 {>form_element_end/}
@@ -58,12 +58,12 @@
 <div class="generate-iso8601" data-only-date-if-checked="input.allday">
  <input class="generated" type="hidden" name="end" id="end">
 {>form_element_start for="end_date" label="enddate" /}
-<div class="row">
- <div class="col-sm-4">
+<div class="datetime-split">
+ <div class="datetime-split-date">
   <input required name="end_date" type="text" size="15" maxlength="10" value="{end_date}" class="end_date date form-control" />
  </div>
- <div class="col-sm-3">
-  <input required name="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="time end_time time form-control" />
+ <div class="datetime-split-time">
+  <input required name="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="end_time time form-control" />
  </div>
 </div>
 {>form_element_end/}

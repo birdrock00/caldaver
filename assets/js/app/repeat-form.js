@@ -5,6 +5,20 @@
 var CaldaverRepeat = CaldaverRepeat || {};
 
 /**
+ * [T-6] Closed <details> content is not rendered — a .show() inside a
+ * closed disclosure would be invisible. Open the containing disclosure
+ * before revealing or writing into its controls.
+ *
+ * @param jQuery $el Element about to be shown/written
+ */
+var openContainingDisclosure = function openContainingDisclosure($el) {
+  var $details = $el.closest('details');
+  if ($details.length && !$details.prop('open')) {
+    $details.prop('open', true);
+  }
+};
+
+/**
  * Handles interaction with the form controls
  *
  * @param jQuery $form jQuery element containing the form
@@ -18,6 +32,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
     $form.find('select, input').attr('disabled', 'disabled');
 
     var original_rrule = RRule.fromString($('#rrule_original').val());
+    openContainingDisclosure($fixed_repeat_rule);
     $('#fixed_repeat_rule_explanation').html(CaldaverRepeat.explainRRule(original_rrule));
     return;
   }
@@ -45,6 +60,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
       return;
     }
     if (kind === 'custom') {
+      openContainingDisclosure($chip);
       $form.find('.container_repeat_options').show();
       $chip.addClass('active').attr('aria-pressed', 'true').siblings().removeClass('active').attr('aria-pressed', 'false');
       return;
@@ -84,6 +100,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
     if (frequency === -1 || new_frequency === 'keep-original') {
       $form.find('.container_repeat_options').hide();
     } else {
+      openContainingDisclosure($repeat_frequency);
       $form.find('.container_repeat_options').show();
       CaldaverRepeat.showAllowedFieldsByFrequency(frequency);
     }
@@ -100,6 +117,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
     }
 
     if (ends === 'after') {
+      openContainingDisclosure($repeat_ends);
       container_repeat_ends_options.show();
       $form.find('div.container_repeat_count').show();
       $form.find('div.container_repeat_until').hide();
@@ -107,6 +125,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
     }
 
     if (ends === 'date') {
+      openContainingDisclosure($repeat_ends);
       container_repeat_ends_options.show();
       $form.find('div.container_repeat_count').hide();
       $form.find('div.container_repeat_until').show();
@@ -130,6 +149,7 @@ CaldaverRepeat.handleForm = function handleForm($form) {
     }
 
     $('#rrule').val(new_rrule.toString());
+    openContainingDisclosure($repeat_ends);
     $('#repeat_explanation').html(
         CaldaverRepeat.explainRRule(new_rrule)
       );
@@ -470,6 +490,7 @@ CaldaverRepeat.setRepeatRuleOnForm = function setRepeatRuleOnForm(rrule, form) {
     $('#repeat_frequency').prepend(
         '<option value="keep-original">'+ t('labels', 'keep_rrule') +'</option>'
     );
+    openContainingDisclosure($('#repeat_warning_rrule_unreproducible'));
     $('#repeat_warning_rrule_unreproducible').show();
     $('#repeat_frequency').val('keep-original');
     CaldaverRepeat.regenerate();

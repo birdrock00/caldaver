@@ -5704,6 +5704,55 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
   }
 }
 
+// [T-6] State hint inside a disclosure <summary> (repeat rule explanation);
+// summary is display:flex (recipe above), so margin-left:auto right-aligns it.
+.disclosure-state-hint {
+  margin-left: auto;
+  font-size: var(--caldaver-font-size-xs);
+  font-weight: 400;
+  color: var(--caldaver-color-text-muted);
+}
+
+// [T-6] Date + time pair rendered as two adjacent equal inputs.
+.datetime-split {
+  display: flex;
+  gap: 8px;
+
+  .datetime-split-date,
+  .datetime-split-time {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .form-control {
+    width: 100%;
+  }
+}
+
+// [T-6] In-dialog help note (replaces the abused <small class="alert">).
+.dialog-help {
+  margin: var(--caldaver-space-3) 0 0;
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-xs);
+  line-height: var(--caldaver-line-height-help);
+}
+
+// [T-6] Add-reminder link restyled with ghost-button metrics.
+#new_reminder {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--caldaver-radius-pill);
+  font-size: var(--caldaver-font-size-sm);
+  font-weight: 500;
+  color: var(--caldaver-color-primary);
+
+  &:hover {
+    background: var(--caldaver-color-primary-soft);
+  }
+}
+
 // ----------------------------------------------------------------------------
 // [T-3] Calendar color field: swatch + hex text input + native color picker.
 // ----------------------------------------------------------------------------

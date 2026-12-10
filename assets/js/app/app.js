@@ -1427,6 +1427,16 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
         CaldaverRepeat.setRepeatRuleOnForm(event.rrule, $('#tabs-recurrence'));
       }
 
+      // [T-6] The repeat section is a collapsed <details>; mirror the
+      // human-readable rule into the summary hint so the collapsed state
+      // stays informative.
+      var syncRepeatHint = function syncRepeatHint() {
+        $('#event_edit_dialog [data-disclosure="repeat"] .disclosure-state-hint')
+          .text($('#repeat_explanation').text());
+      };
+      $('#event_edit_form').on('change', syncRepeatHint);
+      syncRepeatHint();
+
       // Reminders
       reminders_manager();
 
