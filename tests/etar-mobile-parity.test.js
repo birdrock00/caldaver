@@ -38,7 +38,8 @@ const protectedTemplates = {
   'web/templates/mail_message.html': '2bd3519b5b84c3485330989e9e41288977cbf62233a17fb4ffc130ca8fff7dbf',
   // [C-8] re-baseline: was a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17 (pre-C-8: aria-busy toggle + #mail_compose_empty wiring)
   // [C-10] re-baseline: was 35038e823d029a51217971d93e32a13edd77eef23cc90d134ae4884614c3b417 (pre-C-10: showPopup helper + swipe toasts)
-  'web/templates/parts/mailjs.html': '7b3e585b9870bba02e06596616cb67e46d41ad0f0b54fe1bc890988f3f1a3aa0',
+  // [D1] re-baseline: was 7b3e585b9870bba02e06596616cb67e46d41ad0f0b54fe1bc890988f3f1a3aa0 (post-C-10; D1 fix: shim-safe setAttribute aria-busy)
+  'web/templates/parts/mailjs.html': 'a8ea00d9c78ffd64dc41d72f911fdeef1e48b0135bc535988912d13161313b2a',
   // [C-10] re-baseline: was e8357758f1fdbad90b9325979abb3dc0b17201e380cddaf8f4a7a01e18170749 (pre-C-10: showPopup helper + reader toast)
   'web/templates/parts/mailmessagejs.html': '36cd05414575f52b2ae03b2797b6fb217456109dad65caf624e5a41efa7b997d',
   // [T-1/T-2] re-baseline: was f4df3b124b9f3aacd6c8e03a081d7cdbc8efb1147fb1eacca377c5a4d6302a6d (pre-redesign)
