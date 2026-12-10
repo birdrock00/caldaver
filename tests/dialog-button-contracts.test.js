@@ -48,3 +48,21 @@ test('T-3: dialog button contracts — [data-primary], reorder, disclosures, col
   assert.match(basic, /input type="color"/);
   assert.doesNotMatch(basic, /<\/p>\s*<\/a>/); // stray </p> fixed
 });
+// ---------------------------------------------------------------------------
+// T-4: calendar delete dialog — alert-style confirm recipe (architect-spec
+// §3 T-4): structured confirm body, no invalid <p><div> nesting, danger
+// button with a specific verb ("Delete", not "Yes"), Cancel as Enter target.
+// ---------------------------------------------------------------------------
+test('T-4: calendar delete dialog is an alert-style confirm', () => {
+  const appJs = read('assets/js/app/app.js');
+  const del = read('assets/templates/calendar_delete_dialog.dust');
+  assert.match(del, /class="delete_confirm_body"/);
+  assert.doesNotMatch(del, /<p>\s*<div class="calendar_color"/); // invalid nesting gone
+  assert.match(del, /confirm-icon-chip/);
+  const delBlock = sourceBetween(appJs,
+    /var calendar_delete_dialog = function calendar_delete_dialog/,
+    /var shared_calendar_remove_dialog/);
+  assert.match(delBlock, /cd-btn-danger/);
+  assert.match(delBlock, /cd-enter-target/);
+  assert.doesNotMatch(delBlock, /t\('labels', 'yes'\)/); // specific verb, not "Yes"
+});
