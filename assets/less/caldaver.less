@@ -3099,8 +3099,8 @@ body.mail-compose-open .mail-compose-screen {
   a,
   button {
     display: inline-flex;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     align-items: center;
     justify-content: center;
     color: var(--caldaver-color-text);
@@ -3114,15 +3114,17 @@ body.mail-compose-open .mail-compose-screen {
       font-size: 16px;
     }
 
+    // [C-8] One toolbar button system: ghost icon, bg-hover hover, pressed
+    // primary-soft tint. The ≤900px block below keeps the 44px targets.
     &:hover,
     &:focus {
-      background: var(--caldaver-color-surface-sunken);
+      background: var(--caldaver-color-bg-hover);
       outline: 0;
       text-decoration: none;
     }
 
     &:active {
-      background: #e0e0e0;
+      background: var(--caldaver-color-primary-soft);
     }
 
     &:disabled {
@@ -3168,10 +3170,17 @@ body.mail-compose-open .mail-compose-screen {
   display: none !important;
 }
 
+// [C-8] Prev/next pair reads as one enclosed segmented group.
 .mail-reader-toolbar-nav {
   display: flex;
-  gap: var(--caldaver-space-1);
   margin-left: auto;
+  overflow: hidden;
+  border: 1px solid var(--caldaver-color-border);
+  border-radius: var(--caldaver-radius-input);
+
+  button + button {
+    border-left: 1px solid var(--caldaver-color-divider);
+  }
 }
 
 .mail-reader-message {
@@ -3188,6 +3197,12 @@ body.mail-compose-open .mail-compose-screen {
     font-size: var(--caldaver-font-size-2xl);
     font-weight: 400;
   }
+}
+
+// [C-8] Reader subject: 20px/600 (full-ui design-language §4.3).
+#mail_reader_subject {
+  font-size: var(--caldaver-font-size-xl);
+  font-weight: 600;
 }
 
 .mail-reader-thread {
@@ -4332,7 +4347,12 @@ summary:focus-visible,
   }
 
   .mail-compose-footer {
+    // [C-8] Sticky action footer with safe-area padding (audit pain point 8).
+    position: sticky;
+    bottom: 0;
     padding: var(--caldaver-space-1) 18px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--caldaver-color-bg-elevated);
   }
 
   .mail-compose-status,

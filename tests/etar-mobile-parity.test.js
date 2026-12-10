@@ -32,7 +32,8 @@ const protectedTemplates = {
   'web/templates/cards.html': '8a206fc5b578642fee9b79e048feff6611ed9c2b4de2dc65e64e2498aecfb9d0',
   'web/templates/mail.html': '7ad459eb7ca3cef351430d92a34d6d3976f7049048a87222c6e81ecd01a7b3e3',
   'web/templates/mail_message.html': '72fabefe880ae7b518fdcd598818b782d1461c8fae12d944b1a311a23c644356',
-  'web/templates/parts/mailjs.html': 'a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17',
+  // [C-8] re-baseline: was a0a49b99830bc9c3522dbbc6195565fa60cd6b055213fcac709c6453ad266c17 (pre-C-8: aria-busy toggle + #mail_compose_empty wiring)
+  'web/templates/parts/mailjs.html': '35038e823d029a51217971d93e32a13edd77eef23cc90d134ae4884614c3b417',
   'web/templates/parts/mailmessagejs.html': 'e8357758f1fdbad90b9325979abb3dc0b17201e380cddaf8f4a7a01e18170749',
   // [T-1/T-2] re-baseline: was f4df3b124b9f3aacd6c8e03a081d7cdbc8efb1147fb1eacca377c5a4d6302a6d (pre-redesign)
   'web/templates/preferences.html': 'cdc9b769f84a19cf29ff3801f461c690d862aef3b482bc82ee54a48f02912ec8',

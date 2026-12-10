@@ -1205,8 +1205,8 @@ test('mail cache renders immediately while IMAP sync runs from nav click and con
   await page.locator('.mail-account-tab[data-account-id="2"]').click();
   await expect(page.locator('#mail_account_title')).toHaveText('Empty Inbox');
   await expect(page.locator('#mail_no_messages')).toBeVisible();
-  await expect(page.locator('#mail_no_messages')).toContainText('Checking the IMAP server for mail');
-  await expect(page.locator('#mail_no_messages')).not.toContainText('No messages');
+  await expect(page.locator('#mail_no_messages')).toContainText('Inbox zero');
+  await expect(page.locator('#mail_no_messages')).not.toContainText('Checking the IMAP');
   await expect(page.locator('#mail_nav_item')).toHaveClass(/syncing/);
 
   expect(pageErrors).toEqual([]);

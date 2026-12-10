@@ -336,6 +336,8 @@
 
     $('#mail_loading').textContent = mailStatusMessage || 'Checking the IMAP server for mail...';
     $('#mail_loading').hidden = !loading;
+    // [C-8] The refresh button announces its busy state while syncing.
+    $('#mail_refresh').attr('aria-busy', loading ? 'true' : 'false');
     $('#mail_error').hidden = !error;
     $('#mail_no_messages').hidden = loading || error || !account || count > 0;
     $('#mail_empty').hidden = accounts.length > 0 || error || loading;
@@ -926,6 +928,12 @@
     });
     $('#mail_search').addEventListener('input', renderMessages);
     $('#mail_compose').addEventListener('click', openComposeScreen);
+    // [C-8] The inbox-zero empty state offers a compose action; guarded so
+    // renderers without the button (no-JS shells) stay unaffected.
+    var emptyComposeButton = document.getElementById('mail_compose_empty');
+    if (emptyComposeButton) {
+      emptyComposeButton.addEventListener('click', openComposeScreen);
+    }
     $('#mail_compose_back').addEventListener('click', closeComposeScreen);
     $('#mail_compose_send').addEventListener('click', showComposeSendUnavailable);
     $('#mail_compose_ccbcc').addEventListener('click', function() {
