@@ -54,15 +54,18 @@ td.fc-event-container, div.fc-event-container,
   padding: 20px;
   margin: 5% auto;
   text-align: center;
-  width: 430px;
+  width: 400px;
   max-width: ~"calc(100vw - 32px)";
   box-sizing: border-box;
 }
 
 // [polish] Logo sizing moved out of the <img style="..."> attribute
 // (design-language §3.2: inline styles bypass the token layer).
+// [C-7] max-height caps tall logos on the 400px card; the 220px max-width
+// pin stays.
 .login-logo {
   max-width: 220px;
+  max-height: 48px;
   height: auto;
   margin-bottom: var(--caldaver-space-4);
 }
@@ -103,11 +106,8 @@ td.fc-event-container, div.fc-event-container,
   font-size: var(--caldaver-font-size-sm);
 }
 
-.loginerrors {
-  width: 400px;
-  max-width: ~"calc(100vw - 32px)";
-  margin: 5% auto 0 auto;
-}
+// [C-7] The .loginerrors legacy block is retired (D2-08): the Rust renderer
+// now emits the mirror's .login-error recipe, and nothing else consumed it.
 
 span.username {
   padding-left: 20px;
@@ -1822,22 +1822,23 @@ body:has(.modal.in) #shortcut_add_event.create-event-button {
 }
 
 .loginform {
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 1px 3px 1px rgba(60, 64, 67, .15);
+  // [C-7] Card recipe: radius-card + elev-1 (token layer), stacked labels
+  // at ALL widths (the ≤600px duplicates were removed as redundant).
+  border-radius: var(--caldaver-radius-card);
+  box-shadow: var(--caldaver-shadow-elev-1);
 
   .form-horizontal .form-group {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    column-gap: var(--caldaver-space-3);
-    align-items: center;
+    grid-template-columns: 1fr;
+    row-gap: var(--caldaver-space-2);
     margin-right: 0;
     margin-left: 0;
   }
 
   .form-horizontal .control-label {
     padding: 0;
-    text-align: right;
-    white-space: nowrap;
+    text-align: left;
+    white-space: normal;
   }
 
   .form-horizontal .col-sm-3,
@@ -4910,21 +4911,6 @@ summary:focus-visible,
     padding: var(--caldaver-space-4);
   }
 
-  .loginerrors {
-    width: ~"calc(100vw - 24px)";
-    margin-top: var(--caldaver-space-4);
-  }
-
-  .loginform .form-horizontal .form-group {
-    grid-template-columns: 1fr;
-    row-gap: 6px;
-  }
-
-  .loginform .form-horizontal .control-label {
-    text-align: left;
-    white-space: normal;
-  }
-
   .loginform input[type="submit"] {
     width: 100%;
     min-height: 44px;
@@ -5071,6 +5057,22 @@ summary:focus-visible,
   i {
     flex: 0 0 auto;
     font-size: var(--caldaver-font-size-xl);
+  }
+}
+
+// [C-7] 404 page return link — replaces the last inline-style leak in
+// not_found_page() with token CSS (design-language §6.2).
+.notfound-return-wrap {
+  margin-top: var(--caldaver-space-5);
+}
+
+.notfound-return {
+  color: var(--caldaver-color-primary);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
   }
 }
 

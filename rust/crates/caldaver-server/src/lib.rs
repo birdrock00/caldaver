@@ -536,7 +536,7 @@ async fn not_found_page(State(state): State<AppState>) -> Response {
     let html = layout(
         &state,
         "caldaver-error-page",
-        r#"<div id="content" class="container"><div class="page-header"><h1>Page not found</h1></div><div class="alert alert-danger" role="alert"><p>The page you requested could not be found.</p></div><p style="margin-top: 20px;"><a href="/" style="color: #1a73e8; font-weight: 500;">Return to Calendar</a></p></div>"#,
+        r#"<div id="content" class="container"><div class="page-header"><h1>Page not found</h1></div><div class="alert alert-danger" role="alert"><p>The page you requested could not be found.</p></div><p class="notfound-return-wrap"><a href="/" class="notfound-return">Return to Calendar</a></p></div>"#,
         "",
     );
     (StatusCode::NOT_FOUND, html_response(html)).into_response()
@@ -3671,8 +3671,11 @@ where
 }
 
 fn render_login(state: &AppState, error: Option<&str>) -> String {
+    // [C-7] The error summary uses the same .login-error danger recipe as
+    // the Twig mirror (danger-soft, fa glyph, assertive live region) —
+    // the legacy jQuery-UI .ui-widget.loginerrors block is retired (D2-08).
     let error_html = error
-        .map(|message| format!(r#"<div class="ui-widget loginerrors" role="alert" aria-live="assertive"><div class="ui-state-error ui-corner-all"><p>{}</p></div></div>"#, escape(message)))
+        .map(|message| format!(r#"<div class="login-error" role="alert" aria-live="assertive"><i class="fa fa-exclamation-circle" aria-hidden="true"></i><span>{}</span></div>"#, escape(message)))
         .unwrap_or_default();
     // Small, self-contained show/hide password toggle. The login page loads no JS
     // bundle, so this inline script keeps the feature dependency-free.
