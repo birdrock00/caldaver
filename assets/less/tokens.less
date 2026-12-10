@@ -1,0 +1,128 @@
+// ============================================================================
+// Caldaver design tokens (architect-spec §2.1).
+// EXTENDS the existing :root token block in caldaver.less. Imported FIRST
+// from caldaver.less so later rules can override. The dark-mode additions
+// from the design handoff live merged into the existing
+// `@media (prefers-color-scheme: dark)` :root block in caldaver.less —
+// this file carries only the light :root + Less variables.
+// ============================================================================
+
+// ---- Less variables (compile-time mirror; use in mixins/loops) ------------
+@cd-space-1: 4px;
+@cd-space-2: 8px;
+@cd-space-3: 12px;
+@cd-space-4: 16px;
+@cd-space-5: 24px;
+@cd-space-6: 32px;
+@cd-space-7: 48px;
+
+@cd-radius-sm:    4px;
+@cd-radius-input: 8px;
+@cd-radius-card:  12px;
+@cd-radius-pill:  999px;
+
+@cd-font-xs:  12px;   // help text, captions, badges
+@cd-font-sm:  13px;   // labels, secondary text
+@cd-font-base:15px;   // body, inputs, dialog rows
+@cd-font-lg:  17px;   // section/card titles
+@cd-font-xl:  20px;   // dialog titles
+@cd-font-2xl: 24px;   // page titles (preferences)
+
+@cd-lh-heading: 1.3;
+@cd-lh-body:    1.5;
+@cd-lh-help:    1.4;
+
+@cd-weight-regular: 400;
+@cd-weight-medium:  500;
+@cd-weight-semibold:600;
+
+@cd-duration-fast: 120ms;
+@cd-duration-base: 200ms;
+@cd-duration-slow: 300ms;
+@cd-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+@cd-elev-1: 0 1px 2px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.08);
+@cd-elev-2: 0 4px 12px rgba(0,0,0,0.12);
+@cd-elev-3: 0 8px 24px rgba(0,0,0,0.18);
+
+// ---- CSS custom properties -------------------------------------------------
+:root {
+  // Spacing — NEW (4px scale)
+  --caldaver-space-1: 4px;
+  --caldaver-space-2: 8px;
+  --caldaver-space-3: 12px;
+  --caldaver-space-4: 16px;
+  --caldaver-space-5: 24px;
+  --caldaver-space-6: 32px;
+  --caldaver-space-7: 48px;
+
+  // Radius — extends existing set with sm
+  --caldaver-radius-sm:    4px;   // badges, chips inside inputs
+  --caldaver-radius-input: 8px;   // inputs, selects, switches, small popovers
+  --caldaver-radius-card:  12px;  // cards, dialogs, sections
+  --caldaver-radius-pill:  999px; // buttons, segmented-control options
+
+  // Type scale — sizes
+  --caldaver-font-size-xs:   12px; // NEW: help text / captions / badges
+  --caldaver-font-size-sm:   13px;
+  --caldaver-font-size-base: 15px;
+  --caldaver-font-size-lg:   17px;
+  --caldaver-font-size-xl:   20px;
+  --caldaver-font-size-2xl:  24px; // NEW: page title (preferences h1)
+  // Type scale — weights
+  --caldaver-font-weight-regular:  400;
+  --caldaver-font-weight-medium:   500;
+  --caldaver-font-weight-semibold: 600;
+  // Type scale — line heights
+  --caldaver-line-height-heading: 1.3; // NEW (base 1.5 exists)
+  --caldaver-line-height-body:    1.5;
+  --caldaver-line-height-help:    1.4; // NEW
+  // Font stack — keep existing:
+  // --caldaver-font-family / --caldaver-font-family-mono (unchanged)
+
+  // Color roles — NEW additions on top of the existing palette
+  --caldaver-color-surface-sunken: #f1f3f4;  // NEW: list stripes, code/desc bg, dialog danger zone
+  --caldaver-color-danger-text:    #b31412;  // NEW: AA red for error text on light surfaces
+  --caldaver-color-danger-fill:        #d93025; // NEW: filled danger button bg (both modes)
+  --caldaver-color-danger-fill-hover:  #b31412; // NEW
+  --caldaver-color-on-danger-fill:     #ffffff; // NEW: text on filled danger (both modes)
+  --caldaver-color-primary-hover:      #1765cc; // NEW: hover shade of primary
+  --caldaver-color-overlay:            rgba(32, 33, 36, 0.44); // NEW: dialog scrim (was .32 hardcoded)
+
+  // Everything else in the existing --caldaver-color-* set is kept as-is:
+  // primary #1a73e8 (light) / #8cc7ff (dark), bg #f8fafd, bg-elevated #fff,
+  // text #202124, text-muted #5f6368, border #dadce0, divider #e8eaed,
+  // danger #d93025, warning #f9ab00, success #1e8e3e, info #1967d2,
+  // focus #1a73e8, focus-ring rgba(26,115,232,0.36).
+
+  // Elevation mapping (values unchanged; usage is mandated):
+  //   cards/sections  -> --caldaver-shadow-elev-1 (border-first: see rules below)
+  //   popovers        -> --caldaver-shadow-elev-2  (qtip, autocomplete, view popup)
+  //   dialogs/modals  -> --caldaver-shadow-elev-3  (ui-dialog, contact-dialog)
+
+  // Motion — NEW
+  --caldaver-duration-fast: 120ms;
+  --caldaver-duration-base: 200ms;
+  --caldaver-duration-slow: 300ms;
+  --caldaver-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  // Bootstrap 5 interop — so vendored BS5 components (form-check, btn,
+  // form-select, list-group…) inherit the Caldaver palette. Do NOT set
+  // data-bs-theme; prefers-color-scheme + tokens cover current behaviour.
+  --bs-body-bg:         var(--caldaver-color-bg);
+  --bs-body-color:      var(--caldaver-color-text);
+  --bs-secondary-color: var(--caldaver-color-text-muted);
+  --bs-border-color:    var(--caldaver-color-border);
+  --bs-border-radius:   var(--caldaver-radius-input);
+  --bs-border-radius-sm:var(--caldaver-radius-sm);
+  --bs-font-sans-serif: var(--caldaver-font-family);
+  --bs-link-color:           var(--caldaver-color-primary);
+  --bs-link-hover-color:     var(--caldaver-color-primary-hover);
+  --bs-link-decoration:      none;
+  --bs-link-hover-decoration:underline;
+}
+
+// Optional future manual toggle hook (no-op today; keeps T-8 token test green
+// because prefers-color-scheme remains the default path):
+// html[data-theme="dark"]  { …same values as the dark media block… }
+// html[data-theme="light"] { …light values… }

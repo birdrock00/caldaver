@@ -1,6 +1,11 @@
 @nodemodules: "../../node_modules";
 @fontawesome: "@{nodemodules}/font-awesome/less";
 
+// [T-8] Design tokens (spacing/radius/type/color/motion scales + BS5 interop).
+// Imported first so every later rule can read the --caldaver-* custom
+// properties; the dark-mode additions live in the dark :root block below.
+@import "tokens.less";
+
 @import "bootstrap_variables.less";
 
 // Import Font Awesome
@@ -226,10 +231,13 @@ div.panel-body .buttons {
 }
 
 div.public_url_container {
-  text-align: right;
-  width: 90%;
-  font-size: 70%;
-  margin-top: 1em;
+  text-align: left;
+  margin-top: var(--caldaver-space-3);
+  font-size: var(--caldaver-font-size-sm);
+
+  a {
+    color: var(--caldaver-color-text-muted);
+  }
 }
 
 span.shared {
@@ -243,11 +251,13 @@ span.shared {
 }
 
 div.share_info {
-  background: url(../../img/share_big.png) #fafafa center left no-repeat;
-  padding: 10px 10px 10px 40px;
-  border: 1px solid #e0e0e0;
-  width: 350px;
-  margin: 0.5em auto 0.5em auto;
+  // [T-3/T-8] Neutral info banner: no fixed width, no background PNG.
+  background: var(--caldaver-color-surface-sunken);
+  padding: 10px 12px;
+  border: 1px solid var(--caldaver-color-border);
+  border-radius: var(--caldaver-radius-input);
+  font-size: var(--caldaver-font-size-sm);
+  margin: var(--caldaver-space-2) 0;
 }
 
 div.shared_calendars {
@@ -404,9 +414,9 @@ div.preferences-container {
 .prefs-section {
   margin: 0 0 24px;
   padding: 18px 0 8px;
-  background: #fff;
+  background: var(--caldaver-color-bg-elevated);
   border: 0;
-  border-top: 1px solid #dadce0;
+  border-top: 1px solid var(--caldaver-color-border);
   border-radius: 0;
 }
 
@@ -415,7 +425,7 @@ div.preferences-container {
   width: auto;
   margin: 0 0 12px;
   padding: 0;
-  color: #202124;
+  color: var(--caldaver-color-text);
   border: 0;
   font-size: 18px;
   font-weight: 500;
@@ -426,7 +436,7 @@ div.preferences-container {
 .prefs-section > .form-group > label {
   display: block;
   margin-bottom: 6px;
-  color: #3c4043;
+  color: var(--caldaver-color-text-muted);
   font-weight: 500;
 }
 
@@ -451,7 +461,7 @@ div.preferences-container {
 
   p {
     margin: 0;
-    color: #5f6368;
+    color: var(--caldaver-color-text-muted);
     font-size: 14px;
     line-height: 1.45;
   }
@@ -3281,7 +3291,7 @@ body.mail-compose-open .mail-compose-screen {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(32, 33, 36, .32);
+  background: var(--caldaver-color-overlay);
 }
 
 .contact-dialog[hidden] {
@@ -3295,9 +3305,9 @@ body.mail-compose-open .mail-compose-screen {
   max-height: 88dvh;
   overflow: auto;
   padding: 20px 24px 18px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(60, 64, 67, .3);
+  background: var(--caldaver-color-bg-elevated);
+  border-radius: var(--caldaver-radius-input);
+  box-shadow: var(--caldaver-shadow-elev-3);
 
   label {
     display: block;
@@ -3306,7 +3316,7 @@ body.mail-compose-open .mail-compose-screen {
     span {
       display: block;
       margin-bottom: 6px;
-      color: #5f6368;
+      color: var(--caldaver-color-text-muted);
       font-size: 13px;
       font-weight: 500;
     }
@@ -3316,9 +3326,9 @@ body.mail-compose-open .mail-compose-screen {
       width: 100%;
       height: 40px;
       padding: 0 12px;
-      background: #fff;
-      border: 1px solid #dadce0;
-      border-radius: 4px;
+      background: var(--caldaver-color-bg-elevated);
+      border: 1px solid var(--caldaver-color-border);
+      border-radius: var(--caldaver-radius-input);
       font-size: 14px;
     }
   }
@@ -3335,8 +3345,8 @@ body.mail-compose-open .mail-compose-screen {
     margin-right: -24px;
     margin-left: -24px;
     padding: 14px 24px 18px;
-    background: #fff;
-    border-top: 1px solid #e8eaed;
+    background: var(--caldaver-color-bg-elevated);
+    border-top: 1px solid var(--caldaver-color-divider);
   }
 }
 
@@ -4901,7 +4911,7 @@ summary:focus-visible,
 }
 
 .mail-compose-screen:not([hidden]) {
-  animation: caldaver-slide-in 0.25s ease-out;
+  animation: caldaver-slide-in var(--caldaver-duration-base) var(--caldaver-ease-standard);
 }
 
 @keyframes caldaver-slide-in {
@@ -4910,7 +4920,7 @@ summary:focus-visible,
 }
 
 #usermenu .user-pill {
-  transition: background-color 0.15s ease;
+  transition: background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard);
 }
 
 // ----------------------------------------------------------------------------
@@ -5050,6 +5060,14 @@ html[data-reduce-motion="true"] *::after {
     --caldaver-shadow-elev-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
     --caldaver-shadow-elev-2: 0 4px 12px rgba(0, 0, 0, 0.55);
     --caldaver-shadow-elev-3: 0 8px 24px rgba(0, 0, 0, 0.65);
+
+    // [T-8] Dark values for the new tokens (merged from tokens.less design
+    // handoff; danger-fill/on-danger-fill stay identical in dark mode).
+    --caldaver-color-surface-sunken: #0d1218;
+    --caldaver-color-danger-text: #ff8983;
+    --caldaver-color-danger-fill-hover: #a50e0e;
+    --caldaver-color-primary-hover: #a8d4ff;
+    --caldaver-color-overlay: rgba(0, 0, 0, 0.6);
   }
 
   body,
@@ -5458,6 +5476,95 @@ html[data-reduce-motion="true"] *::after {
   background: #1a73e8;
   color: #fff;
   border-color: #1a73e8;
+}
+
+// ----------------------------------------------------------------------------
+// [T-8] jQuery-UI dialog chrome recipe (architect-spec §2.6). Keep the
+// .ui-dialog* classes (tests + shared-calendar-remove.spec.js bind them);
+// restyle the chrome. Selectors carry a `body` prefix so they outrank the
+// vendored jquery-ui.css, which is concatenated AFTER app.css.
+// ----------------------------------------------------------------------------
+body .ui-dialog {
+  background: var(--caldaver-color-bg-elevated);
+  border: 0;
+  border-radius: var(--caldaver-radius-card);
+  box-shadow: var(--caldaver-shadow-elev-3);
+  padding: 0;
+}
+
+body .ui-dialog .ui-dialog-titlebar {
+  padding: 20px 24px;
+  background: var(--caldaver-color-bg-elevated);
+  border-bottom: 1px solid var(--caldaver-color-divider);
+  border-radius: var(--caldaver-radius-card) var(--caldaver-radius-card) 0 0;
+  font-size: var(--caldaver-font-size-xl);
+  font-weight: 600;
+}
+
+body .ui-dialog .ui-dialog-titlebar-close {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--caldaver-color-text-muted);
+
+  &:hover,
+  &:focus {
+    background: var(--caldaver-color-bg-hover);
+    color: var(--caldaver-color-text);
+  }
+}
+
+body .ui-dialog .ui-dialog-content {
+  padding: var(--caldaver-space-5);
+  max-height: ~"calc(88dvh - 130px)";
+  overflow-y: auto;
+}
+
+body .ui-dialog .ui-dialog-buttonpane {
+  padding: 14px 24px 18px;
+  margin: 0;
+  background: var(--caldaver-color-bg-elevated);
+  border-top: 1px solid var(--caldaver-color-divider);
+}
+
+body .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+// Scrim: replace the vendored translucent grey tint with the token overlay.
+body .ui-widget-overlay {
+  background: var(--caldaver-color-overlay);
+  opacity: 1;
+}
+
+// ----------------------------------------------------------------------------
+// [T-8] Toasts (design-language §4.7). freeow renders `.freeow > div` with
+// `.popup_error` / `.popup_success` hooks (verified in assets/css/freeow.css);
+// restyle the message box and flip its background tint to tokens. The
+// vendored freeow.css loads after app.css, so the background rules below
+// raise specificity with the `.popup_*` hook selectors it already uses.
+// ----------------------------------------------------------------------------
+.freeow > div {
+  border-radius: var(--caldaver-radius-input);
+  box-shadow: var(--caldaver-shadow-elev-2);
+  font-size: var(--caldaver-font-size-sm);
+  font-weight: 500;
+}
+
+.freeow div.popup_error .background {
+  background: var(--caldaver-color-danger);
+  border-color: var(--caldaver-color-danger);
+  opacity: 1;
+}
+
+.freeow div.popup_success .background {
+  background: var(--caldaver-color-success);
+  border-color: var(--caldaver-color-success);
+  opacity: 1;
 }
 
 // Mobile-first enhancements (touch targets, responsive layouts, safe areas).
