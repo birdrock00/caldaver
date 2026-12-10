@@ -54,7 +54,9 @@ jobs:
           fi
           image_repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           git fetch --tags --force
-          previous_tag="$(git tag --list '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' --sort=-creatordate | awk -v current="$release_tag" '$0 != current && $0 != "latest" { print; exit }')"
+          # awk exits after the first match, which can SIGPIPE git tag;
+          # tolerate it under pipefail (the tag list is read to completion anyway).
+          previous_tag="$(git tag --list '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]*' --sort=-creatordate | awk -v current="$release_tag" '$0 != current && $0 != "latest" { print; exit; }' || true)"
           {
             echo "date_tag=$date_tag"
             echo "release_tag=$release_tag"
