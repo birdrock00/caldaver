@@ -1697,7 +1697,7 @@ test('preferences add-account dialog posts expected email fields through unified
   await chooseEmailAccountType(page);
   await expect(page.locator('#mail_account_form input[name="imap_port"]')).toHaveValue('993');
   await expect(page.locator('#mail_account_form select[name="encryption"]')).toHaveValue('ssl');
-  await expect(page.locator('#mail_account_form input[name="refresh_interval_minutes"]')).toHaveValue('1');
+  await expect(page.locator('#mail_account_form [name="refresh_interval_minutes"]')).toHaveValue('1');
 
   await page.locator('#mail_account_form input[name="label"]').fill('Test Inbox');
   await page.locator('#mail_account_form input[name="email_address"]').fill('test@example.com');
@@ -1877,7 +1877,7 @@ test('preferences edit-account buttons populate public values and keep credentia
   await expect(page.locator('#mail_account_form input[name="imap_port"]')).toHaveValue('993');
   await expect(page.locator('#mail_account_form select[name="encryption"]')).toHaveValue('ssl');
   await expect(page.locator('#mail_account_form input[name="username"]')).toHaveValue('ops@example.test');
-  await expect(page.locator('#mail_account_form input[name="refresh_interval_minutes"]')).toHaveValue('5');
+  await expect(page.locator('#mail_account_form [name="refresh_interval_minutes"]')).toHaveValue('5');
   await expect(page.locator('#mail_account_form input[name="password"]')).toHaveValue('');
   await expect(page.locator('#mail_account_form input[name="password"]')).not.toHaveAttribute('required', '');
   await page.locator('#mail_account_form button[type="submit"]').click();

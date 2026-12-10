@@ -127,7 +127,8 @@
     setRequired($('#mail_account_form input[name="email_address"]'), isEmail);
     setRequired($('#mail_account_form input[name="imap_host"]'), isEmail);
     setRequired($('#mail_account_form input[name="imap_port"]'), isEmail);
-    setRequired($('#mail_account_form input[name="refresh_interval_minutes"]'), isEmail);
+    // [T-2] No `input` tag: refresh interval is a <select> now.
+    setRequired($('#mail_account_form [name="refresh_interval_minutes"]'), isEmail);
     var homeSet = $('#mail_account_form input[name="home_set"]');
     if (homeSet) {
       homeSet.placeholder = type === 'carddav' ? '/addressbooks/user/' : '/calendars/user/';
@@ -380,6 +381,12 @@
         .catch(function(error) {
           $('#mail_account_error').textContent = error.message;
           $('#mail_account_error').hidden = false;
+          // [T-2] The error banner moved above the fields; scroll it into view
+          // so the user sees it inside the dialog panel.
+          var errorEl = $('#mail_account_error')[0];
+          if (errorEl && errorEl.scrollIntoView) {
+            errorEl.scrollIntoView({ block: 'nearest' });
+          }
         });
     });
   });

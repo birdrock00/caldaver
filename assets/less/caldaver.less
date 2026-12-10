@@ -3431,6 +3431,45 @@ body.mail-compose-open .mail-compose-screen {
     background: var(--caldaver-color-bg-elevated);
     border-top: 1px solid var(--caldaver-color-divider);
   }
+
+  // [T-2] Error banner restyle: sits above the fields under the type chooser.
+  #mail_account_error.mail-error {
+    margin: var(--caldaver-space-3) 0;
+    padding: 10px 12px;
+    background: var(--caldaver-color-danger-soft);
+    border-radius: var(--caldaver-radius-input);
+    color: var(--caldaver-color-danger-text);
+    font-size: var(--caldaver-font-size-sm);
+
+    &::before {
+      content: "\f06a";
+      margin-right: 8px;
+      font-family: FontAwesome;
+    }
+  }
+}
+
+// [T-2] Grouped dialog sections (Server / Credentials / Mail). The headings
+// carry data-account-field so updateFields() hides a heading with its group.
+.account-dialog-section {
+  margin: var(--caldaver-space-5) 0 var(--caldaver-space-2);
+  padding-top: var(--caldaver-space-3);
+  border-top: 1px solid var(--caldaver-color-divider);
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-sm);
+  font-weight: 600;
+  text-transform: none;
+
+  // First heading (Server) follows the account-name field, not another group.
+  &[data-account-field="dav"] {
+    margin-top: var(--caldaver-space-4);
+  }
+}
+
+// [T-2] Nothing in a contact/account dialog may defeat the hidden attribute
+// (e.g. a label{display:block} rule), so grouped headings hide reliably.
+.contact-dialog [hidden] {
+  display: none !important;
 }
 
 .account-type-chooser {
@@ -3449,22 +3488,27 @@ body.mail-compose-open .mail-compose-screen {
     gap: 8px;
     margin: 0;
     padding: 8px;
-    color: #3c4043;
-    background: #fff;
-    border: 1px solid #dadce0;
-    border-radius: 6px;
+    color: var(--caldaver-color-text);
+    background: var(--caldaver-color-bg-elevated);
+    border: 1px solid var(--caldaver-color-border);
+    border-radius: var(--caldaver-radius-pill);
     font-size: 14px;
     font-weight: 600;
 
     &:has(input:checked) {
-      color: #174ea6;
-      background: #e8f0fe;
-      border-color: #0b57d0;
-      box-shadow: inset 0 0 0 1px #0b57d0;
+      color: var(--caldaver-color-primary-strong);
+      background: var(--caldaver-color-primary-soft);
+      border-color: var(--caldaver-color-primary);
+      box-shadow: inset 0 0 0 1px var(--caldaver-color-primary);
+    }
+
+    // [T-2] Type lock while editing: radios are disabled, dim the options.
+    &:has(input:disabled) {
+      opacity: 0.5;
     }
 
     input {
-      accent-color: #0b57d0;
+      accent-color: var(--caldaver-color-primary);
     }
   }
 }

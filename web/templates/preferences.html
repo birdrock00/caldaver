@@ -240,12 +240,17 @@
         <label><input type="radio" name="account_type" value="carddav"> <span>{% trans %}labels.contacts{% endtrans %}</span></label>
         <label><input type="radio" name="account_type" value="email"> <span>{% trans %}labels.mail{% endtrans %}</span></label>
       </fieldset>
+      <!-- [T-2] Error banner sits directly under the type chooser, above all fields -->
+      <div id="mail_account_error" class="mail-error" aria-live="assertive" hidden></div>
       <!-- [C7] Friendly account name: capitalise words like a normal label -->
       <label for="account_label">
         <span>{% trans %}labels.accountname{% endtrans %}</span>
         <input id="account_label" required name="label" type="text" autocomplete="organization"
           autocapitalize="words" placeholder="Work calendar">
       </label>
+      <!-- [T-2] Server group: the heading carries data-account-field so updateFields()
+           hides it together with its group. -->
+      <h3 class="account-dialog-section" data-account-field="dav">{% trans %}labels.account_section_server{% endtrans %}</h3>
       <!-- [C7] [C10] Server URL: url keyboard, no autocapitalize/autocorrect/spellcheck, example placeholder, go-to-next hint -->
       <label data-account-field="dav" for="account_server_url">
         <span>{% trans %}labels.dav_server_url{% endtrans %}</span>
@@ -262,6 +267,28 @@
         </select>
         <span class="help-block">{% trans %}messages.help_auth_method{% endtrans %}</span>
       </label>
+      <!-- [C7] [C10] Home set path: no autocapitalize/correct/spell -->
+      <label data-account-field="dav" for="account_home_set">
+        <span>{% trans %}labels.home_set{% endtrans %}</span>
+        <input id="account_home_set" name="home_set" type="text" autocomplete="off"
+          autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="/calendars/user/">
+      </label>
+      <h3 class="account-dialog-section">{% trans %}labels.account_section_credentials{% endtrans %}</h3>
+      <!-- [C7] Account username: no autocapitalize/correct so credentials aren't altered -->
+      <label for="account_username">
+        <span>{% trans %}labels.username{% endtrans %}</span>
+        <input id="account_username" required name="username" type="text" autocomplete="username"
+          autocapitalize="none" autocorrect="off" spellcheck="false">
+      </label>
+      <!-- [C7] Credential field associated with its help text via aria-describedby -->
+      <label for="account_password">
+        <span>{% trans %}labels.password_or_token{% endtrans %}</span>
+        <input id="account_password" name="password" type="password" autocomplete="current-password"
+          autocapitalize="none" autocorrect="off" spellcheck="false"
+          aria-describedby="account_credential_help">
+        <small id="account_credential_help" class="account-credential-help">{% trans %}labels.credential_help{% endtrans %}</small>
+      </label>
+      <h3 class="account-dialog-section" data-account-field="email">{% trans %}labels.mail{% endtrans %}</h3>
       <!-- [C7] Email address: email keyboard layout, no autocapitalize/correct -->
       <label data-account-field="email" for="account_email_address">
         <span>{% trans %}labels.emailaddress{% endtrans %}</span>
@@ -287,32 +314,23 @@
           <option value="none">None</option>
         </select>
       </label>
-      <!-- [C7] Account username: no autocapitalize/correct so credentials aren't altered -->
-      <label for="account_username">
-        <span>{% trans %}labels.username{% endtrans %}</span>
-        <input id="account_username" required name="username" type="text" autocomplete="username"
-          autocapitalize="none" autocorrect="off" spellcheck="false">
-      </label>
-      <!-- [C7] Credential field associated with its help text via aria-describedby -->
-      <label for="account_password">
-        <span>{% trans %}labels.password_or_token{% endtrans %}</span>
-        <input id="account_password" name="password" type="password" autocomplete="current-password"
-          autocapitalize="none" autocorrect="off" spellcheck="false"
-          aria-describedby="account_credential_help">
-        <small id="account_credential_help" class="account-credential-help">{% trans %}labels.credential_help{% endtrans %}</small>
-      </label>
-      <!-- [C7] [C10] Home set path: no autocapitalize/correct/spell -->
-      <label data-account-field="dav" for="account_home_set">
-        <span>{% trans %}labels.home_set{% endtrans %}</span>
-        <input id="account_home_set" name="home_set" type="text" autocomplete="off"
-          autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="/calendars/user/">
-      </label>
-      <!-- [C7] Refresh interval: numeric keypad on mobile -->
+      <!-- [T-2] Refresh interval is a fixed-options select; values stay minutes -->
       <label data-account-field="email" for="account_refresh_interval">
-        <span>{% trans %}labels.refresh_interval_minutes{% endtrans %}</span>
-        <input id="account_refresh_interval" required name="refresh_interval_minutes" type="number" inputmode="numeric" min="1" max="1440" value="1">
+        <span>{% trans %}labels.refresh_interval{% endtrans %}</span>
+        <select id="account_refresh_interval" required name="refresh_interval_minutes">
+          <option value="1">{% trans %}labels.refresh_1_minute{% endtrans %}</option>
+          <option value="5">{% trans %}labels.refresh_5_minutes{% endtrans %}</option>
+          <option value="10">{% trans %}labels.refresh_10_minutes{% endtrans %}</option>
+          <option value="15">{% trans %}labels.refresh_15_minutes{% endtrans %}</option>
+          <option value="30">{% trans %}labels.refresh_30_minutes{% endtrans %}</option>
+          <option value="60">{% trans %}labels.refresh_1_hour{% endtrans %}</option>
+          <option value="120">{% trans %}labels.refresh_2_hours{% endtrans %}</option>
+          <option value="180">{% trans %}labels.refresh_3_hours{% endtrans %}</option>
+          <option value="360">{% trans %}labels.refresh_6_hours{% endtrans %}</option>
+          <option value="720">{% trans %}labels.refresh_12_hours{% endtrans %}</option>
+          <option value="1440">{% trans %}labels.refresh_24_hours{% endtrans %}</option>
+        </select>
       </label>
-      <div id="mail_account_error" class="mail-error" aria-live="assertive" hidden></div>
       <div class="contact-dialog-footer">
         <button type="button" id="mail_account_cancel" class="btn btn-default">{% trans %}labels.cancel{% endtrans %}</button>
         <button type="submit" class="btn btn-primary">{% trans %}labels.save{% endtrans %}</button>
