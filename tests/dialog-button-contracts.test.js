@@ -83,3 +83,22 @@ test('T-5: recurrent delete chooser has Cancel and a danger split', () => {
   const rec = read('assets/templates/event_delete_recurrent_dialog.dust');
   assert.match(rec, /confirm-icon-chip/);
 });
+
+// ---------------------------------------------------------------------------
+// T-7: replace native window.confirm() for event delete (and the styled
+// replacement for contact delete) — architect-spec §3 T-7: generic
+// confirm_dialog template + show_confirm factory; the Capacitor dial path
+// in cardsjs must NOT regress.
+// ---------------------------------------------------------------------------
+test('T-7: show_confirm replaces window.confirm for event and contact delete', () => {
+  const appJs = read('assets/js/app/app.js');
+  assert.doesNotMatch(appJs, /window\.confirm\(t\('labels', 'deleteevent'\)/);
+  assert.match(appJs, /var show_confirm = function show_confirm/);
+  const confirmDust = read('assets/templates/confirm_dialog.dust');
+  assert.match(confirmDust, /id="confirm_dialog"/);
+  assert.match(confirmDust, /confirm_body/);
+  const cardsJs = read('web/templates/parts/cardsjs.html');
+  assert.doesNotMatch(cardsJs, /window\.confirm\('Delete '/);
+  assert.match(cardsJs, /showStyledConfirm|confirmDeleteDialog/);   // styled replacement exists
+  assert.match(cardsJs, /okButtonTitle:\s*'Dial'/);                  // Capacitor dial path NOT regressed
+});
