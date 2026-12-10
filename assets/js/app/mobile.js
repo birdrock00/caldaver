@@ -478,6 +478,84 @@
       }
     });
     syncEtarChrome();
+    wireEtarPopupKeys();
+  }
+
+  // ---------------------------------------------------------------------------
+  // [C-2] ARIA menu keyboard model for the Etar view popup: roving tabindex
+  // over the menuitemradio buttons, Arrow/Home/End focus movement (no view
+  // change until activation), Escape closes without changing the view, and
+  // focus returns to the #mobile_calendar_more_action trigger. Enter/Space
+  // need no handler — the native button click runs the existing applyView
+  // path wired in wireSidebarDrawer().
+  // ---------------------------------------------------------------------------
+  function wireEtarPopupKeys() {
+    var $popup = $('#etar_calendar_view_popup');
+    var $trigger = $('#mobile_calendar_more_action');
+    if ($popup.length === 0 || $trigger.length === 0) {
+      return;
+    }
+
+    function popupItems() {
+      return $popup.find('.etar-calendar-view');
+    }
+
+    function focusItem(index) {
+      var $items = popupItems();
+      if ($items.length === 0) {
+        return;
+      }
+      var $target = $items.eq(index);
+      $items.attr('tabindex', '-1');
+      $target.attr('tabindex', '0');
+      $target[0].focus();
+    }
+
+    function checkedIndex() {
+      var index = 0;
+      popupItems().each(function(i) {
+        if ($(this).attr('aria-checked') === 'true') {
+          index = i;
+          return false;
+        }
+      });
+      return index;
+    }
+
+    // app.js's toggle handler runs first (app/*.js concat order), so by the
+    // time this click listener fires the popup's hidden attribute already
+    // reflects the new open state.
+    $trigger.on('click', function() {
+      if ($popup.prop('hidden')) {
+        return;
+      }
+      focusItem(checkedIndex());
+    });
+
+    $popup.on('keydown', '.etar-calendar-view', function(e) {
+      var $items = popupItems();
+      var index = $items.index($(this));
+      var last = $items.length - 1;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        focusItem(index === last ? 0 : index + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        focusItem(index === 0 ? last : index - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        focusItem(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        focusItem(last);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        $popup.prop('hidden', true);
+        $trigger.attr('aria-expanded', 'false');
+        $trigger[0].focus();
+      }
+    });
   }
 
   // ---------------------------------------------------------------------------
