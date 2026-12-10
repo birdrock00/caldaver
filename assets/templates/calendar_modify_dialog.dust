@@ -1,43 +1,36 @@
 <div id="calendar_modify_dialog">
-{>form_open applyclass="form-horizontal" applyid="calendar_modify_form" /}
-<ul class="nav nav-tabs" role="tablist">
-    <li role="presentation" class="active"><a role="tab" href="#tabs-general" data-toggle="tab">
-     <i class="tab-icon fa fa-tag"></i>
-     {@i18n type="labels" name="generaloptions" /}</a>
-    </li>
- {?enable_calendar_sharing}
-  {^is_shared}
-    <li role="presentation"><a role="tab" href="#tabs-share" data-toggle="tab">
-     <i class="tab-icon fa fa-group"></i>
-     {@i18n type="labels" name="shareoptions" /}</a>
-    </li>
-  {/is_shared}
- {/enable_calendar_sharing}
- </ul>
-
-<div class="tab-content">
-<div role="tabpanel" id="tabs-general" class="tab-pane active">
+{>form_open applyid="calendar_modify_form" /}
 
 {^is_owned}
 <div class="share_info ui-corner-all">
-{@i18n type="messages" name="info_sharedby" user="{owner}"/} 
+{@i18n type="messages" name="info_sharedby" user="{owner}"/}
 {@eq key="{rw}" value="0"}
-({@i18n type="labels" name="readonly" /})
+<span class="badge-readonly">{@i18n type="labels" name="readonly" /}</span>
 {/eq}
 </div>
 {/is_owned}
 
 {>calendar_basic_form_part/}
-</div>
 
 {?enable_calendar_sharing}
  {^is_shared}
-  <div role="tabpanel" id="tabs-share" class="tab-pane">
-   {>calendar_share_table/}
-  </div>
+  <details class="dialog-disclosure" id="tabs-share">
+    <summary>{@i18n type="labels" name="shareoptions" /}</summary>
+    {>calendar_share_table/}
+  </details>
  {/is_shared}
 {/enable_calendar_sharing}
 
-</div><!-- tab-content -->
+{! [T-3] Destructive Delete leaves the jQuery-UI button pane for a
+   danger-zone disclosure at the end of the dialog. Hidden for shared
+   calendars, mirroring the old button-pane splice. !}
+{^is_shared}
+<details class="dialog-disclosure dialog-disclosure-danger">
+  <summary>{@i18n type="labels" name="deletecalendar" /}</summary>
+  <button type="button" class="calendar-delete-trigger cd-btn cd-btn-danger-ghost">
+    <i class="fa fa-trash-o" aria-hidden="true"></i> {@i18n type="labels" name="deletecalendar" /}</button>
+</details>
+{/is_shared}
+
 {>form_close/}
 </div>

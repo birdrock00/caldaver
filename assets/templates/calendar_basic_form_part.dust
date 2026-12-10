@@ -10,15 +10,13 @@ value="{?is_owned}true{:else}false{/is_owned}" />
 value="{?displayname}{displayname}{/displayname}" class="displayname form-control" />
 {>form_element_end/}
 {>form_element_start for="color" label="color" /}
-<input name="calendar_color"
-value="{?color}{color}{:else}{default_calendar_color}{/color}" 
-class="calendar_color pick_color form-control" maxlength="7" size="7" />
+<div class="color-field">
+  <span class="color-swatch" aria-hidden="true"></span>
+  <input name="calendar_color" value="{?color}{color}{:else}{default_calendar_color}{/color}"
+   class="calendar_color pick_color form-control" maxlength="7" size="7" />
+  <input type="color" class="color-native" aria-label="{@i18n type="labels" name="color"/}" />
+</div>
 {>form_element_end/}
 {?public_url}
- <div class="public_url_container">
-  <i class="fa fa-lg fa-link"></i> 
-  <a href="{public_url}">
-  {@i18n type="labels" name="publicurl"/}</p>
-  </a>
- </div>
+<div class="public_url_container"><i class="fa fa-link" aria-hidden="true"></i> <a href="{public_url}">{@i18n type="labels" name="publicurl"/}</a></div>
 {/public_url}

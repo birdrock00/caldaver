@@ -5542,6 +5542,240 @@ body .ui-widget-overlay {
 }
 
 // ----------------------------------------------------------------------------
+// [T-3] Dialog button system (architect-spec §2.4). Two scopes per variant:
+// plain contexts (prefs savebar, contact/account dialogs, confirm overlays)
+// and jQuery-UI dialog buttons — inside a dialog the `button` element
+// selector outranks the vendored `.ui-widget-content .ui-state-default`
+// theme rules that would otherwise repaint themed buttons.
+// ----------------------------------------------------------------------------
+.cd-btn-base() {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--caldaver-radius-pill);
+  font-family: var(--caldaver-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--caldaver-duration-fast) var(--caldaver-ease-standard),
+    border-color var(--caldaver-duration-fast) var(--caldaver-ease-standard),
+    color var(--caldaver-duration-fast) var(--caldaver-ease-standard);
+}
+
+.cd-btn-primary-recipe() {
+  background: var(--caldaver-color-primary);
+  border-color: transparent;
+  color: var(--caldaver-color-on-primary);
+
+  &:hover {
+    background: var(--caldaver-color-primary-hover);
+  }
+
+  &:active {
+    background: var(--caldaver-color-primary-strong);
+  }
+}
+
+.cd-btn-secondary-recipe() {
+  background: var(--caldaver-color-bg-elevated);
+  border-color: var(--caldaver-color-border);
+  color: var(--caldaver-color-primary);
+
+  &:hover {
+    background: var(--caldaver-color-primary-soft);
+  }
+
+  &:active {
+    background: var(--caldaver-color-bg-tap);
+  }
+}
+
+.cd-btn-ghost-recipe() {
+  background: transparent;
+  border-color: transparent;
+  color: var(--caldaver-color-text-muted);
+
+  &:hover {
+    background: var(--caldaver-color-bg-hover);
+    color: var(--caldaver-color-text);
+  }
+}
+
+.cd-btn-danger-recipe() {
+  background: var(--caldaver-color-danger-fill);
+  border-color: transparent;
+  color: var(--caldaver-color-on-danger-fill);
+
+  &:hover {
+    background: var(--caldaver-color-danger-fill-hover);
+  }
+}
+
+.cd-btn-danger-ghost-recipe() {
+  background: transparent;
+  border-color: transparent;
+  color: var(--caldaver-color-danger);
+
+  &:hover {
+    background: var(--caldaver-color-danger-soft);
+  }
+}
+
+body .cd-btn { .cd-btn-base(); }
+.ui-dialog button.cd-btn { .cd-btn-base(); }
+
+body .cd-btn-primary { .cd-btn-primary-recipe(); }
+.ui-dialog button.cd-btn-primary { .cd-btn-primary-recipe(); }
+
+body .cd-btn-secondary { .cd-btn-secondary-recipe(); }
+.ui-dialog button.cd-btn-secondary { .cd-btn-secondary-recipe(); }
+
+body .cd-btn-ghost { .cd-btn-ghost-recipe(); }
+.ui-dialog button.cd-btn-ghost { .cd-btn-ghost-recipe(); }
+
+body .cd-btn-danger { .cd-btn-danger-recipe(); }
+.ui-dialog button.cd-btn-danger { .cd-btn-danger-recipe(); }
+
+body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
+.ui-dialog button.cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
+
+// Glyph icons for jQuery-UI dialog buttons via CSS (the widget's text
+// handling is not guaranteed HTML-safe). In-body template buttons are real
+// <button>s and carry their <i class="fa …"> markup directly.
+.ui-dialog button.cd-btn-primary::before {
+  content: "\f00c";
+  font-family: FontAwesome;
+  margin-right: 8px;
+}
+
+.ui-dialog button.cd-btn-danger::before,
+.ui-dialog button.cd-btn-danger-ghost::before {
+  content: "\f014";
+  font-family: FontAwesome;
+  margin-right: 8px;
+}
+
+// Disabled state: jQuery-UI adds .ui-state-disabled; co-style it.
+.cd-btn[disabled],
+.ui-dialog button.cd-btn.ui-state-disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+// ----------------------------------------------------------------------------
+// [T-3] Disclosure sections (architect-spec §2.7/§4.8): native <details>
+// replaces the Bootstrap-3 tab chrome inside dialogs.
+// ----------------------------------------------------------------------------
+.dialog-disclosure {
+  margin: var(--caldaver-space-4) 0;
+  border: 1px solid var(--caldaver-color-border);
+  border-radius: var(--caldaver-radius-input);
+  background: var(--caldaver-color-bg-elevated);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    font-size: var(--caldaver-font-size-base);
+    font-weight: 500;
+    color: var(--caldaver-color-text);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "\f0da";
+      font-family: FontAwesome;
+      margin-right: 10px;
+      color: var(--caldaver-color-text-muted);
+      transition: transform var(--caldaver-duration-base) var(--caldaver-ease-standard);
+    }
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  > *:not(summary) {
+    padding: 0 14px 14px;
+  }
+}
+
+.dialog-disclosure-danger {
+  border-color: var(--caldaver-color-danger);
+
+  > summary {
+    color: var(--caldaver-color-danger);
+  }
+
+  > *:not(summary) {
+    padding-top: var(--caldaver-space-3);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// [T-3] Calendar color field: swatch + hex text input + native color picker.
+// ----------------------------------------------------------------------------
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .color-swatch {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--caldaver-color-border);
+    border-radius: var(--caldaver-radius-sm);
+  }
+
+  .pick_color {
+    flex: 0 1 120px;
+  }
+
+  .color-native {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 2px;
+    background: var(--caldaver-color-bg-elevated);
+    border: 1px solid var(--caldaver-color-border);
+    border-radius: var(--caldaver-radius-input);
+    cursor: pointer;
+  }
+}
+
+.badge-readonly {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--caldaver-color-border);
+  border-radius: var(--caldaver-radius-sm);
+  font-size: 12px;
+  color: var(--caldaver-color-text-muted);
+}
+
+// [T-3/§2.8] Stacked dialog form labels (form_element_start.dust conversion):
+// label above control, muted 13px/500.
+.form-group > label {
+  display: block;
+  margin-bottom: var(--caldaver-space-2);
+  color: var(--caldaver-color-text-muted);
+  font-size: var(--caldaver-font-size-sm);
+  font-weight: 500;
+}
+
+// ----------------------------------------------------------------------------
 // [T-8] Toasts (design-language §4.7). freeow renders `.freeow > div` with
 // `.popup_error` / `.popup_success` hooks (verified in assets/css/freeow.css);
 // restyle the message box and flip its background tint to tokens. The

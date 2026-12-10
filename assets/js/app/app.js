@@ -1104,6 +1104,11 @@ var show_dialog = function show_dialog(params) {
         });
         var buttons = $(event.target).parent().find('.ui-dialog-buttonset').children();
         add_button_icons(buttons);
+        // [T-3] Tag the Enter-target button (marked .cd-enter-target in the
+        // dialog's button array) with data-primary; the Enter handler and
+        // the summary guard below key off that attribute instead of the
+        // first child, so destructive buttons can trail/lead safely.
+        buttons.filter('.cd-enter-target').attr('data-primary', 'true');
         blur_mobile_dialog_input();
 
         var $widget = $(this).dialog('widget');
@@ -1138,6 +1143,11 @@ var show_dialog = function show_dialog(params) {
         // inside a single-line input within the dialog, trigger the primary
         // button. Skip textareas (Enter should insert a newline), buttons
         // themselves (their default click fires), and links.
+        // [T-3] The primary button is the one tagged .cd-enter-target in the
+        // dialog's button array (tagged data-primary on open). No first-child
+        // fallback: a destructive dialog that forgets .cd-enter-target must
+        // not get Enter=destructive. preventDefault stays unconditional so
+        // <form> dialogs never implicit-submit.
         $widget.on('keydown.enterSave', 'input:not([type="button"]):not([type="submit"]):not(button)', function(e) {
           if (e.keyCode !== $.ui.keyCode.ENTER) {
             return;
@@ -1146,12 +1156,11 @@ var show_dialog = function show_dialog(params) {
             return;
           }
           var $pane = $widget.find('.ui-dialog-buttonpane .ui-dialog-buttonset');
-          var $primary = $pane.children().first();
-          if ($primary.length === 0) {
-            return;
-          }
+          var $primary = $pane.find('[data-primary]');
           e.preventDefault();
-          $primary.trigger('click');
+          if ($primary.length > 0) {
+            $primary.trigger('click');
+          }
         });
       },
       close: function(ev, ui) {
@@ -1316,7 +1325,7 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
 
   var button_save = {
     'text': t('labels', 'save'),
-    'class': 'addicon btn-icon-event-edit',
+    'class': 'cd-btn cd-btn-primary cd-enter-target',
     'click': function() {
       // [M-041] Inline field validation. Falls through to the network
       // submit when all required fields are present.
@@ -1364,11 +1373,11 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
 
   var button_cancel = {
     'text': t('labels', 'cancel'),
-    'class': 'addicon btn-icon-cancel',
+    'class': 'cd-btn cd-btn-secondary',
     'click': function() { destroy_dialog('#event_edit_dialog'); }
   };
 
-  var buttons = [ button_save, button_cancel ];
+  var buttons = [ button_cancel, button_save ];
 
   show_dialog({
     template: 'event_edit_dialog',
@@ -1376,7 +1385,7 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
     title: title,
     buttons: buttons,
     divname: 'event_edit_dialog',
-    width: 550,
+    width: 560,
     pre_func: function() {
       if (!is_mobile_viewport()) {
         $('#event_edit_dialog').find('input.summary').focus();
@@ -1416,10 +1425,10 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
 
 
 /*
- * [E35] [E10] Disables the primary Save button (first button in the dialog's
- * button pane) while the summary input is empty, and keeps any
- * <span class="char-counter" data-for="summary"> in sync with the input's
- * remaining character count. No-op when the elements aren't present.
+ * [E35] [E10] Disables the primary Save button (the dialog's [data-primary]
+ * button — see the show_dialog factory) while the summary input is empty, and
+ * keeps any <span class="char-counter" data-for="summary"> in sync with the
+ * input's remaining character count. No-op when the elements aren't present.
  */
 var bind_event_summary_guard = function bind_event_summary_guard(dialog_selector) {
   var $dialog = $(dialog_selector);
@@ -1431,7 +1440,7 @@ var bind_event_summary_guard = function bind_event_summary_guard(dialog_selector
     return;
   }
   var $widget = $dialog.dialog('widget');
-  var $primary = $widget.find('.ui-dialog-buttonset').children().first();
+  var $primary = $widget.find('.ui-dialog-buttonset [data-primary]');
   var $counter = $dialog.find('.char-counter[data-for="summary"]');
   var maxLength = parseInt($summary.attr('maxlength'), 10) || 0;
 
@@ -1709,8 +1718,13 @@ var calendar_create_dialog = function calendar_create_dialog() {
 
   var buttons = [
   {
+    'text': t('labels', 'cancel'),
+    'class': 'cd-btn cd-btn-secondary',
+    'click': function() { destroy_dialog('#calendar_create_dialog'); }
+  },
+  {
     'text': t('labels', 'create'),
-    'class': 'addicon btn-icon-calendar-add',
+    'class': 'cd-btn cd-btn-primary cd-enter-target',
     'click': function() {
       // [E14] Inline field validation before submitting the create form.
       if (typeof validateFormInline === 'function' && !validateFormInline($('#calendar_create_form'))) {
@@ -1730,11 +1744,6 @@ var calendar_create_dialog = function calendar_create_dialog() {
         }
       });
     }
-  },
-  {
-    'text': t('labels', 'cancel'),
-    'class': 'addicon btn-icon-cancel',
-    'click': function() { destroy_dialog('#calendar_create_dialog'); }
   }
   ];
 
@@ -1746,7 +1755,7 @@ var calendar_create_dialog = function calendar_create_dialog() {
     divname: 'calendar_create_dialog',
     width: 400,
     pre_func: function() {
-      $('input.pick_color').colorPicker();
+      bind_color_field('#calendar_create_dialog');
     }
   });
 };
@@ -1770,19 +1779,19 @@ var calendar_modify_dialog = function calendar_modify_dialog(calendar_obj) {
     data.public_url = CaldaverConf.caldav_public_base_url + data.url;
   }
 
-  // Buttons for modification dialog
+  // Buttons for modification dialog. [T-3] Destructive Delete leaves the
+  // button pane for an in-template danger zone (.calendar-delete-trigger);
+  // the safe default (Cancel) is no longer the Enter target — Save is.
   var buttons_and_actions =
     [
       {
-        'text': t('labels', 'deletecalendar'),
-        'class': 'addicon btn-icon-calendar-delete',
-        'click': function() {
-          calendar_delete_dialog(calendar_obj);
-        }
+        'text': t('labels', 'cancel'),
+        'class': 'cd-btn cd-btn-secondary',
+        'click': function() { destroy_dialog('#calendar_modify_dialog'); }
       },
       {
         'text': t('labels', 'save'),
-        'class': 'addicon btn-icon-calendar-edit',
+        'class': 'cd-btn cd-btn-primary cd-enter-target',
         'click': function() {
 
           // [E15] Inline field validation before submitting the modify form.
@@ -1806,18 +1815,8 @@ var calendar_modify_dialog = function calendar_modify_dialog(calendar_obj) {
             }
           });
         }
-      },
-      {
-        'text': t('labels', 'cancel'),
-        'class': 'addicon btn-icon-cancel',
-        'click': function() { destroy_dialog('#calendar_modify_dialog'); }
       }
     ];
-
-  // On shared calendars, don't show 'Remove calendar'
-  if (data.is_shared === true) {
-    buttons_and_actions.splice(0, 1);
-  }
 
   show_dialog({
     template: 'calendar_modify_dialog',
@@ -1825,9 +1824,15 @@ var calendar_modify_dialog = function calendar_modify_dialog(calendar_obj) {
     title: title,
     buttons: buttons_and_actions,
     divname: 'calendar_modify_dialog',
-    width: 500,
+    width: 440,
     pre_func: function() {
-      $('input.pick_color').colorPicker();
+      bind_color_field('#calendar_modify_dialog');
+
+      // [T-3] The danger zone inside the template opens the delete dialog
+      // (which destroys the modify dialog first, see calendar_delete_dialog).
+      $('#calendar_modify_dialog').on('click', '.calendar-delete-trigger', function() {
+        calendar_delete_dialog(calendar_obj);
+      });
 
       if (CaldaverConf.enable_calendar_sharing === true && data.is_shared !== true) {
         shares_manager();
@@ -1857,7 +1862,7 @@ var calendar_delete_dialog = function calendar_delete_dialog(calendar_obj) {
   var buttons = [
   {
     'text': t('labels', 'yes'),
-    'class': 'addicon btn-icon-calendar-delete',
+    'class': 'cd-btn cd-btn-danger',
     'click': function() {
       var fake_form = {
         url: CaldaverConf.base_app_url + 'calendars/delete',
@@ -1887,7 +1892,7 @@ var calendar_delete_dialog = function calendar_delete_dialog(calendar_obj) {
   },
   {
     'text': t('labels', 'cancel'),
-    'class': 'addicon btn-icon-cancel',
+    'class': 'cd-btn cd-btn-secondary cd-enter-target',
     'click': function() { destroy_dialog('#calendar_delete_dialog'); }
   }
   ];
@@ -1898,7 +1903,7 @@ var calendar_delete_dialog = function calendar_delete_dialog(calendar_obj) {
     title: title,
     buttons: buttons,
     divname: 'calendar_delete_dialog',
-    width: 500
+    width: 440
   });
 
 };
@@ -1929,7 +1934,7 @@ var shared_calendar_remove_dialog = function shared_calendar_remove_dialog(calen
   var buttons = [
   {
     'text': t('labels', 'delete'),
-    'class': 'addicon btn-icon-calendar-delete',
+    'class': 'cd-btn cd-btn-danger-ghost',
     'click': function() {
       var fake_form = {
         url: CaldaverConf.base_app_url + 'calendars/shared/remove',
@@ -1969,7 +1974,7 @@ var shared_calendar_remove_dialog = function shared_calendar_remove_dialog(calen
   },
   {
     'text': t('labels', 'cancel'),
-    'class': 'addicon btn-icon-cancel',
+    'class': 'cd-btn cd-btn-secondary cd-enter-target',
     'click': function() { destroy_dialog('#shared_calendar_remove_dialog'); }
   }
   ];
@@ -1980,7 +1985,7 @@ var shared_calendar_remove_dialog = function shared_calendar_remove_dialog(calen
     title: title,
     buttons: buttons,
     divname: 'shared_calendar_remove_dialog',
-    width: 500
+    width: 440
   });
 
 };
@@ -2280,6 +2285,29 @@ var add_button_icons = function add_button_icons(buttons) {
         }
       });
     });
+};
+
+/*
+ * [T-3] Calendar color field: keeps the #rrggbb text input (wire protocol:
+ * name="calendar_color", class .pick_color) and syncs it with a native
+ * <input type="color"> companion plus a live swatch preview. Replaces the
+ * 2013-era jquery.colorPicker popup. No-op when the field isn't present.
+ */
+var bind_color_field = function bind_color_field(scope) {
+  var $scope = $(scope);
+  var $text = $scope.find('input.pick_color');
+  var $picker = $scope.find('input[type="color"]');
+  var $swatch = $scope.find('.color-swatch');
+  if ($text.length === 0 || $picker.length === 0) {
+    return;
+  }
+  var sync = function sync(value) {
+    $swatch.css('background-color', value);
+    $picker.val(value);
+  };
+  $text.on('input', function() { sync($text.val()); });
+  $picker.on('input change', function() { $text.val($picker.val()); sync($picker.val()); });
+  sync($text.val());
 };
 
 /**
@@ -2975,7 +3003,7 @@ var event_delete_proceed = function event_delete_proceed(data, recurrence_id) {
 var event_delete_recurrent_dialog = function event_delete_recurrent_dialog(data) {
   var button_only_this_repetition = {
     'text': t('labels', 'delete_only_this_repetition'),
-    'class': 'addicon btn-icon-event-delete',
+    'class': 'cd-btn cd-btn-secondary',
     'click': function() {
       event_delete_proceed(data, data.recurrence_id);
       destroy_dialog('#event_delete_dialog');
@@ -2984,7 +3012,7 @@ var event_delete_recurrent_dialog = function event_delete_recurrent_dialog(data)
 
   var button_all_repetitions = {
     'text': t('labels', 'delete_all_repetitions'),
-    'class': 'addicon btn-icon-event-delete',
+    'class': 'cd-btn cd-btn-danger',
     'click': function() {
       event_delete_proceed(data);
       destroy_dialog('#event_delete_dialog');
@@ -3035,7 +3063,7 @@ var modify_event_handler = function modify_event_handler(event_id) {
 var open_event_modify_recurrent_dialog = function open_event_modify_recurrent_dialog(event) {
   var button_only_this_repetition = {
     'text': t('labels', 'edit_only_this_repetition'),
-    'class': 'addicon btn-icon-event-edit',
+    'class': 'cd-btn cd-btn-primary cd-enter-target',
     'click': function() {
       destroy_dialog('#event_edit_recurrent_dialog');
       open_event_edit_dialog(event);
@@ -3044,7 +3072,7 @@ var open_event_modify_recurrent_dialog = function open_event_modify_recurrent_di
 
   var button_all_repetitions = {
     'text': t('labels', 'edit_all_repetitions'),
-    'class': 'addicon btn-icon-event-edit',
+    'class': 'cd-btn cd-btn-secondary',
     'click': function() {
       destroy_dialog('#event_edit_recurrent_dialog');
 
