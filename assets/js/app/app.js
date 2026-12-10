@@ -3021,7 +3021,16 @@ var event_delete_recurrent_dialog = function event_delete_recurrent_dialog(data)
     }
   };
 
-  var buttons = [ button_only_this_repetition, button_all_repetitions ];
+  // [T-5] Explicit Cancel: the chooser previously had no cancel path at
+  // all (dismissal only via Esc/X). Destructive-first order with the safe
+  // default (Cancel) as the Enter target.
+  var button_cancel = {
+    'text': t('labels', 'cancel'),
+    'class': 'cd-btn cd-btn-secondary cd-enter-target',
+    'click': function() { destroy_dialog('#event_delete_dialog'); }
+  };
+
+  var buttons = [ button_all_repetitions, button_only_this_repetition, button_cancel ];
 
   data.applyid = 'event_delete_form';
 
@@ -3090,7 +3099,15 @@ var open_event_modify_recurrent_dialog = function open_event_modify_recurrent_di
     }
   };
 
-  var buttons = [ button_only_this_repetition, button_all_repetitions ];
+  // [T-5] Non-destructive chooser: the affirmative action (edit this
+  // occurrence) is the safe Enter target; Cancel trails.
+  var button_cancel = {
+    'text': t('labels', 'cancel'),
+    'class': 'cd-btn cd-btn-secondary',
+    'click': function() { destroy_dialog('#event_edit_recurrent_dialog'); }
+  };
+
+  var buttons = [ button_only_this_repetition, button_all_repetitions, button_cancel ];
 
   show_dialog({
     template: 'event_edit_recurrent_dialog',
