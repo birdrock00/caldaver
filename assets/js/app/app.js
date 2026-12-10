@@ -1861,7 +1861,9 @@ var calendar_delete_dialog = function calendar_delete_dialog(calendar_obj) {
 
   var buttons = [
   {
-    'text': t('labels', 'yes'),
+    // [T-4] Specific verb ("Delete"), not "Yes" — labels.yes was a visible
+    // bug (the key does not exist in the translations catalogue).
+    'text': t('labels', 'delete'),
     'class': 'cd-btn cd-btn-danger',
     'click': function() {
       var fake_form = {

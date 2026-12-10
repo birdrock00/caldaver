@@ -5765,6 +5765,44 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
   color: var(--caldaver-color-text-muted);
 }
 
+// ----------------------------------------------------------------------------
+// [T-4] Alert-style destructive confirm recipe (architect-spec §3 T-4,
+// design-language §4.6): icon chip, centered message, entity line. Reused
+// by the recurrent choosers (T-5) and the generic confirm dialog (T-7).
+// ----------------------------------------------------------------------------
+.confirm-icon-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--caldaver-space-4);
+  border-radius: 50%;
+  background: var(--caldaver-color-danger-soft);
+  color: var(--caldaver-color-danger);
+  font-size: 20px;
+}
+
+.delete_confirm_body {
+  text-align: center;
+}
+
+.confirm-message {
+  font-size: var(--caldaver-font-size-base);
+}
+
+.confirm-entity {
+  font-weight: 600;
+}
+
+.confirm-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: var(--caldaver-radius-sm);
+}
+
 // [T-3/§2.8] Stacked dialog form labels (form_element_start.dust conversion):
 // label above control, muted 13px/500.
 .form-group > label {
