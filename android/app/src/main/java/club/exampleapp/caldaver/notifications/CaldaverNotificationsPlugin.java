@@ -27,13 +27,14 @@ public class CaldaverNotificationsPlugin extends Plugin {
 
     @PluginMethod
     public void requestPermissions(PluginCall call) {
+        JSObject response = new JSObject();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            resolvePermission(Manifest.permission.POST_NOTIFICATIONS, call, "postNotificationsGranted");
+            response.put("postNotificationsGranted", appHasPermission(Manifest.permission.POST_NOTIFICATIONS));
         } else {
-            JSObject response = new JSObject();
             response.put("postNotificationsGranted", true);
-            call.resolve(response);
         }
+        response.put("calendarGranted", appHasPermission(Manifest.permission.READ_CALENDAR));
+        call.resolve(response);
     }
 
     @PluginMethod
@@ -72,11 +73,5 @@ public class CaldaverNotificationsPlugin extends Plugin {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true;
         android.app.AlarmManager alarmManager = (android.app.AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE);
         return alarmManager != null && alarmManager.canScheduleExactAlarms();
-    }
-
-    private void resolvePermission(String permission, PluginCall call, String key) {
-        JSObject response = new JSObject();
-        response.put(key, appHasPermission(permission));
-        call.resolve(response);
     }
 }

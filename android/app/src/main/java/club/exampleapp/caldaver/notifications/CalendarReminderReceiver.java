@@ -28,6 +28,8 @@ public class CalendarReminderReceiver extends BroadcastReceiver {
         executor.execute(() -> {
             try {
                 handleIntent(context, intent, action);
+            } catch (RuntimeException e) {
+                Log.w(TAG, "reminder work failed", e);
             } finally {
                 if (pendingResult != null) {
                     pendingResult.finish();
