@@ -16,7 +16,7 @@ test('M-6: setup page uses design tokens #1a73e8 (primary) and #1456b8 (primary-
 });
 
 test('M-6: submit CTA is a pill (border-radius: 999px)', () => {
-  assert.match(html, /#server_url_submit/);
+  assert.match(html, /id="server_url_submit"/);
   assert.match(html, /border-radius:\s*999px/);
 });
 

@@ -18,33 +18,33 @@
       body {
         align-items: stretch;
         background:
-          linear-gradient(135deg, rgba(32, 99, 155, .10), rgba(105, 146, 64, .12)),
+          linear-gradient(135deg, rgba(26, 115, 232, .10), rgba(105, 146, 64, .12)),
           #f6f8fb;
-        color: #1f2933;
+        color: #202124;
         display: flex;
         justify-content: center;
         margin: 0;
         min-height: 100vh;
-        padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+        padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
       }
 
       main {
         align-self: center;
         background: rgba(255, 255, 255, .92);
-        border: 1px solid rgba(142, 156, 173, .38);
-        border-radius: 8px;
-        box-shadow: 0 18px 50px rgba(31, 41, 51, .16);
+        border: 1px solid #dadce0;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
         display: grid;
-        gap: 20px;
+        gap: 24px;
         max-width: 520px;
-        padding: 28px;
+        padding: 24px;
         width: min(100%, 520px);
       }
 
       .brand {
         align-items: center;
         display: flex;
-        gap: 14px;
+        gap: 16px;
       }
 
       .brand img {
@@ -54,15 +54,15 @@
       }
 
       .brand-logo {
-        color: #20639b;
+        color: #1a73e8;
       }
 
       details.explain {
         background: rgba(142, 156, 173, .12);
-        border-radius: 6px;
+        border-radius: 8px;
         font-size: 14px;
         line-height: 1.4;
-        padding: 10px 12px;
+        padding: 12px;
       }
 
       details.explain summary {
@@ -78,7 +78,7 @@
 
       details.explain ul {
         margin: 8px 0 0;
-        padding-left: 22px;
+        padding-left: 24px;
       }
 
       details.explain li {
@@ -86,12 +86,12 @@
       }
 
       details.explain a {
-        color: #20639b;
+        color: #1456b8;
         text-decoration: underline;
       }
 
       details.explain a:focus {
-        outline: 2px solid #20639b;
+        outline: 2px solid #1a73e8;
         outline-offset: 2px;
       }
 
@@ -102,19 +102,19 @@
       }
 
       .subtitle {
-        color: #5b6470;
+        color: #5f6368;
         font-size: 15px;
         line-height: 1.45;
-        margin: 5px 0 0;
+        margin: 4px 0 0;
       }
 
       form {
         display: grid;
-        gap: 14px;
+        gap: 16px;
       }
 
       label {
-        color: #2f3b47;
+        color: #202124;
         display: grid;
         font-size: 14px;
         font-weight: 700;
@@ -123,80 +123,81 @@
 
       input,
       button {
-        border-radius: 6px;
         font: inherit;
-        min-height: 46px;
+        min-height: 48px;
       }
 
       input {
         background: #fff;
-        border: 1px solid #9aa8b7;
-        color: #1f2933;
-        padding: 10px 12px;
+        border: 1px solid #bdc1c6;
+        border-radius: 8px;
+        color: #202124;
+        padding: 12px;
         width: 100%;
       }
 
       input:focus {
-        border-color: #20639b;
-        box-shadow: 0 0 0 3px rgba(32, 99, 155, .20);
+        border-color: #1a73e8;
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, .36);
         outline: 0;
       }
 
       input[aria-invalid="true"] {
-        border-color: #b3261e;
+        border-color: #d93025;
       }
 
       button {
         align-items: center;
-        background: #20639b;
+        background: #1a73e8;
         border: 0;
+        border-radius: 999px;
         color: #fff;
         cursor: pointer;
         display: inline-flex;
         font-weight: 700;
         justify-content: center;
-        padding: 10px 16px;
+        padding: 12px 24px;
       }
 
       button:focus {
-        box-shadow: 0 0 0 3px rgba(32, 99, 155, .24);
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, .36);
         outline: 0;
       }
 
       button:disabled {
         cursor: progress;
-        opacity: .72;
+        opacity: .38;
       }
 
       .help,
       .status {
-        color: #5b6470;
+        color: #5f6368;
         font-size: 14px;
         line-height: 1.4;
         margin: 0;
       }
 
       .error {
-        background: #fff1f0;
-        border-left: 4px solid #b3261e;
-        color: #7d1a14;
+        background: #fce8e6;
+        border-left: 4px solid #d93025;
+        color: #b31412;
         font-size: 14px;
-        font-weight: 650;
+        font-weight: 600;
         line-height: 1.4;
         margin: 0;
-        padding: 10px 12px;
+        padding: 12px;
       }
 
       .loading {
         align-items: center;
         display: flex;
-        gap: 10px;
+        gap: 8px;
       }
 
       .spinner {
         animation: spin .8s linear infinite;
-        border: 2px solid rgba(32, 99, 155, .25);
-        border-top-color: #20639b;
+        border: 2px solid rgba(26, 115, 232, .25);
+        border-top-color: #1a73e8;
         border-radius: 999px;
         display: inline-block;
         height: 18px;
@@ -216,15 +217,15 @@
       @media (prefers-color-scheme: dark) {
         body {
           background:
-            linear-gradient(135deg, rgba(67, 143, 196, .16), rgba(133, 174, 84, .14)),
+            linear-gradient(135deg, rgba(140, 199, 255, .16), rgba(133, 174, 84, .14)),
             #11161c;
           color: #f5f7fa;
         }
 
         main {
-          background: rgba(22, 29, 37, .94);
-          border-color: rgba(116, 132, 151, .42);
-          box-shadow: 0 18px 50px rgba(0, 0, 0, .42);
+          background: rgba(24, 33, 43, .94);
+          border-color: rgba(43, 55, 66, .95);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, .65);
         }
 
         .brand-logo {
@@ -232,7 +233,7 @@
         }
 
         details.explain {
-          background: rgba(116, 132, 151, .16);
+          background: rgba(35, 47, 60, .55);
         }
 
         details.explain a {
@@ -240,7 +241,7 @@
         }
 
         label {
-          color: #eef3f8;
+          color: #f5f7fa;
         }
 
         .subtitle,
@@ -251,23 +252,23 @@
 
         input {
           background: #18212b;
-          border-color: #647384;
+          border-color: #3a4a5a;
           color: #f5f7fa;
         }
 
         input:focus {
           border-color: #8cc7ff;
-          box-shadow: 0 0 0 3px rgba(140, 199, 255, .20);
+          box-shadow: 0 0 0 3px rgba(140, 199, 255, .32);
         }
 
         button {
           background: #8cc7ff;
-          color: #11161c;
+          color: #0b1520;
         }
 
         .error {
           background: #3b1716;
-          color: #ffd7d4;
+          color: #ff8983;
         }
 
         .spinner {
