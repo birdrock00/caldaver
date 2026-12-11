@@ -38,3 +38,13 @@ test('M-6: safe-area padding mechanism retained', () => {
 test('M-6: touch targets meet 48px', () => {
   assert.match(html, /min-height:\s*48px/);
 });
+
+test('P-02: light-mode submit button uses the AA-contrast page-local token', () => {
+  assert.match(html, /--setup-button-bg:\s*#1967d2/);
+  const buttonStart = html.search(/\n {6}button \{\n {8}align-items/);
+  assert.ok(buttonStart !== -1, 'button rule not found');
+  const buttonRule = html.slice(buttonStart, html.indexOf('}', buttonStart));
+  assert.match(buttonRule, /background: var\(--setup-button-bg\)/);
+  assert.doesNotMatch(buttonRule, /#1a73e8/);
+  assert.match(html, /#1a73e8/, 'other #1a73e8 uses must remain');
+});

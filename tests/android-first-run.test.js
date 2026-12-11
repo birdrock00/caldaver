@@ -171,7 +171,8 @@ test('Android first startup exposes an accessible instance URL setup form', () =
   assert.match(html, /id="server_url_form"[\s\S]*novalidate[\s\S]*hidden/);
   assert.match(html, /instance URL/);
   assert.match(html, /id="server_url"[\s\S]*type="url"[\s\S]*autocomplete="url"[\s\S]*enterkeyhint="go"[\s\S]*required/);
-  assert.match(html, /id="server_url"[\s\S]*aria-describedby="server_url_help server_url_error"/);
+  assert.match(html, /id="server_url"[\s\S]*aria-describedby="server_url_help"/);
+  assert.match(html, /id="server_url"[\s\S]*aria-label="Caldaver instance URL"/);
   assert.match(html, /id="server_url_error"[\s\S]*role="alert"[\s\S]*aria-live="assertive"[\s\S]*hidden/);
   assert.match(html, /Open Caldaver/);
   assert.doesNotMatch(html, /Set CALDAVER_ANDROID_SERVER_URL|configured at build time/);
@@ -190,6 +191,45 @@ test('Android first-run setup reports invalid URLs accessibly without persisting
   assert.equal(page.elements.server_url_error.hidden, false);
   assert.match(page.elements.server_url_error.textContent, /HTTPS/);
   assert.equal(page.elements.server_url.focused, true);
+});
+
+test('Android first-run setup describes the error only while it is shown', async () => {
+  const page = await loadFirstRunPage();
+  page.elements.server_url.value = 'http://caldaver.example.test/';
+  page.elements.server_url_form.dispatchEvent('submit');
+
+  assert.match(page.elements.server_url.getAttribute('aria-describedby'), /server_url_error/);
+
+  page.elements.server_url.value = 'https://caldaver.example.test/';
+  page.elements.server_url_form.dispatchEvent('submit');
+  await flushPromises();
+
+  assert.equal(page.elements.server_url.getAttribute('aria-describedby'), 'server_url_help');
+  assert.equal(page.elements.server_url_error.hidden, true);
+});
+
+test('Android first-run setup does not auto-focus the URL field on first paint', async () => {
+  const page = await loadFirstRunPage();
+
+  assert.equal(page.elements.server_url_form.hidden, false);
+  assert.equal(page.elements.server_url.focused, false);
+});
+
+test('Android first-run setup rejects garbage hosts instead of blaming the save', async () => {
+  const page = await loadFirstRunPage();
+
+  assert.throws(() => page.setup.normalizeServerUrl('!!!'), /valid/i);
+
+  page.elements.server_url.value = '!!!';
+  page.elements.server_url_form.dispatchEvent('submit');
+  await flushPromises();
+
+  assert.equal(page.elements.server_url_error.hidden, false);
+  assert.match(page.elements.server_url_error.textContent, /valid/i);
+  assert.doesNotMatch(page.elements.server_url_error.textContent, /Unable to save/);
+  assert.equal(page.elements.server_url.getAttribute('aria-invalid'), 'true');
+  assert.deepEqual(page.redirects, []);
+  assert.equal(page.store.get(page.setup.storageKey), undefined);
 });
 
 test('Android first-run setup normalizes saves and opens a valid instance URL', async () => {
