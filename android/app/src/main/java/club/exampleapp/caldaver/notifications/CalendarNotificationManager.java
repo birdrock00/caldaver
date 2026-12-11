@@ -40,7 +40,11 @@ public class CalendarNotificationManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             flags |= PendingIntent.FLAG_IMMUTABLE;
         }
-        PendingIntent contentIntent = PendingIntent.getActivity(context, 0, tapIntent, flags);
+        // [M-5] Per-alert PendingIntent slot: identity is (requestCode, filterEquals) and
+        // filterEquals ignores extras, so a shared code 0 lets FLAG_UPDATE_CURRENT
+        // overwrite every alert's tap extras with the last posted alert's.
+        int tapRequestCode = (int) (alert.getId() & 0x7fffffffL);
+        PendingIntent contentIntent = PendingIntent.getActivity(context, tapRequestCode, tapIntent, flags);
 
         String channelId = channelIdFor(alert.getCalendarName());
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
