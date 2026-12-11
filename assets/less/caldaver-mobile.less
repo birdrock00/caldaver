@@ -691,12 +691,40 @@ body.calendar-empty #calendar_view::after {
   padding: 0 24px;
 }
 
+// [F-08] Failed-load state: a partial load error must not render the "empty
+// calendar" copy (watchCalendarEmpty suppresses calendar-empty while the
+// marker is set); this copy also wins over the empty state when both classes
+// are present. Retry rides on the existing pull-to-refresh / view switch.
+body.calendar-load-failed #calendar_view {
+  position: relative;
+}
+body.calendar-load-failed #calendar_view::after {
+  content: "Some events couldn't be loaded. Pull down or switch views to try again.";
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--caldaver-color-text-muted);
+  font-size: 15px;
+  pointer-events: none;
+  padding: 0 24px;
+}
+body.calendar-load-failed.calendar-empty #calendar_view::after {
+  content: "Some events couldn't be loaded. Pull down or switch views to try again.";
+}
+
 // [M-020] Quick filter chips row above the calendar
 @media (max-width: 900px) {
   .calendar-quick-chips {
     display: flex;
     gap: 8px;
     padding: 8px ~"calc(8px + env(safe-area-inset-left))" 0 ~"calc(8px + env(safe-area-inset-right))";
+    // [F-03] Wrap instead of clipping: five fixed chips (~410dp of content)
+    // cannot fit a 363dp portrait viewport, and the hidden-scrollbar row
+    // rendered the last chip as a 16px sliver. Wrapped rows keep every chip
+    // fully visible; landscape still fits one row.
+    flex-wrap: wrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     background: var(--caldaver-color-bg-elevated);
@@ -750,11 +778,19 @@ body.calendar-empty #calendar_view::after {
     margin: 0 !important;
     border-radius: 0 !important;
     border: 0 !important;
+    // [F-04] Flex column: titlebar / scrolling content / footer each get
+    // their own row. The old stack let the sticky footer settle on top of
+    // the scroll content and swallow taps meant for the pills/switch.
+    display: flex !important;
+    flex-direction: column !important;
   }
 
   body .ui-dialog .ui-dialog-content {
-    height: ~"calc(100vh - 80px)" !important;
-    height: ~"calc(100dvh - 80px)" !important;
+    // [F-04] Take the space left between titlebar and footer instead of a
+    // hardcoded viewport-height subtraction that overflowed under the footer.
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 0;
     max-height: none !important;
     padding: 16px !important;
     overflow-y: auto !important;
@@ -777,12 +813,9 @@ body.calendar-empty #calendar_view::after {
     padding: 12px 16px !important;
     border-top: 1px solid var(--caldaver-color-divider);
     margin: 0 !important;
-    // [E9] Pin the action bar so the Save/Cancel buttons are always within
-    // thumb reach at the bottom of the dialog.
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
     background: #fff;
+    // [F-04] The dialog is a flex column (above), so the footer takes its
+    // own row; no sticky positioning, no overlap with the scroll content.
   }
 
   body .ui-dialog .ui-dialog-buttonpane .ui-button {
@@ -1457,10 +1490,11 @@ body.calendar-empty #calendar_view::after {
     background: #fafafa;
 
     // Etar's compact Material toolbar (56dp plus the device status inset).
+    // [F-20] Brand teal token instead of the old light teal (2.17:1 vs white).
     .caldaver-topbar.navbar {
       min-height: ~"calc(56px + env(safe-area-inset-top))";
       padding: 0;
-      background: #41c3b1;
+      background: var(--caldaver-calendar-brand);
 
       .container-fluid {
         min-height: ~"calc(56px + env(safe-area-inset-top))";
@@ -1474,7 +1508,8 @@ body.calendar-empty #calendar_view::after {
       }
 
       #mobile_calendar_toolbar_day {
-        color: rgba(255, 255, 255, .78);
+        // [F-20] Solid on-brand white; the old rgba(...,.78) was worse than 2.17:1
+        color: var(--caldaver-on-calendar-brand);
         font-size: 13px;
       }
     }
@@ -1484,36 +1519,40 @@ body.calendar-empty #calendar_view::after {
       min-height: ~"calc(100dvh - 56px - env(safe-area-inset-top))";
     }
 
-    // Etar has one app toolbar and a FAB; Caldaver's shared application tabs
-    // and experimental calendar action bar are not part of Etar. The quick
-    // chips were removed from this list in [C-6] — mobile chips are now a
-    // first-class feature on the Etar surface.
+    // Etar has one app toolbar and a FAB. The shared section tab bar is
+    // restored here ([F-06]); the calendar quick-action bar and drawer
+    // toggle stay hidden to avoid a double bottom stack — their actions
+    // duplicate top-bar/chip/popup controls. The quick chips were removed
+    // from this list in [C-6] — mobile chips are a first-class feature.
     #mobile_bottom_bar,
-    .caldaver-bottom-tabs,
     #mobile_fab_add,
     .mobile-drawer-toggle {
       display: none !important;
     }
 
     #content {
-      padding-bottom: 0 !important;
+      // [F-06] Clear the restored 56dp bottom tab bar (+ safe area)
+      padding-bottom: ~"calc(56px + env(safe-area-inset-bottom))" !important;
     }
 
     #shortcut_add_event.create-event-button {
       right: ~"calc(16px + env(safe-area-inset-right))";
-      bottom: ~"calc(16px + env(safe-area-inset-bottom))";
+      // [F-06] FAB clears the bottom tab bar (same assumption as
+      // assets/less/caldaver.less:4000 desktop rule)
+      bottom: ~"calc(72px + env(safe-area-inset-bottom))";
       width: 56px;
       min-width: 56px;
       height: 56px;
       color: transparent;
-      background: #1dc1ab;
+      // [F-20] Brand teal token instead of the old light teal (2.26:1 vs white)
+      background: var(--caldaver-calendar-brand);
       border: 0;
       border-radius: 50%;
       box-shadow: 0 3px 5px -1px rgba(0, 0, 0, .2), 0 6px 10px 0 rgba(0, 0, 0, .14), 0 1px 18px 0 rgba(0, 0, 0, .12);
 
-      i { color: #fff; }
+      i { color: var(--caldaver-on-calendar-brand); }
 
-      &:active { background: #19aa97; }
+      &:active { background: var(--caldaver-calendar-brand-pressed); }
     }
 
     #calendar_view {
@@ -1765,4 +1804,111 @@ body.calendar-empty #calendar_view::after {
       i { color: #1dc1ab; }
     }
   }
+
+  // [F-05] Dark mode: the Etar light palette above hardcodes light surfaces
+  // at id-level specificity (plus !important hexes), which the token-based
+  // dark block in caldaver.less cannot win. Re-declare every hardcoded
+  // surface with design tokens, scoped to the calendar page and phones only
+  // (mobile-dark; light theme and desktop pixels unchanged).
+  @media (prefers-color-scheme: dark) {
+    body.caldaver-calendar-page {
+      color: var(--caldaver-color-text);
+      background: var(--caldaver-color-bg);
+
+      #calendar_view {
+        color: var(--caldaver-color-text);
+        background: var(--caldaver-color-bg-elevated);
+      }
+
+      #calendar_view .fc-list-heading td {
+        background: var(--caldaver-color-bg-elevated);
+        border-color: var(--caldaver-color-border);
+      }
+
+      #calendar_view .fc-list-heading-main,
+      #calendar_view .fc-list-heading-alt {
+        color: var(--caldaver-color-text-muted);
+      }
+
+      // Beats the light rule's !important: equal specificity, later cascade
+      #calendar_view .fc-list-item {
+        background: var(--caldaver-color-bg-elevated) !important;
+        border-bottom-color: var(--caldaver-color-border);
+      }
+
+      #calendar_view .fc-list-item-title {
+        color: var(--caldaver-color-text);
+      }
+
+      #calendar_view .fc-list-item-time {
+        color: var(--caldaver-color-text-muted);
+      }
+
+      #calendar_view .fc-month-view {
+        background: var(--caldaver-color-surface-sunken);
+      }
+
+      #calendar_view .fc-month-view .fc-day-header {
+        color: var(--caldaver-color-text-muted);
+        background: var(--caldaver-color-bg-elevated);
+      }
+
+      #calendar_view .fc-month-view .fc-day,
+      #calendar_view .fc-month-view .fc-day-top {
+        background: var(--caldaver-color-bg-elevated);
+        border-color: var(--caldaver-color-border);
+      }
+
+      // Today keeps its translucent wash; only the day-number ink flips
+      #calendar_view .fc-month-view td.fc-day-number.fc-today,
+      #calendar_view .fc-month-view td.fc-day-top.fc-today > .fc-day-number {
+        color: var(--caldaver-color-text) !important;
+      }
+
+      #calendar_view .fc-month-view .fc-other-month,
+      #calendar_view .fc-month-view td.fc-other-month {
+        background: var(--caldaver-color-surface-sunken) !important;
+      }
+
+      #calendar_view .fc-month-view .fc-other-month .fc-day-number,
+      #calendar_view .fc-month-view td.fc-other-month > .fc-day-number {
+        color: var(--caldaver-color-text-muted) !important;
+      }
+
+      #calendar_view .fc-month-view .fc-day-number {
+        color: var(--caldaver-color-text);
+      }
+
+      #calendar_view .fc-month-view .fc-day-grid-event:has(.fc-time) {
+        color: var(--caldaver-color-text) !important;
+      }
+
+      #calendar_view .fc-agenda-view .fc-slats td,
+      #calendar_view .fc-agenda-view .fc-widget-header,
+      #calendar_view .fc-agenda-view .fc-widget-content {
+        border-color: var(--caldaver-color-border);
+      }
+
+      #calendar_view .fc-agenda-view .fc-axis {
+        color: var(--caldaver-color-text-muted);
+        background: var(--caldaver-color-bg-hover);
+      }
+
+      .etar-calendar-view-popup {
+        background: var(--caldaver-color-bg-elevated);
+      }
+
+      .etar-calendar-view,
+      .etar-calendar-view i {
+        color: var(--caldaver-color-text-muted);
+      }
+    }
+  }
+}
+
+// [F-07] Backstop: the calendar toolbar actions (Choose date / More) are
+// calendar-page markup now (Rust navbar() + Twig navbar.html gate them),
+// but this hides them on any future page that forgets the conditional.
+body:not(.caldaver-calendar-page) .mobile-calendar-toolbar-action {
+  display: none !important;
 }

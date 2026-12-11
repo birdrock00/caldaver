@@ -1,4 +1,6 @@
 <button type="button" class="calendar-datepicker-button" title="{@i18n type="labels" name="choose_date"/}" aria-label="{@i18n type="labels" name="choose_date"/}">
   <i class="fa fa-calendar" aria-hidden="true"></i>
 </button>
-<input type="text" class="visually-hidden-control" id="datepicker_fullcalendar" aria-hidden="true" tabindex="-1" />
+{! [H-02] readonly keeps the proxy input out of the IME focus path; the
+   Choose-date button drives the calendar programmatically. !}
+<input type="text" class="visually-hidden-control" id="datepicker_fullcalendar" aria-hidden="true" tabindex="-1" readonly />

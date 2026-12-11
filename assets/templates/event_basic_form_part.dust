@@ -13,14 +13,15 @@
 {/uid}
 
 {>form_element_start for="summary" label="summary" /}
-<input required name="summary" type="text" size="25" maxlength="255" value="{title}" class="summary form-control" enterkeyhint="next" />
+{! [H-02] id= matches the label for= so screen readers announce the field !}
+<input required name="summary" id="summary" type="text" size="25" maxlength="255" value="{title}" class="summary form-control" enterkeyhint="next" />
 {! [E10] Character counter for the summary input; JS in app.js fills this span
    and updates it on input. Falls back silently if the span is absent. !}
 <span class="char-counter" data-for="summary" aria-live="polite"></span>
 {>form_element_end/}
 
 {>form_element_start for="location" label="location" /}
-<input name="location" type="text" size="25" maxlength="255" value="{location}" class="location form-control" enterkeyhint="next" />
+<input name="location" id="location" type="text" size="25" maxlength="255" value="{location}" class="location form-control" enterkeyhint="next" />
 {>form_element_end/}
 
 {>form_element_start for="calendar" label="calendar" /}
@@ -44,11 +45,11 @@
 {>form_element_start for="start_date" label="startdate" /}
 <div class="datetime-split">
  <div class="datetime-split-date">
-  <input required name="start_date" type="text" size="15" maxlength="10" value="{start_date}"
+  <input required name="start_date" id="start_date" type="text" size="15" maxlength="10" value="{start_date}"
    class="start_date date form-control" />
  </div>
  <div class="datetime-split-time">
-  <input required name="start_time" type="text" size="15" maxlength="10" value="{start_time}"
+  <input required name="start_time" id="start_time" type="text" size="15" maxlength="10" value="{start_time}"
    class="start_time time form-control" />
  </div>
 </div>
@@ -60,10 +61,10 @@
 {>form_element_start for="end_date" label="enddate" /}
 <div class="datetime-split">
  <div class="datetime-split-date">
-  <input required name="end_date" type="text" size="15" maxlength="10" value="{end_date}" class="end_date date form-control" />
+  <input required name="end_date" id="end_date" type="text" size="15" maxlength="10" value="{end_date}" class="end_date date form-control" />
  </div>
  <div class="datetime-split-time">
-  <input required name="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="end_time time form-control" />
+  <input required name="end_time" id="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="end_time time form-control" />
  </div>
 </div>
 {>form_element_end/}

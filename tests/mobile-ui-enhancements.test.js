@@ -208,12 +208,25 @@ test('E8: jQuery UI dialog titlebar is sticky inside the mobile media query', ()
   );
 });
 
-test('E9: jQuery UI dialog buttonpane is sticky inside the mobile media query', () => {
+test('E9: jQuery UI dialog buttonpane is a flex-row footer inside the mobile media query', () => {
   const mobile = read('assets/less/caldaver-mobile.less');
 
+  // [F-04 round-1] Intentionally reverses the old sticky-footer contract:
+  // the sticky pane settled on top of the scroll content and swallowed taps
+  // meant for the duration pills / all-day switch. The phone sheet is now a
+  // flex column and the footer takes its own row (see
+  // tests/mobile-dialog-footer.test.js).
   assert.match(
     mobile,
-    /\.ui-dialog \.ui-dialog-buttonpane\s*\{[\s\S]*?position:\s*sticky/
+    /\.ui-dialog\[aria-describedby\][\s\S]{0,600}?display:\s*flex\s*!important/
+  );
+  assert.doesNotMatch(
+    mobile,
+    /\.ui-dialog \.ui-dialog-buttonpane\s*\{[^}]*position:\s*sticky/
+  );
+  assert.match(
+    mobile,
+    /\.ui-dialog \.ui-dialog-buttonpane\s*\{[^}]*border-top/
   );
 });
 

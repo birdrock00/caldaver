@@ -66,7 +66,10 @@ test('existing mobile section and calendar-selection menu stays byte-for-byte un
     "  document.addEventListener('DOMContentLoaded', function() {\n    var resetButton"
   );
 
-  assert.equal(sha256(menu), 'e8215e17eb78103479e57f812cfe3a4f7f864ba395a4525dc87d795547c47af1');
+  // [F-06 round-1] re-baseline: was e8215e17eb78103479e57f812cfe3a4f7f864ba395a4525dc87d795547c47af1
+  // (F-06 adds the Preferences anchor to the mobile section menu, Twig parity
+  // with the Rust bottom_tabs/mobile_links; see tests/section-nav-bottom-tabs.test.js)
+  assert.equal(sha256(menu), '2ab0396d629af6bf6b3111b8b54366f643640796c6f7b39d7b9c91a9ae349038');
   assert.equal(sha256(behavior), 'dcff6c478c25c97882fb0994a899e3104b725d5465e4c37dd8e4d07bea115e59');
   assert.match(menu, /mobile-calendar-menu-calendars/);
   assert.match(behavior, /aria-pressed/);
@@ -152,15 +155,23 @@ test('mobile Calendar contains Etar Material palette, grid, agenda rows, and FAB
   const less = read('assets/less/caldaver-mobile.less');
   const etar = less.slice(less.indexOf('// Etar calendar surface.'));
 
-  assert.match(etar, /\.caldaver-topbar\.navbar\s*\{[\s\S]*background:\s*#41c3b1/);
-  assert.match(etar, /#shortcut_add_event\.create-event-button\s*\{[\s\S]*width:\s*56px[\s\S]*height:\s*56px[\s\S]*background:\s*#1dc1ab/);
+  // [F-20 round-1] Intentionally updated: the literal #41c3b1/#1dc1ab teals
+  // failed WCAG AA against white (2.17:1 / 2.26:1) and were re-branded to the
+  // --caldaver-calendar-brand tokens (see tests/brand-contrast.test.js).
+  assert.match(etar, /\.caldaver-topbar\.navbar\s*\{[\s\S]*background:\s*var\(--caldaver-calendar-brand\)/);
+  assert.match(etar, /#shortcut_add_event\.create-event-button\s*\{[\s\S]*width:\s*56px[\s\S]*height:\s*56px[\s\S]*background:\s*var\(--caldaver-calendar-brand\)/);
   assert.match(etar, /#calendar_view \.fc-list-heading td\s*\{[\s\S]*min-height:\s*48px/);
   assert.match(etar, /#calendar_view \.fc-list-item\s*\{[\s\S]*min-height:\s*64px/);
   assert.match(etar, /#calendar_view \.fc-list-item-marker[\s\S]*\.fc-event-dot\s*\{[\s\S]*width:\s*24px[\s\S]*height:\s*24px/);
   assert.match(etar, /#calendar_view \.fc-month-view \.fc-day-header\s*\{[\s\S]*height:\s*26px/);
   assert.match(etar, /#calendar_view \.fc-agenda-view \.fc-axis\s*\{[\s\S]*background:\s*#eee/);
   assert.doesNotMatch(etar, /\.etar-calendar-(drawer|scrim)/);
-  assert.match(etar, /#mobile_bottom_bar,[\s\S]*\.caldaver-bottom-tabs,[\s\S]*display:\s*none !important/);
+  // [F-06 round-1] Intentionally reversed: the shared bottom tab bar is no
+  // longer hidden on the calendar page — it is restored on all four sections
+  // (see tests/section-nav-bottom-tabs.test.js). The other three hide-list
+  // members stay hidden.
+  assert.match(etar, /#mobile_bottom_bar,\s*#mobile_fab_add,\s*\.mobile-drawer-toggle \{[\s\S]*?display:\s*none !important/);
+  assert.doesNotMatch(etar, /\.caldaver-bottom-tabs,/);
 });
 
 test('Etar month parity includes today, adjacent-month, week-number, and flat event geometry', () => {

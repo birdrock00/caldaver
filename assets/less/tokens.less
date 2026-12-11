@@ -89,6 +89,15 @@
   --caldaver-color-primary-hover:      #1765cc; // NEW: hover shade of primary
   --caldaver-color-overlay:            rgba(32, 33, 36, 0.44); // NEW: dialog scrim (was .32 hardcoded)
 
+  // [F-20] Calendar chrome brand (mobile Etar topbar/FAB): darker teal that
+  // passes AA against white (white-on-brand ~5.5:1, pressed ~7.7:1; computed
+  // in tests/brand-contrast.test.js). Blue stays the UI primary; this only
+  // re-brands the calendar chrome. Both values are dark-safe, so the dark
+  // :root block needs no override.
+  --caldaver-calendar-brand:          #0f766e;
+  --caldaver-on-calendar-brand:       #ffffff;
+  --caldaver-calendar-brand-pressed:  #0b5d55;
+
   // Everything else in the existing --caldaver-color-* set is kept as-is:
   // primary #1a73e8 (light) / #8cc7ff (dark), bg #f8fafd, bg-elevated #fff,
   // text #202124, text-muted #5f6368, border #dadce0, divider #e8eaed,

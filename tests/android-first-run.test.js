@@ -101,6 +101,10 @@ async function loadFirstRunPage(savedUrl = '') {
       }
     },
     window: {
+      // [F-09b] The setup script races the native get() against a timeout;
+      // the harness window needs timers for that path (contracts unchanged).
+      setTimeout: setTimeout,
+      clearTimeout: clearTimeout,
       localStorage: {
         getItem(key) {
           return store.has(key) ? store.get(key) : null;

@@ -443,6 +443,40 @@
             });
         }
 
+        // [F-09b] The native plugin call can stall; racing it against a
+        // bounded timeout keeps the setup screen from hanging forever on
+        // "Checking saved instance..." with no recovery path.
+        var SETUP_CHECK_TIMEOUT_MS = 3000;
+        var SETUP_TIMEOUT_SENTINEL = { timedOut: true };
+
+        function setupCheckTimeoutMs() {
+          var exposed = window.CaldaverAndroidServerSetup;
+          if (exposed && typeof exposed.SETUP_CHECK_TIMEOUT_MS === 'number') {
+            return exposed.SETUP_CHECK_TIMEOUT_MS;
+          }
+          return SETUP_CHECK_TIMEOUT_MS;
+        }
+
+        function withSetupTimeout(promise) {
+          var timer;
+          var timeout = new Promise(function (resolve) {
+            timer = window.setTimeout(function () {
+              resolve(SETUP_TIMEOUT_SENTINEL);
+            }, setupCheckTimeoutMs());
+          });
+
+          return Promise.race([promise, timeout]).then(function (result) {
+            window.clearTimeout(timer);
+            return result;
+          });
+        }
+
+        function showStalledNotice() {
+          var error = $('server_url_error');
+          error.textContent = "Couldn't reach the saved server. Enter the address to continue, or check your connection.";
+          error.hidden = false;
+        }
+
         function saveServerUrl(url) {
           var plugin = instancePlugin();
           if (!plugin || typeof plugin.set !== 'function') {
@@ -534,7 +568,13 @@
         function initAndroidServerSetup() {
           $('server_url_form').addEventListener('submit', submitServerUrl);
 
-          nativeSavedServerUrl().then(function (nativeUrl) {
+          withSetupTimeout(nativeSavedServerUrl()).then(function (nativeUrl) {
+            if (nativeUrl === SETUP_TIMEOUT_SENTINEL) {
+              showForm();
+              showStalledNotice();
+              return;
+            }
+
             var fallbackUrl = fallbackSavedServerUrl();
             var stored = nativeUrl || fallbackUrl;
 
@@ -550,13 +590,17 @@
               showForm();
               showError('The saved Caldaver instance URL is invalid. Enter it again.');
             }
+          }).catch(function () {
+            // No unexpected error may strand the spinner (F-09b)
+            showForm();
           });
         }
 
         window.CaldaverAndroidServerSetup = {
           storageKey: storageKey,
           init: initAndroidServerSetup,
-          normalizeServerUrl: normalizeServerUrl
+          normalizeServerUrl: normalizeServerUrl,
+          SETUP_CHECK_TIMEOUT_MS: SETUP_CHECK_TIMEOUT_MS
         };
 
         if (document.readyState === 'loading') {

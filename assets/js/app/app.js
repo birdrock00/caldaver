@@ -425,6 +425,10 @@ $(document).ready(function() {
     $('#datepicker_fullcalendar') .datepicker({
       changeYear: true,
       closeText: t('labels', 'cancel'),
+      // [H-02/F-23] The proxy input is visually hidden but still focusable;
+      // focus-open would pop the IME on phones. Programmatic show() (the
+      // Choose-date button) still drives the calendar.
+      showOn: 'none',
       onSelect: function(date, text) {
         goto_datepicker_selection($(this));
       }
@@ -910,29 +914,43 @@ var should_ignore_event_load_error = function should_ignore_event_load_error(jqX
 
 // Defect 2 resilience: surfaces a per-calendar partial-data warning through
 // the existing freeow toast container without breaking the calendar view.
-// De-duplicates by calendar+message so a re-fetch does not stack toasts.
+// De-duplicates by calendar so a re-fetch does not stack toasts.
+// [F-08] The toast is humanized: the raw entry.status (HTTP code),
+// entry.message (protocol error incl. internal URLs) and the href (a
+// calendar UUID) are never interpolated into user-facing text. Instead the
+// href resolves to the calendar's display name from the list DOM, falling
+// back to "one of your calendars".
 var calendar_partial_error_keys = {};
+var calendar_display_name_for_href = function calendar_display_name_for_href(href) {
+  var target = String(href || '').replace(/\/+$/, '');
+  var found = '';
+  $('div.calendar_list li.available_calendar').each(function() {
+    var $li = $(this);
+    var liUrl = String($li.attr('data-calendar-url') || '').replace(/\/+$/, '');
+    if (liUrl && liUrl === target) {
+      found = $.trim($li.find('span.text').first().text());
+      return false;
+    }
+  });
+  return found;
+};
 var show_calendar_partial_errors = function show_calendar_partial_errors(calendar, errors) {
   if (!errors || !errors.length) {
     return;
   }
+  var anyShown = false;
   errors.forEach(function(entry) {
     var href = (entry && entry.calendar) || calendar;
-    var message = (entry && entry.message) || 'Calendar unavailable';
-    var status = entry && entry.status ? ' (HTTP ' + entry.status + ')' : '';
-    var key = href + '|' + message + status;
+    var key = href;
     if (calendar_partial_error_keys[key]) {
       return;
     }
     calendar_partial_error_keys[key] = true;
-    var label = href;
-    // Shorten common radicale-style hrefs to the trailing path segment for readability.
-    var trimmed = href.replace(/\/+$/, '').split('/').pop();
-    if (trimmed) {
-      label = decodeURIComponent(trimmed);
-    }
-    $('#popup').freeow('Calendar partial load',
-      'Some events could not be loaded for "' + label + '"' + status + ': ' + message,
+    anyShown = true;
+    var name = calendar_display_name_for_href(href);
+    var who = name ? '"' + name + '"' : 'one of your calendars';
+    $('#popup').freeow("Couldn't load some events",
+      'Some events from ' + who + ' couldn\'t be loaded. Check your connection and try again.',
       {
         classes: ['popup_error'],
         autoHide: true,
@@ -941,6 +959,11 @@ var show_calendar_partial_errors = function show_calendar_partial_errors(calenda
         hideStyle: { opacity: 0, left: '400px' }
       });
   });
+  if (anyShown) {
+    // [F-08] Distinct failed-load state: the empty-state copy must not claim
+    // the calendar is empty after a failed load (mobile.js + caldaver-mobile.less)
+    document.body.classList.add('calendar-load-failed');
+  }
 };
 
 /**
@@ -1336,6 +1359,11 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
     event.fixed_repeat_rule = true;
   }
 
+  // The form fields are wall-clock strings in this zone; formatting the
+  // initial values in the same zone keeps save (generate_iso8601_values)
+  // from shifting them when the form zone differs from the device zone.
+  var form_tz = event.timezone || calendar_timezone();
+
   $.extend(
     event,
     {
@@ -1345,14 +1373,14 @@ var open_event_edit_dialog = function open_event_edit_dialog(event) {
         method: 'post'
       },
       calendars: calendar_list(),
-      timezone: event.timezone || calendar_timezone(),
-      available_timezones: timezone_select_options(event.timezone || calendar_timezone()),
+      timezone: form_tz,
+      available_timezones: timezone_select_options(form_tz),
 
       // Dates and times
-      start_date: CaldaverDateAndTime.extractDate(event.start),
-      start_time: CaldaverDateAndTime.extractTime(event.start),
-      end_date: CaldaverDateAndTime.extractDate(event.end),
-      end_time: CaldaverDateAndTime.extractTime(event.end),
+      start_date: CaldaverDateAndTime.extractDate(event.start, form_tz),
+      start_time: CaldaverDateAndTime.extractTime(event.start, form_tz),
+      end_date: CaldaverDateAndTime.extractDate(event.end, form_tz),
+      end_time: CaldaverDateAndTime.extractTime(event.end, form_tz),
 
       // RRule constants for frequency
       // We can't do the same with weekdays, as RRule.MO - .SU don't have
@@ -1643,8 +1671,10 @@ var handle_date_and_time = function handle_date_and_time(where, data) {
     var startStr = ($start_date.val() || '') + ' ' + ($start_time.val() || '');
     var endStr = ($end_date.val() || '') + ' ' + ($end_time.val() || '');
     var tz = form_timezone(where);
-    var start = CaldaverDateAndTime.getMoment(startStr, tz);
-    var end = CaldaverDateAndTime.getMoment(endStr, tz);
+    // Parse the field wall-clock strings with an explicit format so
+    // moment-timezone never falls back to reading them as UTC (audit F-01)
+    var start = CaldaverDateAndTime.parseWallClock(startStr, CaldaverDateAndTime.wallClockFormat(), tz);
+    var end = CaldaverDateAndTime.parseWallClock(endStr, CaldaverDateAndTime.wallClockFormat(), tz);
     if (!start || !end) {
       return;
     }
@@ -1654,10 +1684,10 @@ var handle_date_and_time = function handle_date_and_time(where, data) {
     if (end.isBefore(start)) {
       start.add(delta, 'minutes');
     }
-    $end_date.val(CaldaverDateAndTime.extractDate(end));
-    $end_time.val(CaldaverDateAndTime.extractTime(end));
-    $start_date.val(CaldaverDateAndTime.extractDate(start));
-    $start_time.val(CaldaverDateAndTime.extractTime(start));
+    $end_date.val(CaldaverDateAndTime.extractDate(end, tz));
+    $end_time.val(CaldaverDateAndTime.extractTime(end, tz));
+    $start_date.val(CaldaverDateAndTime.extractDate(start, tz));
+    $start_time.val(CaldaverDateAndTime.extractTime(start, tz));
     generate_iso8601_values($(where));
     refreshDurationLabel();
   });
@@ -1681,12 +1711,12 @@ var handle_date_and_time = function handle_date_and_time(where, data) {
       return;
     }
     var tz = form_timezone(where);
-    var start = CaldaverDateAndTime.getMoment(startStr, tz);
+    var start = CaldaverDateAndTime.parseWallClock(startStr, CaldaverDateAndTime.dateOnlyFormat(), tz);
     if (!start) {
       return;
     }
     var end = start.clone().add(days - 1, 'days');
-    $end_date.val(CaldaverDateAndTime.extractDate(end));
+    $end_date.val(CaldaverDateAndTime.extractDate(end, tz));
     generate_iso8601_values($(where));
   });
 
@@ -1705,8 +1735,8 @@ var handle_date_and_time = function handle_date_and_time(where, data) {
 
       var new_end = start.add(duration, 'minutes');
 
-      $end_date.val(CaldaverDateAndTime.extractDate(new_end));
-      $end_time.val(CaldaverDateAndTime.extractTime(new_end));
+      $end_date.val(CaldaverDateAndTime.extractDate(new_end, form_timezone(where)));
+      $end_time.val(CaldaverDateAndTime.extractTime(new_end, form_timezone(where)));
       generate_iso8601_values($(where));
     })
 
@@ -2332,7 +2362,9 @@ var add_button_icons = function add_button_icons(buttons) {
       var classes = $(v).attr('class').split(' ');
       $.each(classes, function(i, j) {
         if (j.match(/^btn-icon-/)) {
-          $(v).prepend('<span class="ui-button-icon-primary ui-icon '+ j +'"></span>');
+          // [H-01] The glyph span is decorative; without aria-hidden TalkBack
+          // reads the PUA codepoint ("\uf00c Save") instead of the label.
+          $(v).prepend('<span class="ui-button-icon-primary ui-icon '+ j +'" aria-hidden="true"></span>');
           $(v).removeClass(j);
           return false;
         }
@@ -3002,9 +3034,14 @@ var event_delete = function event_delete(event_id) {
 
 var event_delete_confirm = function event_delete_confirm(data) {
   // [T-7] Styled confirm dialog replaces the native window.confirm().
+  // [F-02] Title and message come from the dictionary (labels.deleteevent,
+  // messages.deleteevent_confirm with the %title% token), guarded by t_safe
+  // so a dict miss can never render raw keys again.
   show_confirm({
-    title: t('labels', 'deleteevent'),
-    message: t('labels', 'deleteevent') + '?',
+    title: t_safe('labels', 'deleteevent', {}, 'Delete event'),
+    message: t_safe('messages', 'deleteevent_confirm',
+      { '%title%': data.summary || 'this event' },
+      'Delete this event? This cannot be undone.'),
     confirm_text: t('labels', 'delete'),
     danger: true,
     on_confirm: function() { event_delete_proceed(data); }
@@ -3093,7 +3130,7 @@ var event_delete_recurrent_dialog = function event_delete_recurrent_dialog(data)
   show_dialog({
     template: 'event_delete_recurrent_dialog',
     data: data,
-    title: t('labels', 'deleteevent'),
+    title: t_safe('labels', 'deleteevent', {}, 'Delete event'),
     buttons: buttons,
     divname: 'event_delete_dialog',
     width: 400
@@ -3376,6 +3413,15 @@ var setup_android_back_behavior = function setup_android_back_behavior() {
   }
 };
 
+// [F-09] Native Android back gate: MainActivity evaluates this before it
+// steps web history, so BACK closes open dialogs/popups instead of
+// navigating under them. Returns true only when an overlay consumed the press.
+window.CaldaverAndroidBack = {
+  consumeBack: function() {
+    return close_open_overlay_or_menu() === true;
+  }
+};
+
 // Get calendar list
 var calendar_list = function calendar_list() {
   var calendars = $('div.calendar_list li.available_calendar');
@@ -3503,6 +3549,28 @@ var t = function t(domain, key, params) {
 
   for (var i in params) {
     result = result.replace(i, params[i]);
+  }
+
+  return result;
+};
+
+/**
+ * Translation with an English fallback: t() returns the raw "domain.key"
+ * when the dictionary misses, which leaks gibberish into the UI (audit F-02).
+ * This guard yields the provided fallback instead, for any future dict miss.
+ *
+ * @param string domain Message domain (labels, messages, etc)
+ * @param string key Message to translate
+ * @param Object params Optional parameters
+ * @param string fallback English text used when the key is missing
+ * @return string
+ */
+var t_safe = function t_safe(domain, key, params, fallback) {
+  var full_key = domain + '.' + key;
+  var result = t(domain, key, params);
+
+  if (result === full_key) {
+    return fallback;
   }
 
   return result;

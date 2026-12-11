@@ -37,17 +37,53 @@ CaldaverDateAndTime.timepickerSettings = {
 };
 
 /*
- * Extracts the time from a Date object, and returns it as an string
+ * Builds the wall-clock format the event form fields use (date + time),
+ * reading the user prefs at call time so format changes are honored.
  */
-CaldaverDateAndTime.extractTime = function extractTime(dateobj) {
-    return moment(dateobj).format(CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.time_format]);
+CaldaverDateAndTime.wallClockFormat = function wallClockFormat() {
+    return CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.date_format] + ' ' +
+        CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.time_format];
 };
 
 /*
- * Extracts the date from a Date object, and returns it as an string
+ * Date-only variant of wallClockFormat() for date-only fields (all-day events)
  */
-CaldaverDateAndTime.extractDate = function extractDate(dateobj) {
-    return moment(dateobj).format(CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.date_format]);
+CaldaverDateAndTime.dateOnlyFormat = function dateOnlyFormat() {
+    return CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.date_format];
+};
+
+/*
+ * Parses a wall-clock string with an explicit format in an explicit timezone.
+ * The format keeps moment away from the js-Date/UTC fallback, so the fields
+ * mean "wall clock in the target zone" rather than "wall clock read as UTC"
+ * (audit F-01: this is what shifted 10:15 PM fields to 02:15 PM).
+ */
+CaldaverDateAndTime.parseWallClock = function parseWallClock(str, format, timezone) {
+    return moment.tz(str, format, timezone);
+};
+
+/*
+ * Extracts the time from a Date object, and returns it as an string.
+ * With an optional timezone, formats in that zone instead of the device zone.
+ */
+CaldaverDateAndTime.extractTime = function extractTime(dateobj, timezone) {
+    var format = CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.time_format];
+    if (timezone !== undefined) {
+        return moment(dateobj).tz(timezone).format(format);
+    }
+    return moment(dateobj).format(format);
+};
+
+/*
+ * Extracts the date from a Date object, and returns it as an string.
+ * With an optional timezone, formats in that zone instead of the device zone.
+ */
+CaldaverDateAndTime.extractDate = function extractDate(dateobj, timezone) {
+    var format = CaldaverDateAndTime.momentFormat[CaldaverUserPrefs.date_format];
+    if (timezone !== undefined) {
+        return moment(dateobj).tz(timezone).format(format);
+    }
+    return moment(dateobj).format(format);
 };
 
 /*

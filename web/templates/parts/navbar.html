@@ -23,6 +23,11 @@
          <i class="fa fa-envelope"></i>
          <span>{% trans %}labels.mail{% endtrans %}</span>
        </a>
+       {# [F-06] Preferences joins the section menu (Twig parity with the Rust bottom_tabs/mobile_links). #}
+       <a class="{% if active_section|default('calendar') == 'preferences' %}active{% endif %}" href="{{ app.url_generator.generate('preferences') }}">
+         <i class="fa fa-cog"></i>
+         <span>{% trans %}labels.preferences{% endtrans %}</span>
+       </a>
      </nav>
    </details>
      <div class="navbar-header">
@@ -42,6 +47,8 @@
     <span class="navbar-spinner" aria-hidden="true"></span>
     </p>
    <ul class="nav navbar-nav navbar-right topbar-actions" id="usermenu">
+       {# [F-07] Calendar toolbar actions belong to the calendar page only #}
+       {% if active_section|default('calendar') == 'calendar' %}
        <li class="mobile-calendar-toolbar-action">
        <button type="button" id="mobile_calendar_date_action" title="{% trans %}labels.choose_date{% endtrans %}" aria-label="{% trans %}labels.choose_date{% endtrans %}">
          <i class="fa fa-calendar"></i>
@@ -52,6 +59,7 @@
          <i class="fa fa-ellipsis-v"></i>
        </button>
        </li>
+       {% endif %}
        <li>
        <a class="prefs" href="{{ app.url_generator.generate('preferences') }}" title="{% trans %}labels.preferences{% endtrans %}" aria-label="{% trans %}labels.preferences{% endtrans %}">
          <i class="fa fa-lg fa-wrench" aria-hidden="true"></i>

@@ -778,6 +778,16 @@
             }
           }
         }
+        // [F-08] A successful render clears the failed-load marker so the
+        // calendar recovers on the next good data.
+        if (visible) {
+          document.body.classList.remove('calendar-load-failed');
+        }
+        // [F-08] While a partial load has failed, an empty result must not
+        // claim "Nothing on your calendar" — the failed state owns the copy.
+        if (!visible && document.body.classList.contains('calendar-load-failed')) {
+          return;
+        }
         document.body.classList.toggle('calendar-empty', !visible);
       } catch (err) {
         // FullCalendar may be re-rendering; skip this tick.

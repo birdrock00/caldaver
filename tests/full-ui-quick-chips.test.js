@@ -69,7 +69,10 @@ test('C-6: chips are mobile-only and no longer in the Etar hide-list', () => {
   assert.match(etarBlock, /display: none !important/);
   assert.doesNotMatch(etarBlock, /\.calendar-quick-chips/);
   assert.match(etarBlock, /#mobile_bottom_bar/);
-  assert.match(etarBlock, /\.caldaver-bottom-tabs/);
+  // [F-06 round-1] Intentionally reversed: the Etar hide-list no longer hides
+  // the shared .caldaver-bottom-tabs nav (restored on all sections; see
+  // tests/section-nav-bottom-tabs.test.js).
+  assert.doesNotMatch(etarBlock, /\.caldaver-bottom-tabs/);
   assert.match(etarBlock, /#mobile_fab_add/);
   assert.match(etarBlock, /\.mobile-drawer-toggle/);
 

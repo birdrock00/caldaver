@@ -40,11 +40,25 @@ public class MainActivity extends BridgeActivity {
             public void handleOnBackPressed() {
                 Bridge bridge = getBridge();
                 android.webkit.WebView web = bridge != null ? bridge.getWebView() : null;
-                if (web != null && web.canGoBack()) {
-                    web.goBack();
-                } else {
+                if (web == null) {
                     finish();
+                    return;
                 }
+                // [F-09] Let the web layer close open dialogs/popups first;
+                // only step history (or exit at root) when nothing consumed
+                // the press. The callback runs on the UI thread.
+                web.evaluateJavascript(
+                        "window.CaldaverAndroidBack && window.CaldaverAndroidBack.consumeBack() === true",
+                        result -> {
+                            if ("true".equals(result)) {
+                                return;
+                            }
+                            if (web.canGoBack()) {
+                                web.goBack();
+                            } else {
+                                finish();
+                            }
+                        });
             }
         });
     }
