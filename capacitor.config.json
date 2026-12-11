@@ -11,7 +11,7 @@
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
-    "backgroundColor": "#ffffff",
+    "backgroundColor": "#f6f8fb",
     "webContentsDebuggingEnabled": false
   },
   "ios": {

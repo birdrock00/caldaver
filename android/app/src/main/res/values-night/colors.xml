@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- [M-1] Dark-mode chrome: design-language bg dark. values/colors.xml stays light-only. -->
+    <color name="colorPrimaryDark">#11161c</color>
+    <color name="windowBackground">#11161c</color>
+    <color name="splashBackground">#11161c</color>
+    <color name="navigationBarColor">#11161c</color>
+</resources>
