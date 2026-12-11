@@ -1,6 +1,6 @@
 <div id="event_delete_dialog">
 
-<div class="confirm-icon-chip" aria-hidden="true"><i class="fa fa-exclamation-triangle"></i></div>
+<div class="confirm-icon-chip" aria-hidden="true"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i></div>
 
 {?readable_dates}
 {! [E19] Show the date of the instance the user is acting on so it's clear

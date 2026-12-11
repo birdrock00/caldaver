@@ -13,19 +13,23 @@
 {/uid}
 
 {>form_element_start for="summary" label="summary" /}
-{! [H-02] id= matches the label for= so screen readers announce the field !}
-<input required name="summary" id="summary" type="text" size="25" maxlength="255" value="{title}" class="summary form-control" enterkeyhint="next" />
+{! [H-02] id= matches the label for= so screen readers announce the field.
+   [H-02 r2] aria-label on the control itself: Android WebView's a11y tree
+   did not propagate the label[for] pairing (device dump showed unnamed
+   EditTexts), and aria-label on the input is the association the bridge
+   reliably exposes. !}
+<input required name="summary" id="summary" type="text" size="25" maxlength="255" value="{title}" class="summary form-control" enterkeyhint="next" aria-label="Summary" />
 {! [E10] Character counter for the summary input; JS in app.js fills this span
    and updates it on input. Falls back silently if the span is absent. !}
 <span class="char-counter" data-for="summary" aria-live="polite"></span>
 {>form_element_end/}
 
 {>form_element_start for="location" label="location" /}
-<input name="location" id="location" type="text" size="25" maxlength="255" value="{location}" class="location form-control" enterkeyhint="next" />
+<input name="location" id="location" type="text" size="25" maxlength="255" value="{location}" class="location form-control" enterkeyhint="next" aria-label="Location" />
 {>form_element_end/}
 
 {>form_element_start for="calendar" label="calendar" /}
-<select name="calendar" class="form-control"{?fixed_calendar} disabled="disabled"{/fixed_calendar}>
+<select name="calendar" id="calendar" class="form-control" aria-label="Calendar"{?fixed_calendar} disabled="disabled"{/fixed_calendar}>
 {#calendars current_calendar=calendar}
  <option value="{url}"{@eq key="{calendar}" value="{current_calendar}"} selected="selected"{/eq}>{displayname}</option>
 {/calendars}
@@ -33,7 +37,7 @@
 {>form_element_end/}
 
 {>form_element_start for="event_timezone" label="timezone" /}
-<select name="timezone" id="event_timezone" class="timezone form-control">
+<select name="timezone" id="event_timezone" class="timezone form-control" aria-label="Timezone">
 {#available_timezones current_timezone=timezone}
  <option value="{name}"{@eq key="{name}" value="{current_timezone}"} selected="selected"{/eq}>{label}</option>
 {/available_timezones}
@@ -46,11 +50,11 @@
 <div class="datetime-split">
  <div class="datetime-split-date">
   <input required name="start_date" id="start_date" type="text" size="15" maxlength="10" value="{start_date}"
-   class="start_date date form-control" />
+   class="start_date date form-control" aria-label="Start date" />
  </div>
  <div class="datetime-split-time">
   <input required name="start_time" id="start_time" type="text" size="15" maxlength="10" value="{start_time}"
-   class="start_time time form-control" />
+   class="start_time time form-control" aria-label="Start time" />
  </div>
 </div>
 {>form_element_end/}
@@ -61,10 +65,10 @@
 {>form_element_start for="end_date" label="enddate" /}
 <div class="datetime-split">
  <div class="datetime-split-date">
-  <input required name="end_date" id="end_date" type="text" size="15" maxlength="10" value="{end_date}" class="end_date date form-control" />
+  <input required name="end_date" id="end_date" type="text" size="15" maxlength="10" value="{end_date}" class="end_date date form-control" aria-label="End date" />
  </div>
  <div class="datetime-split-time">
-  <input required name="end_time" id="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="end_time time form-control" />
+  <input required name="end_time" id="end_time" type="text" size="15" maxlength="10" value="{end_time}" class="end_time time form-control" aria-label="End time" />
  </div>
 </div>
 {>form_element_end/}
@@ -73,7 +77,7 @@
 {>form_element_start for="allday" label="alldayform" /}
 <div class="all-day-switch">
 <label for="allday_checkbox">
-<input id="allday_checkbox" type="checkbox" name="allday" class="allday" value="true" {?allDay}checked="checked"{/allDay} />
+<input id="allday_checkbox" type="checkbox" name="allday" class="allday" value="true" aria-label="All day" {?allDay}checked="checked"{/allDay} />
 <span>{@i18n type="labels" name="alldayform" /}</span>
 </label>
 </div>
@@ -99,5 +103,5 @@
 </div>
 
 {>form_element_start for="description" label="description" /}
-<textarea name="description" class="form-control autogrow" rows="4">{description}</textarea>
+<textarea name="description" id="description" class="form-control autogrow" rows="4" aria-label="Description">{description}</textarea>
 {>form_element_end/}

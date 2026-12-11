@@ -17,7 +17,7 @@
         </div>
         <div class="col-md-2">
             <p class="form-control-static">
-                <a href="javascript:void(0)" class="remove"><i class="fa fa-remove fa-fw"></i></a>
+                <a href="javascript:void(0)" class="remove" aria-label="Remove"><i class="fa fa-remove fa-fw" aria-hidden="true"></i></a>
             </p>
         </div>
     </div>

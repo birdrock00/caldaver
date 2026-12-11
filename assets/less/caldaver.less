@@ -5890,19 +5890,13 @@ body .cd-btn-danger { .cd-btn-danger-recipe(); }
 body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 .ui-dialog button.cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
 
-// Glyph icons for jQuery-UI dialog buttons via CSS (the widget's text
-// handling is not guaranteed HTML-safe). In-body template buttons are real
-// <button>s and carry their <i class="fa …"> markup directly.
-.ui-dialog button.cd-btn-primary::before {
-  content: "\f00c";
-  font-family: FontAwesome;
-  margin-right: var(--caldaver-space-2);
-}
-
-.ui-dialog button.cd-btn-danger::before,
-.ui-dialog button.cd-btn-danger-ghost::before {
-  content: "\f014";
-  font-family: FontAwesome;
+// [H-01 r2] Glyph icons for jQuery-UI dialog buttons are prepended by
+// add_dialog_button_glyphs() in app.js as real <i class="fa …">
+// elements with aria-hidden="true". They used to be CSS ::before content,
+// which Chromium exposes as accessible text and TalkBack read out
+// ("\uf00c Save", "\uf014 Delete"). Same glyphs, same spacing — just no
+// longer in the accessibility tree.
+.ui-dialog button.cd-btn > .cd-btn-glyph {
   margin-right: var(--caldaver-space-2);
 }
 
@@ -5937,16 +5931,19 @@ body .cd-btn-danger-ghost { .cd-btn-danger-ghost-recipe(); }
       display: none;
     }
 
-    &::before {
-      content: "\f0da";
-      font-family: FontAwesome;
-      margin-right: 10px;
-      color: var(--caldaver-color-text-muted);
-      transition: transform var(--caldaver-duration-base) var(--caldaver-ease-standard);
-    }
   }
 
-  &[open] > summary::before {
+  // [H-01 r2] The chevron is a real <i class="fa fa-caret-right
+  // dialog-disclosure-caret" aria-hidden="true"> element (templates), not
+  // CSS ::before content — generated content lands in Chromium's
+  // accessibility tree and TalkBack read the \uf0da codepoint.
+  .dialog-disclosure-caret {
+    margin-right: 10px;
+    color: var(--caldaver-color-text-muted);
+    transition: transform var(--caldaver-duration-base) var(--caldaver-ease-standard);
+  }
+
+  &[open] > summary .dialog-disclosure-caret {
     transform: rotate(90deg);
   }
 

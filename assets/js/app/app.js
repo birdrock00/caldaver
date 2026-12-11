@@ -1138,6 +1138,8 @@ var show_dialog = function show_dialog(params) {
         });
         var buttons = $(event.target).parent().find('.ui-dialog-buttonset').children();
         add_button_icons(buttons);
+        // [H-01 r2] Verb glyphs as AT-hidden elements (was CSS ::before content)
+        add_dialog_button_glyphs(buttons);
         // [T-3] Tag the Enter-target button (marked .cd-enter-target in the
         // dialog's button array) with data-primary; the Enter handler and
         // the summary guard below key off that attribute instead of the
@@ -1264,6 +1266,7 @@ var show_confirm = function show_confirm(params) {
       ],
       close: function() { $(this).remove(); }
     });
+    add_dialog_button_glyphs($('#confirm_dialog').parent().find('.ui-dialog-buttonset').children());
   });
 };
 
@@ -2372,6 +2375,38 @@ var add_button_icons = function add_button_icons(buttons) {
     });
 };
 
+/**
+ * Prepends the decorative verb glyph (check for primary, trash for danger)
+ * to jQuery-UI dialog buttons.
+ *
+ * [H-01 r2] The glyphs used to come from CSS ::before content, which
+ * Chromium exposes as accessible text — TalkBack read "\uf00c Save" and
+ * "\uf014 Delete". The same glyphs now render as real <i> elements hidden
+ * from assistive tech, so the button's accessible name is its text.
+ * Idempotent per button; no-ops for non-verb buttons (secondary/ghost).
+ *
+ * @param jQuery $buttons Dialog buttonset children
+ */
+var add_dialog_button_glyphs = function add_dialog_button_glyphs($buttons) {
+  $buttons.each(function(k, v) {
+    var $button = $(v);
+    if ($button.data('cd-glyph') === true) {
+      return;
+    }
+    var glyph = null;
+    if ($button.is('.cd-btn-primary')) {
+      glyph = 'fa-check';
+    } else if ($button.is('.cd-btn-danger, .cd-btn-danger-ghost')) {
+      glyph = 'fa-trash';
+    }
+    if (glyph === null) {
+      return;
+    }
+    $button.data('cd-glyph', true);
+    $button.prepend('<i class="fa ' + glyph + ' cd-btn-glyph" aria-hidden="true"></i>');
+  });
+};
+
 /*
  * [T-3] Calendar color field: keeps the #rrggbb text input (wire protocol:
  * name="calendar_color", class .pick_color) and syncs it with a native
@@ -3032,6 +3067,28 @@ var event_delete = function event_delete(event_id) {
   event_delete_recurrent_dialog(data);
 };
 
+/**
+ * Resolves the human-readable name of an event for delete-confirm copy.
+ *
+ * [F-02 r2] Event objects carry the name in `title` (the details view reads
+ * event_data.title); round 1 read `data.summary`, which is only present on
+ * summary-only payloads, so the device confirm never showed the event name.
+ * Chain: title, then summary, then empty — callers substitute their generic
+ * copy for an empty result.
+ *
+ * @param Object data Event data
+ * @return string Event name ('' when the object carries none)
+ */
+var event_delete_name = function event_delete_name(data) {
+  if (data.title) {
+    return data.title;
+  }
+  if (data.summary) {
+    return data.summary;
+  }
+  return '';
+};
+
 var event_delete_confirm = function event_delete_confirm(data) {
   // [T-7] Styled confirm dialog replaces the native window.confirm().
   // [F-02] Title and message come from the dictionary (labels.deleteevent,
@@ -3040,7 +3097,7 @@ var event_delete_confirm = function event_delete_confirm(data) {
   show_confirm({
     title: t_safe('labels', 'deleteevent', {}, 'Delete event'),
     message: t_safe('messages', 'deleteevent_confirm',
-      { '%title%': data.summary || 'this event' },
+      { '%title%': event_delete_name(data) || 'this event' },
       'Delete this event? This cannot be undone.'),
     confirm_text: t('labels', 'delete'),
     danger: true,

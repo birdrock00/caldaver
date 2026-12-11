@@ -15,7 +15,7 @@
 {?enable_calendar_sharing}
  {^is_shared}
   <details class="dialog-disclosure" id="tabs-share">
-    <summary>{@i18n type="labels" name="shareoptions" /}</summary>
+    <summary><i class="fa fa-caret-right dialog-disclosure-caret" aria-hidden="true"></i>{@i18n type="labels" name="shareoptions" /}</summary>
     {>calendar_share_table/}
   </details>
  {/is_shared}
@@ -26,7 +26,7 @@
    calendars, mirroring the old button-pane splice. !}
 {^is_shared}
 <details class="dialog-disclosure dialog-disclosure-danger">
-  <summary>{@i18n type="labels" name="deletecalendar" /}</summary>
+  <summary><i class="fa fa-caret-right dialog-disclosure-caret" aria-hidden="true"></i>{@i18n type="labels" name="deletecalendar" /}</summary>
   <button type="button" class="calendar-delete-trigger cd-btn cd-btn-danger-ghost">
     <i class="fa fa-trash-o" aria-hidden="true"></i> {@i18n type="labels" name="deletecalendar" /}</button>
 </details>

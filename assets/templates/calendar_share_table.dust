@@ -11,7 +11,7 @@
 
 <div class="text-right">
     <a href="javascript:void(0)" id="new_share">
-    <i class="fa fa-plus"></i> {@i18n type="labels" name="add_share"/}
+    <i class="fa fa-plus" aria-hidden="true"></i> {@i18n type="labels" name="add_share"/}
     </a>
 </div>
 
