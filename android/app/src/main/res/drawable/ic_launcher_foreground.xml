@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [M-3] Caldaver stripe mark, 108dp adaptive canvas, fits central 66dp safe zone -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#1a73e8"
+        android:pathData="M32,33 L76,33 A2,2 0 0 1 78,35 L78,41 A2,2 0 0 1 76,43 L32,43 A2,2 0 0 1 30,41 L30,35 A2,2 0 0 1 32,33 Z"/>
+    <path android:fillColor="#34a853"
+        android:pathData="M32,49 L76,49 A2,2 0 0 1 78,51 L78,57 A2,2 0 0 1 76,59 L32,59 A2,2 0 0 1 30,57 L30,51 A2,2 0 0 1 32,49 Z"/>
+    <path android:fillColor="#ea4335"
+        android:pathData="M32,65 L76,65 A2,2 0 0 1 78,67 L78,73 A2,2 0 0 1 76,75 L32,75 A2,2 0 0 1 30,73 L30,67 A2,2 0 0 1 32,65 Z"/>
+</vector>
