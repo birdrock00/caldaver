@@ -28,10 +28,17 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- [M-2] API <=30 fallback: color + centered vector mark (layer-list, no stretch) -->
         <item name="android:background">@drawable/splash</item>
         <!-- [E2] Branded splash status bar so there is no white flash on cold start -->
         <item name="android:statusBarColor">@color/colorPrimaryDark</item>
         <!-- [E2] Splash window background color (used behind the splash drawable) -->
         <item name="android:windowBackground">@color/splashBackground</item>
+        <!-- [M-2] core-splashscreen attrs (all APIs via library) -->
+        <item name="windowSplashScreenBackground">@color/splashBackground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <!-- [M-2] native attrs, API 31+ -->
+        <item name="android:windowSplashScreenBackground">@color/splashBackground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
     </style>
 </resources>

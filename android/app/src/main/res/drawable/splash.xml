@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [M-2] API <=30 window-background fallback: splash color + centered mark (no stretch) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splashBackground"/>
+    <item android:drawable="@drawable/splash_logo"
+        android:width="96dp"
+        android:height="96dp"
+        android:gravity="center"/>
+</layer-list>
