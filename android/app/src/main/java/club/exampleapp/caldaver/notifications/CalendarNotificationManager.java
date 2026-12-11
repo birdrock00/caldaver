@@ -11,7 +11,11 @@ import androidx.core.app.NotificationCompat;
 
 import java.util.List;
 
+import club.exampleapp.caldaver.R;
+
 public class CalendarNotificationManager {
+
+    private static final String EXPIRED_CALENDAR_LABEL = "Expired events";
 
     private final Context context;
     private final NotificationManager notificationManager;
@@ -41,11 +45,10 @@ public class CalendarNotificationManager {
         String channelId = channelIdFor(alert.getCalendarName());
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
                 .setContentTitle(alert.getTitle())
-                .setContentText(formatTime(alert.getMinutes()))
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentText(formatTime(context, alert.getMinutes()))
+                .setSmallIcon(R.drawable.ic_notification)
                 .setContentIntent(contentIntent)
-                .setAutoCancel(true)
-                .setDefaults(NotificationCompat.DEFAULT_ALL);
+                .setAutoCancel(true);
 
         if (alert.getLocation() != null && !alert.getLocation().isEmpty()) {
             Intent mapIntent = new Intent(Intent.ACTION_VIEW);
@@ -53,7 +56,7 @@ public class CalendarNotificationManager {
             if (mapIntent.resolveActivity(context.getPackageManager()) != null) {
                 PendingIntent mapPendingIntent = PendingIntent.getActivity(
                         context, 2, mapIntent, flags);
-                builder.addAction(0, "Map", mapPendingIntent);
+                builder.addAction(0, context.getString(R.string.notification_action_map), mapPendingIntent);
             }
         }
 
@@ -62,12 +65,13 @@ public class CalendarNotificationManager {
 
     public void postExpiredDigest(List<CalendarAlert> expired) {
         if (notificationManager == null || expired.isEmpty()) return;
+        ensureExpiredChannel();
 
-        String channelId = channelIdFor("Expired events");
+        String channelId = channelIdFor(EXPIRED_CALENDAR_LABEL);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, channelId)
-                .setContentTitle("Past events")
-                .setContentText(expired.size() + " event(s) have ended")
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle(context.getString(R.string.notification_digest_title))
+                .setContentText(context.getString(R.string.notification_digest_text, expired.size()))
+                .setSmallIcon(R.drawable.ic_notification)
                 .setAutoCancel(true);
 
         notificationManager.notify(Integer.MAX_VALUE, builder.build());
@@ -86,7 +90,23 @@ public class CalendarNotificationManager {
 
         NotificationChannel channel = new NotificationChannel(
                 channelId, calendarName, NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription("Reminders for " + calendarName);
+        channel.setDescription(context.getString(
+                R.string.notification_channel_reminders_description, calendarName));
+        notificationManager.createNotificationChannel(channel);
+    }
+
+    private void ensureExpiredChannel() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+
+        String channelId = channelIdFor(EXPIRED_CALENDAR_LABEL);
+        NotificationChannel existing = notificationManager.getNotificationChannel(channelId);
+        if (existing != null) return;
+
+        NotificationChannel channel = new NotificationChannel(
+                channelId,
+                context.getString(R.string.notification_channel_expired_name),
+                NotificationManager.IMPORTANCE_LOW);
+        channel.setDescription(context.getString(R.string.notification_channel_expired_description));
         notificationManager.createNotificationChannel(channel);
     }
 
@@ -94,9 +114,14 @@ public class CalendarNotificationManager {
         return "caldaver_" + calendarName.replaceAll("[^a-zA-Z0-9]", "_");
     }
 
-    private static String formatTime(int minutes) {
-        if (minutes < 60) return "In " + minutes + " min";
-        if (minutes < 1440) return "In " + (minutes / 60) + " hr " + (minutes % 60) + " min";
-        return "In " + (minutes / 1440) + " days";
+    private static String formatTime(Context context, int minutes) {
+        int[] parts = AlertTimeFormatter.split(minutes);
+        if (parts[0] > 0) {
+            return context.getString(R.string.notification_time_in_days, parts[0]);
+        }
+        if (parts[1] > 0) {
+            return context.getString(R.string.notification_time_in_hours_minutes, parts[1], parts[2]);
+        }
+        return context.getString(R.string.notification_time_in_minutes, parts[2]);
     }
 }

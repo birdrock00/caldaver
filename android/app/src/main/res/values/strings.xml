@@ -8,4 +8,14 @@
     <string name="custom_url_scheme">club.exampleapp.caldaver</string>
     <!-- [E4] Short user-facing description / tagline for the app -->
     <string name="app_description">Your shared calendar, everywhere.</string>
+    <!-- [M-4] Notification channel and copy strings (externalized from CalendarNotificationManager) -->
+    <string name="notification_channel_reminders_description">Reminders for %1$s</string>
+    <string name="notification_channel_expired_name">Expired events</string>
+    <string name="notification_channel_expired_description">A summary when events you follow have ended</string>
+    <string name="notification_digest_title">Past events</string>
+    <string name="notification_digest_text">%1$d event(s) have ended</string>
+    <string name="notification_action_map">Map</string>
+    <string name="notification_time_in_minutes">In %1$d min</string>
+    <string name="notification_time_in_hours_minutes">In %1$d hr %2$d min</string>
+    <string name="notification_time_in_days">In %1$d days</string>
 </resources>
