@@ -71,3 +71,12 @@ test('M-4: manager pulls user-facing copy from resources, not literals', () => {
 test('M-4: expired digest channel is actually created before posting', () => {
   assert.match(manager, /ensureExpiredChannel\(\)/);
 });
+
+test('M-5: tap PendingIntent no longer shares the single requestCode slot 0', () => {
+  assert.doesNotMatch(manager, /PendingIntent\.getActivity\(context, 0, tapIntent/);
+});
+
+test('M-5: tap PendingIntent requestCode is derived from the per-alert row id', () => {
+  assert.match(manager, /alert\.getId\(\) & 0x7fffffffL/);
+  assert.match(manager, /PendingIntent\.getActivity\(context, tapRequestCode, tapIntent/);
+});
