@@ -3,10 +3,58 @@ use crate::{
 };
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use deadpool_postgres::{Manager, ManagerConfig, Pool, RecyclingMethod};
+use deadpool_postgres::{Manager, ManagerConfig, Pool, RecyclingMethod, Runtime, Timeouts};
 use serde_json::Value;
+use std::future::Future;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio_postgres::{Config as PgConfig, NoTls};
+
+// Bounded DB waits. Before the 2026-12-11 incident fix, the pool had no
+// timeouts and the connection config had no socket deadlines, so queries on
+// half-open sockets to a recreated Postgres pod hung forever, poisoned every
+// pool slot, and required a manual app restart. See
+// build/ui-audit/backend/BACKEND-DIAGNOSIS.md sections 3 and 5.
+const POOL_WAIT_TIMEOUT: Duration = Duration::from_secs(5);
+const POOL_CREATE_TIMEOUT: Duration = Duration::from_secs(5);
+const DB_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
+const DB_TCP_USER_TIMEOUT: Duration = Duration::from_secs(10);
+const DB_KEEPALIVE_IDLE: Duration = Duration::from_secs(10);
+const DB_KEEPALIVE_INTERVAL: Duration = Duration::from_secs(5);
+const DB_KEEPALIVE_RETRIES: u32 = 3;
+const DB_STATEMENT_TIMEOUT_OPTION: &str = "-c statement_timeout=30s";
+const DB_HEALTH_TIMEOUT: Duration = Duration::from_secs(2);
+
+/// Pool acquisition deadlines: `wait` caps how long a request queues for a
+/// free slot, `create` caps establishing a new backend connection. `recycle`
+/// stays unset because recycling is a local `is_closed()` check, not I/O.
+pub(crate) fn pool_timeouts() -> Timeouts {
+    Timeouts {
+        wait: Some(POOL_WAIT_TIMEOUT),
+        create: Some(POOL_CREATE_TIMEOUT),
+        recycle: None,
+    }
+}
+
+/// Applies bounded-wait defaults to a Postgres connection config. Values
+/// already present in the database URL (`connect_timeout`,
+/// `tcp_user_timeout`, `options`) win so operator overrides are honored.
+/// TCP keepalive probes are always enabled so idle pooled connections to a
+/// vanished peer are reaped without waiting for a query to notice.
+pub(crate) fn apply_db_resilience_defaults(pg_config: &mut PgConfig) {
+    if pg_config.get_connect_timeout().is_none() {
+        pg_config.connect_timeout(DB_CONNECT_TIMEOUT);
+    }
+    if pg_config.get_tcp_user_timeout().is_none() {
+        pg_config.tcp_user_timeout(DB_TCP_USER_TIMEOUT);
+    }
+    if pg_config.get_options().is_none() {
+        pg_config.options(DB_STATEMENT_TIMEOUT_OPTION);
+    }
+    pg_config.keepalives(true);
+    pg_config.keepalives_idle(DB_KEEPALIVE_IDLE);
+    pg_config.keepalives_interval(DB_KEEPALIVE_INTERVAL);
+    pg_config.keepalives_retries(DB_KEEPALIVE_RETRIES);
+}
 
 #[derive(Clone)]
 pub struct Storage {
@@ -51,12 +99,22 @@ impl Storage {
             ));
         }
 
-        let pg_config: PgConfig = database_url.parse()?;
+        let mut pg_config: PgConfig = database_url.parse()?;
+        apply_db_resilience_defaults(&mut pg_config);
+        // RecyclingMethod::Fast stays: with bounded statement/connect
+        // timeouts, TCP keepalives, and the retry-on-closed path in
+        // `with_client`, dead connections fail and are discarded in bounded
+        // time. `Verified` would add a test-query round-trip per acquire.
         let manager_config = ManagerConfig {
             recycling_method: RecyclingMethod::Fast,
         };
         let manager = Manager::from_config(pg_config, NoTls, manager_config);
-        let pool = Pool::builder(manager).max_size(16).build()?;
+        let pool = Pool::builder(manager)
+            .max_size(16)
+            // deadpool requires an explicit runtime whenever timeouts are set.
+            .runtime(Runtime::Tokio1)
+            .timeouts(pool_timeouts())
+            .build()?;
         let storage = Self {
             pool,
             secret: secret.into(),
@@ -323,19 +381,87 @@ updated_at = now()
         Ok(())
     }
 
-    pub async fn session(&self, id: &str) -> Result<Option<Session>, StorageError> {
+    /// Bounded database liveness check backing the GET /healthz probe
+    /// endpoint. Runs `SELECT 1` through the pool under an overall deadline
+    /// so a poisoned pool or dead backend reports unhealthy instead of
+    /// hanging kubelet probes forever.
+    pub(crate) async fn health(&self) -> Result<(), StorageError> {
+        tokio::time::timeout(DB_HEALTH_TIMEOUT, self.health_query())
+            .await
+            .map_err(|_| StorageError::Timeout)?
+    }
+
+    async fn health_query(&self) -> Result<(), StorageError> {
         let client = self.pool.get().await?;
-        let Some(row) = client
-            .query_opt(
-                r#"
+        client.query_one("SELECT 1", &[]).await?;
+        Ok(())
+    }
+
+    /// Runs `query` on a pooled connection, retrying once with a fresh
+    /// connection if the first turned out to be closed (for example after a
+    /// backend pod recreation). deadpool discards closed objects on recycle,
+    /// so the retry lands on a new connection once Postgres is back.
+    pub(crate) async fn with_client<T, F, Fut>(&self, query: F) -> Result<T, StorageError>
+    where
+        F: Fn(deadpool_postgres::Client) -> Fut,
+        Fut: Future<Output = Result<T, tokio_postgres::Error>>,
+    {
+        let client = self.pool.get().await?;
+        match query(client).await {
+            Ok(value) => Ok(value),
+            Err(error) if error.is_closed() => {
+                let client = self.pool.get().await?;
+                query(client).await.map_err(StorageError::from)
+            }
+            Err(error) => Err(StorageError::from(error)),
+        }
+    }
+
+    /// Builds the production pool without running migrations or credential
+    /// resealing, for handler tests. Point it at an unreachable URL to
+    /// exercise DB-failure paths (e.g. /healthz 503) without a live Postgres.
+    #[cfg(test)]
+    pub(crate) async fn for_tests(database_url: &str) -> Self {
+        let mut pg_config: PgConfig = database_url.parse().expect("test database URL");
+        apply_db_resilience_defaults(&mut pg_config);
+        let manager = Manager::from_config(
+            pg_config,
+            NoTls,
+            ManagerConfig {
+                recycling_method: RecyclingMethod::Fast,
+            },
+        );
+        let pool = Pool::builder(manager)
+            .max_size(1)
+            .runtime(Runtime::Tokio1)
+            .timeouts(pool_timeouts())
+            .build()
+            .expect("test pool");
+        Self {
+            pool,
+            secret: String::new(),
+        }
+    }
+
+    pub async fn session(&self, id: &str) -> Result<Option<Session>, StorageError> {
+        let row = self
+            .with_client(|client| {
+                let id = id.to_string();
+                async move {
+                    client
+                        .query_opt(
+                            r#"
 SELECT username, displayname, csrf, preferences, dav_username, dav_password_secret, principal_url, calendar_home_set, addressbook_home_set, expires_at
 FROM caldaver_sessions
 WHERE id = $1
 "#,
-                &[&id],
-            )
-            .await?
-        else {
+                            &[&id],
+                        )
+                        .await
+                }
+            })
+            .await?;
+        let Some(row) = row else {
             return Ok(None);
         };
 
@@ -1108,6 +1234,7 @@ WHERE owner=$1 AND account_id=$2 AND uid=$3
 pub enum StorageError {
     Config(String),
     NotFound,
+    Timeout,
     Pool(deadpool_postgres::PoolError),
     BuildPool(deadpool_postgres::BuildError),
     Postgres(tokio_postgres::Error),
@@ -1119,6 +1246,7 @@ impl std::fmt::Display for StorageError {
         match self {
             Self::Config(message) => f.write_str(message),
             Self::NotFound => f.write_str("record not found"),
+            Self::Timeout => f.write_str("database operation timed out"),
             Self::Pool(error) => write!(f, "Postgres pool error: {error}"),
             Self::BuildPool(error) => write!(f, "Postgres pool build error: {error}"),
             Self::Postgres(error) => write!(f, "Postgres error: {error}"),
@@ -1164,6 +1292,42 @@ fn now_secs() -> i64 {
 mod tests {
     use super::*;
     use uuid::Uuid;
+
+    #[test]
+    fn pool_timeouts_bound_wait_and_create() {
+        let timeouts = pool_timeouts();
+        assert_eq!(timeouts.wait, Some(Duration::from_secs(5)));
+        assert_eq!(timeouts.create, Some(Duration::from_secs(5)));
+        assert_eq!(timeouts.recycle, None);
+    }
+
+    #[test]
+    fn resilience_defaults_bound_socket_and_statement_waits() {
+        let mut config: PgConfig = "postgres://caldaver@db.test:5432/caldaver"
+            .parse()
+            .unwrap();
+        apply_db_resilience_defaults(&mut config);
+
+        assert_eq!(config.get_connect_timeout(), Some(&Duration::from_secs(5)));
+        assert_eq!(config.get_tcp_user_timeout(), Some(&Duration::from_secs(10)));
+        assert!(config.get_keepalives());
+        assert_eq!(config.get_keepalives_idle(), Duration::from_secs(10));
+        assert_eq!(config.get_keepalives_interval(), Some(Duration::from_secs(5)));
+        assert_eq!(config.get_keepalives_retries(), Some(3));
+        assert_eq!(config.get_options(), Some("-c statement_timeout=30s"));
+    }
+
+    #[test]
+    fn resilience_defaults_preserve_database_url_overrides() {
+        let mut config: PgConfig = "postgres://caldaver@db.test:5432/caldaver?connect_timeout=1&tcp_user_timeout=2&options=-c%20statement_timeout%3D5s"
+            .parse()
+            .unwrap();
+        apply_db_resilience_defaults(&mut config);
+
+        assert_eq!(config.get_connect_timeout(), Some(&Duration::from_secs(1)));
+        assert_eq!(config.get_tcp_user_timeout(), Some(&Duration::from_secs(2)));
+        assert_eq!(config.get_options(), Some("-c statement_timeout=5s"));
+    }
 
     async fn test_storage() -> Option<Storage> {
         crate::imap_backend::install_test_password_key();

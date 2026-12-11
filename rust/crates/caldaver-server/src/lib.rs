@@ -463,6 +463,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/principals", get(principals))
         .route("/jssettings", get(jssettings))
         .route("/keepalive", get(|| async { "" }))
+        .route("/healthz", get(healthz))
         .route(
             "/__rust/health",
             get(|| async { Json(json!({"ok": true, "backend": "rust"})) }),
@@ -495,6 +496,25 @@ fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
 
 fn secure_cookie_attr(config: &Config) -> &'static str {
     if config.cookie_secure { "; Secure" } else { "" }
+}
+
+/// DB-backed health probe (GET /healthz) used by the kubelet
+/// liveness/readiness probes. Unlike the static /login page, this fails when
+/// Postgres cannot answer `SELECT 1` within the bounded pool/health timeouts,
+/// so a poisoned pool gets the pod restarted instead of lingering Ready
+/// (2026-12-11 incident: DB-free /login probes masked the outage).
+async fn healthz(State(state): State<AppState>) -> Response {
+    match state.storage.health().await {
+        Ok(()) => (StatusCode::OK, Json(json!({ "ok": true, "database": "up" }))).into_response(),
+        Err(error) => {
+            tracing::warn!(%error, "healthz: database check failed");
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({ "ok": false, "database": "down" })),
+            )
+                .into_response()
+        }
+    }
 }
 
 async fn session_from(
@@ -4719,6 +4739,16 @@ mod tests {
         })
     }
 
+    // AppState whose pool points at a closed port: DB checks fail fast and
+    // deterministically without needing a live Postgres.
+    async fn dead_db_state() -> AppState {
+        AppState {
+            config: Config::for_tests("postgres://caldaver@127.0.0.1:1/caldaver_test".to_string()),
+            storage: Storage::for_tests("postgres://caldaver@127.0.0.1:1/caldaver_test").await,
+            mail_backend: Arc::new(ImapMailBackend),
+        }
+    }
+
     async fn test_state_with_backend(backend: Arc<dyn MailBackend>) -> Option<AppState> {
         imap_backend::install_test_password_key();
         let database_url = std::env::var("CALDAVER_TEST_DATABASE_URL").ok()?;
@@ -4824,6 +4854,58 @@ DROP FUNCTION IF EXISTS caldaver_test_fail_mail_cache_for_prefix();
             .await
             .unwrap();
         assert_eq!(response.status(), StatusCode::OK);
+    }
+
+    #[tokio::test]
+    async fn healthz_returns_service_unavailable_when_database_unreachable() {
+        let app = build_router(dead_db_state().await);
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/healthz")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
+    }
+
+    #[tokio::test]
+    async fn login_page_stays_available_without_database() {
+        let app = build_router(dead_db_state().await);
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/login")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+    }
+
+    #[tokio::test]
+    async fn missing_session_cookie_still_redirects_to_login_without_database() {
+        let app = build_router(dead_db_state().await);
+        let response = app
+            .oneshot(
+                Request::builder()
+                    .uri("/")
+                    .body(Body::empty())
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::SEE_OTHER);
+        assert_eq!(
+            response
+                .headers()
+                .get(header::LOCATION)
+                .and_then(|value| value.to_str().ok()),
+            Some("/login")
+        );
     }
 
     #[tokio::test]
